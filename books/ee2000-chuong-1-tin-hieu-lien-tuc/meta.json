@@ -1,0 +1,59 @@
+{
+    "title":  "EE2000 — Chương 1: Tín hiệu liên tục",
+    "author":  "Viện Điện (SEE-HUST) — ĐH Bách Khoa Hà Nội",
+    "publisher":  "ĐH Bách Khoa Hà Nội",
+    "subject":  "Tín hiệu hệ thống",
+    "description":  "Slide bài giảng EE2000 Tín hiệu và Hệ thống — Chương 1: Khái niệm, phân loại tín hiệu, phép biến đổi cơ bản (dịch, đảo, co giãn) và các tín hiệu tiêu biểu.",
+    "toc":  [
+                {
+                    "title":  "Bìa — Chương 1: Tín hiệu liên tục",
+                    "level":  1,
+                    "page":  1
+                },
+                {
+                    "title":  "Mở đầu: Tín hiệu và hệ thống là gì?",
+                    "level":  1,
+                    "page":  3
+                },
+                {
+                    "title":  "Tín hiệu \u0026 Biểu diễn toán học",
+                    "level":  1,
+                    "page":  10
+                },
+                {
+                    "title":  "Phân loại tín hiệu (Liên tục, Rời rạc, Số)",
+                    "level":  1,
+                    "page":  14
+                },
+                {
+                    "title":  "Tín hiệu Chẵn và Lẻ",
+                    "level":  2,
+                    "page":  18
+                },
+                {
+                    "title":  "Tín hiệu Tuần hoàn \u0026 Tổng hai tín hiệu tuần hoàn",
+                    "level":  2,
+                    "page":  20
+                },
+                {
+                    "title":  "Tín hiệu Năng lượng và Công suất",
+                    "level":  2,
+                    "page":  25
+                },
+                {
+                    "title":  "Các phép biến đổi cơ bản (Dịch, Đảo, Co giãn)",
+                    "level":  1,
+                    "page":  29
+                },
+                {
+                    "title":  "Các tín hiệu tiêu biểu (u(t), r(t), δ(t), Sa(x))",
+                    "level":  1,
+                    "page":  36
+                },
+                {
+                    "title":  "Tổng kết Chương 1",
+                    "level":  1,
+                    "page":  44
+                }
+            ]
+}

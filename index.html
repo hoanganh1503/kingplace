@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#274c77" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kingplace" />
+  <title>Kingplace - Nơi các vị vua ngự trị</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/kingplace-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/kingplace-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/library.css" />
+  <link rel="stylesheet" href="css/subjects.css" />
+  <link rel="stylesheet" href="css/flashcards.css" />
+  <link rel="stylesheet" href="css/exams.css" />
+  <link rel="stylesheet" href="css/file-studio.css" />
+  <link rel="stylesheet" href="css/reader.css" />
+  <link rel="stylesheet" href="css/mobile.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- ==================== TOP PLATFORM NAVIGATION BAR ==================== -->
+    <header id="platform-header" class="platform-header">
+      <div class="topbar-primary">
+        <div class="topbar-left">
+          <div class="brand-header" id="brand-home-btn" title="Về trang chủ Kingplace">
+            <div class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                <path d="M8 7h6" />
+                <path d="M8 11h8" />
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title">Kingplace</div>
+              <div class="brand-subtitle">Nơi các vị vua ngự trị</div>
+            </div>
+          </div>
+
+          <nav class="top-nav-list" aria-label="Điều hướng chính">
+            <button class="nav-item" data-nav="subjects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Các môn học</span>
+            </button>
+
+            <button class="nav-item active" data-nav="library">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              <span>Thư viện Ebook</span>
+              <span class="nav-badge" id="nav-book-count">2</span>
+            </button>
+
+            <button class="nav-item" data-nav="notes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>Ghi chú &amp; Đánh dấu</span>
+              <span class="nav-badge" id="nav-notes-count">0</span>
+            </button>
+
+            <button class="nav-item" data-nav="file-studio">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span>Xử lý File</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="topbar-utilities">
+          <button class="cmd-search-trigger" data-open-cmd title="Tìm nhanh sách, mục lục, công thức, câu hỏi (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span>Tìm nhanh...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <button class="pomo-pill" data-toggle-pomo title="Đồng hồ tập trung Pomodoro">
+            <span class="pomo-pulse"></span>
+            <span data-pomo-time>25:00</span>
+          </button>
+
+          <button class="icon-btn" data-toggle-scratch title="Giấy nháp giải bài nhanh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+          </button>
+
+          <button class="icon-btn" data-toggle-calc title="Máy tính khoa học &amp; Bảng hằng số Vật lý">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="10" x2="8" y2="10.01" />
+              <line x1="12" y1="10" x2="12" y2="10.01" />
+              <line x1="16" y1="10" x2="16" y2="10.01" />
+              <line x1="8" y1="14" x2="8" y2="14.01" />
+              <line x1="12" y1="14" x2="12" y2="14.01" />
+              <line x1="16" y1="14" x2="16" y2="18" />
+              <line x1="8" y1="18" x2="12" y2="18" />
+            </svg>
+          </button>
+
+          <div class="theme-switcher" role="group" aria-label="Chọn giao diện">
+            <button class="theme-pill active" data-set-theme="light">Sáng</button>
+            <button class="theme-pill" data-set-theme="sepia">Giấy</button>
+            <button class="theme-pill" data-set-theme="dark">Tối</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Quick Subject Switcher Ribbon -->
+      <div class="subject-ribbon-wrap">
+        <div class="subject-ribbon" aria-label="Chọn nhanh môn học">
+          <span class="ribbon-label">Môn học:</span>
+          <div class="ribbon-subjects-list" id="ribbon-subjects-list"></div>
+          <button class="subject-chip subject-chip-add" id="btn-ribbon-add-subject" title="Thêm môn học mới">+ Thêm môn</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN PLATFORM CONTENT ==================== -->
+    <main class="platform-main">
+      <!-- 1. LIBRARY VIEW -->
+      <section id="view-library" class="view-panel active">
+        <div class="library-container">
+          <header class="library-topbar">
+            <div class="library-heading-group">
+              <div>
+                <h1 class="library-title">Thư viện Ebook</h1>
+                <p class="library-subtitle">Đọc giáo trình, sách bài tập và tự thêm nguồn tài liệu cá nhân của bạn.</p>
+              </div>
+            </div>
+
+            <div class="library-actions">
+              <button class="btn btn-primary" id="btn-open-import">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Thêm sách mới</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Spotlight: Continue Reading -->
+          <div id="continue-reading-slot"></div>
+
+          <!-- Search & Subject Filters -->
+          <div class="library-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="library-search" placeholder="Tìm tên sách, tác giả, môn học..." />
+            </div>
+            <div class="filter-pills" id="subject-filters"></div>
+          </div>
+
+          <!-- Bookshelf Grid -->
+          <div>
+            <div class="section-header">
+              <h2 class="section-title">Kệ sách của bạn</h2>
+              <span class="section-count" id="books-count-label"></span>
+            </div>
+            <div class="books-grid" id="books-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1B. SUBJECTS OVERVIEW HUB -->
+      <section id="view-subjects" class="view-panel">
+        <div class="library-container">
+          <header class="library-topbar">
+            <div class="library-heading-group">
+              <div>
+                <h1 class="library-title">Các môn học của tôi</h1>
+                <p class="library-subtitle">Chọn từng môn để quản lý tài liệu, học Flashcards công thức và luyện Trắc nghiệm hiểu bản chất.</p>
+              </div>
+            </div>
+            <div class="library-actions">
+              <button class="btn btn-primary" id="btn-overview-add-subject">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                <span>Thêm môn học mới</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="subjects-grid" id="subjects-overview-grid"></div>
+        </div>
+      </section>
+
+      <!-- 1C. SINGLE SUBJECT WORKSPACE -->
+      <section id="view-subject-detail" class="view-panel">
+        <div class="library-container">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn btn-ghost btn-sm" id="btn-back-subjects">← Tất cả môn học</button>
+          </div>
+
+          <header class="subject-hero" id="subject-hero">
+            <div class="subject-hero-info">
+              <div>
+                <span class="subject-code-pill">
+                  <span class="subject-dot" id="subject-detail-dot"></span>
+                  <span id="subject-detail-code">VLĐC 2</span>
+                </span>
+              </div>
+              <h1 class="subject-hero-title" id="subject-detail-title">Tên môn học</h1>
+              <p class="subject-hero-desc" id="subject-detail-desc"></p>
+            </div>
+          </header>
+
+          <div class="workspace-tabs" role="tablist">
+            <button class="workspace-tab active" data-sub-tab="materials">
+              <span>Tài liệu &amp; Ebook</span>
+              <span class="tab-count" id="tab-count-materials">0</span>
+            </button>
+            <button class="workspace-tab" data-sub-tab="flashcards">
+              <span>Flashcards Công thức</span>
+              <span class="tab-count" id="tab-count-flashcards">0</span>
+            </button>
+            <button class="workspace-tab" data-sub-tab="quiz">
+              <span>Trắc nghiệm Bản chất</span>
+              <span class="tab-count" id="tab-count-quiz">0</span>
+            </button>
+            <button class="workspace-tab" data-sub-tab="exams">
+              <span>Đề sưu tầm</span>
+              <span class="tab-count" id="tab-count-exams">0</span>
+            </button>
+            <button class="workspace-tab" data-sub-tab="notes">
+              <span>Ghi chú môn này</span>
+              <span class="tab-count" id="tab-count-notes">0</span>
+            </button>
+          </div>
+
+          <div class="workspace-pane active" id="sub-pane-materials"></div>
+          <div class="workspace-pane" id="sub-pane-flashcards"></div>
+          <div class="workspace-pane" id="sub-pane-quiz"></div>
+          <div class="workspace-pane" id="sub-pane-exams"></div>
+          <div class="workspace-pane" id="sub-pane-notes"></div>
+        </div>
+      </section>
+
+      <!-- 2. AGGREGATED NOTES & BOOKMARKS VIEW -->
+      <section id="view-notes" class="view-panel">
+        <div class="library-container">
+          <header class="library-topbar">
+            <div class="library-heading-group">
+              <div>
+                <h1 class="library-title">Ghi chú &amp; Đánh dấu</h1>
+                <p class="library-subtitle">Tổng hợp toàn bộ trang đã đánh dấu và ghi chú học tập từ các cuốn sách của bạn.</p>
+              </div>
+            </div>
+            <div class="library-actions">
+              <button class="btn btn-secondary" id="btn-export-all-notes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Xuất file Markdown</span>
+              </button>
+            </div>
+          </header>
+
+          <div id="all-notes-container" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </div>
+      </section>
+
+      <!-- 2B. IN-BROWSER FILE UPLOAD & CONTENT PROCESSING STUDIO -->
+      <section id="view-file-studio" class="view-panel">
+        <div class="library-container">
+          <header class="library-topbar">
+            <div class="library-heading-group">
+              <div>
+                <h1 class="library-title">Trung tâm Xử lý File</h1>
+                <p class="library-subtitle">Tải lên PDF, Word (.docx), PowerPoint (.pptx), ảnh đề thi hoặc văn bản để trích xuất nội dung, chỉnh sửa, tạo Flashcards FSRS-5 &amp; Đề thi — giữ nguyên tài liệu gốc và chỉ chuyển thành Ebook 2 trang khi bạn muốn.</p>
+              </div>
+            </div>
+          </header>
+
+          <div id="file-studio-root"></div>
+        </div>
+      </section>
+
+      <!-- 3. COMING SOON MODULE VIEW -->
+      <section id="view-coming-soon" class="view-panel">
+        <div class="coming-soon-panel">
+          <div class="coming-soon-icon" id="cs-icon"></div>
+          <h2 id="cs-title">Tính năng đang phát triển</h2>
+          <p id="cs-desc">Chức năng này đã được chuẩn bị sẵn trong kiến trúc StudyHub để bạn dễ dàng mở rộng tiếp theo.</p>
+          <button class="btn btn-primary" data-nav-go="library">Quay lại Thư viện Ebook</button>
+        </div>
+      </section>
+
+      <!-- 4. EBOOK READER VIEW -->
+      <section id="view-reader" class="reader-view" aria-label="Trình đọc Ebook">
+        <!-- Zen Mode Exit Pill -->
+        <button class="zen-exit-pill" id="btn-exit-zen" title="Thoát chế độ tập trung (Z)">
+          <span>Thoát chế độ Tập trung (Z)</span>
+        </button>
+
+        <!-- Reader Top Toolbar -->
+        <header class="reader-topbar">
+          <div class="reader-topbar-left">
+            <button class="icon-btn" id="btn-back-library" title="Quay lại thư viện (Esc)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </button>
+            <button class="icon-btn active" id="btn-toggle-drawer" title="Mở/Đóng mục lục &amp; ghi chú (S)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="9" y1="3" x2="9" y2="21" />
+              </svg>
+            </button>
+            <div class="reader-book-meta">
+              <div class="reader-book-title" id="reader-title">Đang tải...</div>
+              <div class="reader-chapter-label" id="reader-chapter"></div>
+            </div>
+          </div>
+
+          <div class="reader-topbar-center">
+            <!-- View Mode Switcher -->
+            <div class="segmented-control" role="group" aria-label="Chế độ xem trang">
+              <button class="seg-btn" data-view-mode="single" title="Xem 1 trang (Phím 1)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="6" y="3" width="12" height="18" rx="2" />
+                </svg>
+                <span>1 trang</span>
+              </button>
+              <button class="seg-btn active" data-view-mode="double" title="Xem 2 trang song song (Phím 2)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="9" height="16" rx="1.5" />
+                  <rect x="13" y="4" width="9" height="16" rx="1.5" />
+                </svg>
+                <span>2 trang</span>
+              </button>
+              <button class="seg-btn" data-view-mode="scroll" title="Cuộn dọc liên tục (Phím 3)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="6" y="2" width="12" height="8" rx="1.5" />
+                  <rect x="6" y="14" width="12" height="8" rx="1.5" />
+                </svg>
+                <span>Cuộn dọc</span>
+              </button>
+            </div>
+
+            <div class="toolbar-divider"></div>
+
+            <!-- Zoom Controls -->
+            <button class="icon-btn" id="btn-zoom-out" title="Thu nhỏ (-)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <line x1="8" y1="11" x2="14" y2="11" />
+              </svg>
+            </button>
+            <button class="zoom-indicator" id="btn-zoom-reset" title="Đặt lại thu phóng (0)">100%</button>
+            <button class="icon-btn" id="btn-zoom-in" title="Phóng to (+)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <line x1="11" y1="8" x2="11" y2="14" />
+                <line x1="8" y1="11" x2="14" y2="11" />
+              </svg>
+            </button>
+
+            <button class="icon-btn" id="btn-fit-mode" title="Chuyển Vừa chiều cao / Vừa chiều rộng (W)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </button>
+
+            <button class="icon-btn" id="btn-rotate" title="Xoay trang 90° (R)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                <polyline points="21 3 21 8 16 8" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="reader-topbar-right">
+            <!-- Live Pomodoro & Calculator right inside Ebook Reader -->
+            <button class="pomo-pill" data-toggle-pomo title="Đồng hồ tập trung Pomodoro" style="padding:4px 9px;font-size:12px;">
+              <span class="pomo-pulse"></span>
+              <span data-pomo-time>25:00</span>
+            </button>
+
+            <button class="icon-btn" id="btn-annotate-mode" title="Bút Highlight &amp; Khoanh tròn trực tiếp lên trang sách (H)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 11-6 6v3h9l3-3" />
+                <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+              </svg>
+            </button>
+
+            <button class="icon-btn" data-toggle-scratch title="Giấy nháp giải bài nhanh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+            </button>
+
+            <button class="icon-btn" data-toggle-calc title="Máy tính khoa học &amp; Hằng số Vật lý">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" y1="6" x2="16" y2="6" />
+                <line x1="8" y1="10" x2="8" y2="10.01" />
+                <line x1="12" y1="10" x2="12" y2="10.01" />
+                <line x1="16" y1="10" x2="16" y2="10.01" />
+                <line x1="8" y1="14" x2="8" y2="14.01" />
+                <line x1="12" y1="14" x2="12" y2="14.01" />
+                <line x1="16" y1="14" x2="16" y2="18" />
+                <line x1="8" y1="18" x2="12" y2="18" />
+              </svg>
+            </button>
+
+            <div class="toolbar-divider"></div>
+
+            <!-- Bookmark Current Page -->
+            <button class="icon-btn" id="btn-bookmark" title="Đánh dấu trang hiện tại (B)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+            </button>
+
+            <!-- Appearance Popover -->
+            <div class="popover-anchor">
+              <button class="icon-btn" id="btn-appearance" title="Màu nền &amp; Ánh sáng đọc sách">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+              </button>
+
+              <div class="appearance-popover" id="appearance-popover">
+                <div>
+                  <div class="popover-section-label">Màu giao diện đọc</div>
+                  <div class="theme-card-grid">
+                    <button class="theme-card light-preview active" data-reader-theme="light">Sáng</button>
+                    <button class="theme-card sepia-preview" data-reader-theme="sepia">Giấy ấm</button>
+                    <button class="theme-card dark-preview" data-reader-theme="dark">Ban đêm</button>
+                  </div>
+                </div>
+
+                <label class="toggle-row">
+                  <span>
+                    Tăng độ nét chữ
+                    <small>Làm rõ nét công thức và chữ nhỏ</small>
+                  </span>
+                  <input type="checkbox" class="switch-input" id="opt-crisp-text" />
+                </label>
+
+                <label class="toggle-row">
+                  <span>
+                    Đảo màu trang (Đọc đêm)
+                    <small>Chuyển nền trắng thành tối dịu mắt</small>
+                  </span>
+                  <input type="checkbox" class="switch-input" id="opt-smart-invert" />
+                </label>
+
+                <label class="toggle-row">
+                  <span>
+                    Bìa sách hiển thị riêng
+                    <small>Dùng cho chế độ 2 trang song song</small>
+                  </span>
+                  <input type="checkbox" class="switch-input" id="opt-cover-offset" checked />
+                </label>
+
+                <label class="toggle-row">
+                  <span>
+                    Hiệu ứng lật sách 3D
+                    <small>Lật trang mượt mà như sách giấy</small>
+                  </span>
+                  <input type="checkbox" class="switch-input" id="opt-flip-anim" checked />
+                </label>
+
+                <label class="toggle-row">
+                  <span>
+                    Âm thanh lật sách
+                    <small>Tiếng giấy lật êm dịu khi chuyển trang</small>
+                  </span>
+                  <input type="checkbox" class="switch-input" id="opt-flip-sound" checked />
+                </label>
+
+                <div class="slider-row">
+                  <div class="slider-row-head">
+                    <span>Âm lượng lật sách</span>
+                    <strong id="flip-vol-val">70%</strong>
+                  </div>
+                  <input type="range" class="range-slider" id="opt-flip-volume" min="10" max="100" value="70" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-row-head">
+                    <span>Độ sáng trang sách</span>
+                    <strong id="brightness-val">100%</strong>
+                  </div>
+                  <input type="range" class="range-slider" id="opt-brightness" min="60" max="115" value="100" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Zen Mode -->
+            <button class="icon-btn" id="btn-zen-mode" title="Chế độ Tập trung (Z)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+
+            <!-- Fullscreen -->
+            <button class="icon-btn" id="btn-fullscreen" title="Toàn màn hình (F)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+              </svg>
+            </button>
+
+            <!-- Shortcuts Help -->
+            <button class="icon-btn" id="btn-shortcuts" title="Phím tắt (?)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Reader Body: Drawer + Canvas -->
+        <div class="reader-body">
+          <!-- Study Drawer -->
+          <aside class="reader-drawer" id="reader-drawer">
+            <div class="drawer-tabs" role="tablist">
+              <button class="drawer-tab active" data-drawer-tab="toc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+                <span>Mục lục</span>
+              </button>
+              <button class="drawer-tab" data-drawer-tab="thumbs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                <span>Trang</span>
+              </button>
+              <button class="drawer-tab" data-drawer-tab="bookmarks">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>Đánh dấu</span>
+              </button>
+              <button class="drawer-tab" data-drawer-tab="notes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+                <span>Ghi chú</span>
+              </button>
+            </div>
+
+            <div class="drawer-content">
+              <div class="drawer-pane active" id="pane-toc"></div>
+              <div class="drawer-pane" id="pane-thumbs">
+                <div class="thumbs-grid" id="thumbs-grid"></div>
+              </div>
+              <div class="drawer-pane" id="pane-bookmarks"></div>
+              <div class="drawer-pane" id="pane-notes">
+                <div class="note-composer">
+                  <div class="note-composer-title">
+                    <span id="note-composer-page-label">Ghi chú cho trang 1</span>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-secondary btn-sm" id="btn-note-to-flashcard" title="Tạo Flashcard từ trang này">+ Flashcard</button>
+                      <button class="btn btn-primary btn-sm" id="btn-save-note">Lưu</button>
+                    </div>
+                  </div>
+                  <textarea class="textarea-field" id="note-textarea" placeholder="Viết công thức, ý chính hoặc bài tập cần lưu ý ở trang này..."></textarea>
+                </div>
+                <div id="notes-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Page Viewport -->
+          <div class="reader-viewport-wrap">
+            <!-- Floating Highlighter & Pen Annotation Toolbar -->
+            <div class="annotate-floating-bar" id="reader-annotate-bar">
+              <span style="font-size:11.5px;font-weight:700;color:var(--ink-muted);margin-right:2px;">Dạ quang:</span>
+              <button class="tool-swatch active" data-draw-tool="hl-yellow" style="background:#fde047;" title="Highlight Vàng"></button>
+              <button class="tool-swatch" data-draw-tool="hl-green" style="background:#86efac;" title="Highlight Xanh lá"></button>
+              <button class="tool-swatch" data-draw-tool="hl-pink" style="background:#fda4af;" title="Highlight Hồng"></button>
+              <div class="toolbar-divider" style="height:18px;"></div>
+              <span style="font-size:11.5px;font-weight:700;color:var(--ink-muted);margin-right:2px;">Bút:</span>
+              <button class="tool-swatch is-pen" data-draw-tool="pen-blue" style="background:#2563eb;" title="Bút Xanh khoanh bài"></button>
+              <button class="tool-swatch is-pen" data-draw-tool="pen-red" style="background:#dc2626;" title="Bút Đỏ đánh dấu"></button>
+              <div class="toolbar-divider" style="height:18px;"></div>
+              <button class="btn btn-ghost btn-sm" id="btn-draw-undo" style="padding:4px 8px;">Hoàn tác</button>
+              <button class="btn btn-ghost btn-sm" id="btn-draw-clear" style="padding:4px 8px;color:var(--crimson);">Xóa trang</button>
+              <button class="btn btn-primary btn-sm" id="btn-draw-done" style="padding:5px 10px;">Xong</button>
+            </div>
+
+            <button class="nav-arrow-btn prev" id="btn-prev-page" title="Trang trước (←)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <div class="reader-viewport mode-single" id="reader-viewport"></div>
+
+            <button class="nav-arrow-btn next" id="btn-next-page" title="Trang sau (→)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Scrubber Bar (Warm Amber Progress Line + Page Range) -->
+        <footer class="reader-bottombar">
+          <div class="bottom-progress-track">
+            <div class="bottom-progress-rail">
+              <div class="bottom-progress-fill" id="bottom-progress-fill"></div>
+            </div>
+            <input type="range" class="scrubber-range" id="page-scrubber" min="1" max="147" value="1" aria-label="Thanh trượt chuyển trang" />
+          </div>
+
+          <div class="bottom-meta-row">
+            <div class="bottom-meta-left">
+              <button class="icon-btn" id="btn-first-page" title="Về trang đầu (Home)" style="width:24px;height:24px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="11 17 6 12 11 7" />
+                  <polyline points="18 17 13 12 18 7" />
+                </svg>
+              </button>
+
+              <div class="page-jump-box">
+                <span>Trang</span>
+                <input type="number" class="page-jump-input" id="page-jump-input" min="1" value="1" aria-label="Số trang" />
+                <span class="page-spread-suffix" id="page-spread-suffix"></span>
+                <span>/ <strong id="page-total-label">147</strong></span>
+              </div>
+
+              <button class="icon-btn" id="btn-last-page" title="Đến trang cuối (End)" style="width:24px;height:24px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="13 17 18 12 13 7" />
+                  <polyline points="6 17 11 12 6 7" />
+                </svg>
+              </button>
+            </div>
+
+            <span class="reading-percent" id="reading-percent">1%</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
+      <button class="mobile-nav-btn" data-nav="subjects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Môn học</span>
+      </button>
+
+      <button class="mobile-nav-btn active" data-nav="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+        <span>Thư viện</span>
+      </button>
+
+      <button class="mobile-nav-btn" data-nav="file-studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <span>Xử lý File</span>
+      </button>
+
+      <button class="mobile-nav-btn" data-nav="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>Ghi chú</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: IMPORT NEW BOOK ==================== -->
+  <div class="modal-backdrop" id="modal-import">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+      <div class="modal-header">
+        <h2 id="import-modal-title">Thêm sách mới vào thư viện</h2>
+        <button class="icon-btn" data-close-modal="modal-import" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="import-book-form" class="modal-body">
+        <div class="dropzone" id="import-dropzone">
+          <div class="dropzone-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <div style="font-weight: 600; color: var(--ink-primary);">Chọn thư mục hoặc kéo thả ảnh trang sách vào đây</div>
+          <div style="font-size: 12px; color: var(--ink-muted);">Hỗ trợ PNG, JPG, WEBP — Tự động sắp xếp đúng thứ tự trang</div>
+          <div class="dropzone-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-pick-folder">Chọn cả thư mục</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-pick-files">Chọn nhiều ảnh</button>
+          </div>
+          <input type="file" id="input-folder" webkitdirectory multiple accept="image/*" hidden />
+          <input type="file" id="input-files" multiple accept="image/*" hidden />
+        </div>
+
+        <div class="upload-summary" id="upload-summary">
+          <span id="upload-summary-text">Đã chọn 0 trang</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-files">Chọn lại</button>
+        </div>
+
+        <div class="form-group">
+          <label for="import-title">Tên sách *</label>
+          <input type="text" class="input-field" id="import-title" required placeholder="VD: Giải tích 1 — Chương Đạo hàm &amp; Tích phân" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="import-author">Tác giả / Nguồn</label>
+            <input type="text" class="input-field" id="import-author" placeholder="VD: NXB Bách Khoa" />
+          </div>
+          <div class="form-group">
+            <label for="import-subject">Môn học</label>
+            <select class="select-field" id="import-subject"></select>
+          </div>
+        </div>
+
+        <div class="helper-note">
+          <strong>Mẹo lưu trữ lâu dài:</strong> Sách thêm ở đây được lưu ngay trong trình duyệt (IndexedDB). Nếu muốn thêm sách vĩnh viễn vào mã nguồn web, bạn chỉ cần thả thư mục chứa ảnh vào thư mục <code>books/</code> rồi chạy file <code>cap-nhat-sach.bat</code>.
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-import">Hủy</button>
+        <button type="submit" form="import-book-form" class="btn btn-primary" id="btn-submit-import">Lưu vào thư viện</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KEYBOARD SHORTCUTS ==================== -->
+  <div class="modal-backdrop" id="modal-shortcuts">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Phím tắt trình đọc Ebook</h2>
+        <button class="icon-btn" data-close-modal="modal-shortcuts" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-list">
+          <div class="shortcut-row"><span>Trang sau</span><span class="kbd">→</span></div>
+          <div class="shortcut-row"><span>Trang trước</span><span class="kbd">←</span></div>
+          <div class="shortcut-row"><span>Xem 1 trang</span><span class="kbd">1</span></div>
+          <div class="shortcut-row"><span>Xem 2 trang</span><span class="kbd">2</span></div>
+          <div class="shortcut-row"><span>Cuộn dọc liên tục</span><span class="kbd">3</span></div>
+          <div class="shortcut-row"><span>Phóng to / Thu nhỏ</span><span class="kbd">+ / -</span></div>
+          <div class="shortcut-row"><span>Đặt lại Zoom</span><span class="kbd">0</span></div>
+          <div class="shortcut-row"><span>Vừa rộng / Vừa cao</span><span class="kbd">W</span></div>
+          <div class="shortcut-row"><span>Đánh dấu trang</span><span class="kbd">B</span></div>
+          <div class="shortcut-row"><span>Mở / Đóng Sidebar</span><span class="kbd">S</span></div>
+          <div class="shortcut-row"><span>Chế độ Tập trung</span><span class="kbd">Z</span></div>
+          <div class="shortcut-row"><span>Toàn màn hình</span><span class="kbd">F</span></div>
+          <div class="shortcut-row"><span>Bút Highlight &amp; Vẽ trang</span><span class="kbd">H</span></div>
+          <div class="shortcut-row"><span>Tìm kiếm nhanh toàn cục</span><span class="kbd">Ctrl + K</span></div>
+          <div class="shortcut-row"><span>Xoay trang 90°</span><span class="kbd">R</span></div>
+          <div class="shortcut-row"><span>Nhảy tới trang</span><span class="kbd">G</span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-shortcuts">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD SUBJECT ==================== -->
+  <div class="modal-backdrop" id="modal-add-subject">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Thêm môn học mới</h2>
+        <button class="icon-btn" data-close-modal="modal-add-subject" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="add-subject-form" class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="subject-name-input">Tên môn học *</label>
+            <input type="text" class="input-field" id="subject-name-input" required placeholder="VD: Giải tích 3" />
+          </div>
+          <div class="form-group">
+            <label for="subject-code-input">Mã viết tắt</label>
+            <input type="text" class="input-field" id="subject-code-input" placeholder="VD: GT 3" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject-desc-input">Mô tả ngắn / Nội dung chính</label>
+          <textarea class="textarea-field" id="subject-desc-input" rows="2" placeholder="VD: Chuỗi số, Chuỗi Fourier, Phương trình vi phân..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Màu nhận diện</label>
+          <input type="hidden" id="subject-color-input" value="#274c77" />
+          <div class="color-swatch-row" id="subject-color-swatches"></div>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-add-subject">Hủy</button>
+        <button type="submit" form="add-subject-form" class="btn btn-primary">Tạo môn học</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD TEXT DOCUMENT ==================== -->
+  <div class="modal-backdrop" id="modal-add-doc">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:620px;">
+      <div class="modal-header">
+        <h2>Thêm tài liệu tóm tắt / văn bản</h2>
+        <button class="icon-btn" data-close-modal="modal-add-doc" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="add-doc-form" class="modal-body">
+        <div class="form-group">
+          <label for="doc-file-input">Nạp nhanh từ file .txt hoặc .md (tùy chọn)</label>
+          <input type="file" class="input-field" id="doc-file-input" accept=".txt,.md,.json" />
+        </div>
+        <div class="form-group">
+          <label for="doc-title-input">Tên tài liệu *</label>
+          <input type="text" class="input-field" id="doc-title-input" required placeholder="VD: Tóm tắt công thức Chương 1 Maxwell" />
+        </div>
+        <div class="form-group">
+          <label for="doc-content-input">Nội dung tài liệu *</label>
+          <textarea class="textarea-field" id="doc-content-input" rows="8" required placeholder="Dán tóm tắt công thức (VD: Định luật Gauss: ∮D·dS = ∑q | Thông lượng qua mặt kín) hoặc bộ câu hỏi trắc nghiệm..."></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-add-doc">Hủy</button>
+        <button type="submit" form="add-doc-form" class="btn btn-primary">Lưu tài liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VIEW / EDIT SAVED DOCUMENT ==================== -->
+  <div class="modal-backdrop" id="modal-doc-viewer">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:780px;">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+          <h2 id="doc-viewer-heading" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Xem tài liệu</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <div class="segmented-control">
+            <button type="button" class="seg-btn active" id="btn-docv-mode-read">Đọc (KaTeX)</button>
+            <button type="button" class="seg-btn" id="btn-docv-mode-edit">Chỉnh sửa</button>
+          </div>
+          <button class="icon-btn" data-close-modal="modal-doc-viewer" title="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="doc-viewer-read-pane" class="fs-doc-preview-box" style="max-height:58vh;"></div>
+        <div id="doc-viewer-edit-pane" style="display:none;flex-direction:column;gap:10px;">
+          <div class="form-group">
+            <label for="doc-viewer-title-input">Tên tài liệu</label>
+            <input type="text" class="input-field" id="doc-viewer-title-input" />
+          </div>
+          <div class="form-group">
+            <label for="doc-viewer-content-input">Nội dung (hỗ trợ tiêu đề # / ## và công thức LaTeX $...$)</label>
+            <textarea class="textarea-field fs-text-editor" id="doc-viewer-content-input" rows="15"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-docv-open-orig" style="display:none;">Mở file gốc ↗</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-docv-to-studio">Xử lý / Tách Flashcards &amp; Đề</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-doc-viewer">Đóng</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-docv-save" style="display:none;">Lưu thay đổi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD FLASHCARD ==================== -->
+  <div class="modal-backdrop" id="modal-add-flashcard">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:580px;">
+      <div class="modal-header">
+        <h2 id="modal-fc-heading">Tạo Flashcard công thức / khái niệm</h2>
+        <button class="icon-btn" data-close-modal="modal-add-flashcard" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="add-fc-form" class="modal-body">
+        <input type="hidden" id="fc-edit-id" />
+        <input type="hidden" id="fc-source-book-id" />
+        <input type="hidden" id="fc-source-page" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fc-subject-select">Môn học</label>
+            <select class="select-field" id="fc-subject-select"></select>
+          </div>
+          <div class="form-group">
+            <label for="fc-input-tag">Chủ đề / Chương</label>
+            <input type="text" class="input-field" id="fc-input-tag" placeholder="VD: Chương 1 · Công thức" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fc-input-front">Mặt trước (Tên công thức / Câu hỏi) *</label>
+          <input type="text" class="input-field" id="fc-input-front" required placeholder="VD: Biến đổi Fourier liên tục" />
+        </div>
+        <div class="form-group">
+          <label for="fc-input-formula">Công thức (hỗ trợ cả gõ thường lẫn LaTeX — mỗi dòng 1 công thức)</label>
+          <div class="math-symbol-bar" id="math-symbol-bar"></div>
+          <textarea class="textarea-field" id="fc-input-formula" rows="2" style="font-family:var(--font-mono);" placeholder="VD: C_phẳng = εε₀S / d  hoặc  \dfrac{\varepsilon\varepsilon_0 S}{d}"></textarea>
+          <div class="fc-formula-preview" id="fc-formula-preview">
+            <span style="font-size:12px;color:var(--ink-muted);">Xem trước công thức hiển thị đẹp tại đây...</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fc-input-back">Giải thích ý nghĩa / Điều kiện áp dụng</label>
+          <textarea class="textarea-field" id="fc-input-back" rows="3" placeholder="Giải thích các đại lượng và bản chất vật lý/toán học..."></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-add-flashcard">Hủy</button>
+        <button type="submit" form="add-fc-form" class="btn btn-primary">Lưu Flashcard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BULK FLASHCARDS ==================== -->
+  <div class="modal-backdrop" id="modal-bulk-flashcard">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:620px;">
+      <div class="modal-header">
+        <h2>Tạo nhanh nhiều Flashcards từ văn bản</h2>
+        <button class="icon-btn" data-close-modal="modal-bulk-flashcard" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="bulk-fc-form" class="modal-body">
+        <div class="helper-note">
+          Mỗi dòng là 1 thẻ theo dạng: <code>Tên công thức: Công thức | Giải thích ngắn</code> (hoặc dán mảng JSON).
+        </div>
+        <div class="form-group">
+          <label for="bulk-fc-text">Nội dung cần tách thành Flashcards</label>
+          <textarea class="textarea-field" id="bulk-fc-text" rows="9" required placeholder="Định luật Ohm: U = I · R | Áp dụng cho đoạn mạch thuần trở&#10;Định luật Kirchhoff 1: ∑ I_vào = ∑ I_ra | Bảo toàn điện tích tại nút"></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-bulk-flashcard">Hủy</button>
+        <button type="submit" form="bulk-fc-form" class="btn btn-primary">Tách &amp; Thêm thẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FSRS-5 SETTINGS & SCIENCE GUIDE ==================== -->
+  <div class="modal-backdrop" id="modal-fsrs-settings">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:600px;">
+      <div class="modal-header">
+        <h2>Cấu hình Thuật toán FSRS-5 &amp; Khoa học Trí nhớ</h2>
+        <button class="icon-btn" data-close-modal="modal-fsrs-settings" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="fsrs-settings-form" class="modal-body">
+        <div class="form-group">
+          <label for="fsrs-retention-slider">Độ nhớ mục tiêu (Desired Retention R)</label>
+          <div class="fsrs-slider-row">
+            <input type="range" id="fsrs-retention-slider" min="80" max="97" step="1" value="90" />
+            <span class="fsrs-retention-badge" id="fsrs-retention-val">90%</span>
+          </div>
+          <div class="helper-note" id="fsrs-retention-hint" style="margin-top:4px;">Điểm ngọt khoa học (88%–92%): cân bằng tối ưu giữa độ bền trí nhớ dài hạn và thời gian ôn mỗi ngày.</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fsrs-new-limit">Giới hạn thẻ mới / ngày</label>
+            <input type="number" class="input-field" id="fsrs-new-limit" min="1" max="200" value="20" />
+          </div>
+          <div class="form-group">
+            <label for="fsrs-leech-threshold">Ngưỡng cảnh báo Hay quên (Leech)</label>
+            <input type="number" class="input-field" id="fsrs-leech-threshold" min="2" max="15" value="4" />
+          </div>
+        </div>
+        <div class="fsrs-toggle-list">
+          <label class="fsrs-toggle-item">
+            <input type="checkbox" id="fsrs-interleaving-chk" checked />
+            <div>
+              <strong>Trộn xen kẽ các chương (Interleaving — Rohrer &amp; Taylor)</strong>
+              <small>Xen kẽ các công thức từ nhiều chương khác nhau giúp não học cách phân biệt dạng bài và tăng trí nhớ dài hạn thay vì học dồn từng khối.</small>
+            </div>
+          </label>
+          <label class="fsrs-toggle-item">
+            <input type="checkbox" id="fsrs-fuzz-chk" checked />
+            <div>
+              <strong>Chống dồn lịch ôn (Fuzzing ±5%)</strong>
+              <small>Tự động giãn nhẹ ngày ôn cho các thẻ dài hạn (&ge;5 ngày) để tránh hiện tượng dồn ứ hàng chục thẻ vào cùng một ngày.</small>
+            </div>
+          </label>
+          <label class="fsrs-toggle-item">
+            <input type="checkbox" id="fsrs-draft-chk" />
+            <div>
+              <strong>Hiện ô nháp tự truy xuất trước khi lật (Generation Effect)</strong>
+              <small>Khuyến khích tự gõ nhanh công thức hoặc ý chính ra trước khi xem đáp án để kích hoạt trí nhớ chủ động sâu hơn.</small>
+            </div>
+          </label>
+        </div>
+        <div class="fsrs-science-note">
+          <strong>Nền tảng khoa học tích hợp:</strong> Thuật toán <strong>FSRS-5 (DSR Model)</strong> chuẩn Anki mới nhất (mô hình hóa Độ khó <em>D</em> có Linear Damping chống "Ease Hell", Độ ổn định <em>S</em>, và Đường cong quên lũy thừa <em>R(t,S)</em>), kết hợp <strong>Active Recall + Rating Lock</strong> (Roediger &amp; Karpicke), <strong>Desirable Difficulties</strong> (Robert Bjork), <strong>Progressive Scaffolding Hints</strong>, và <strong>Leech Detection</strong> theo <em>SuperMemo 20 Rules</em>.
+        </div>
+      </form>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-fsrs-reset-deck" style="color:var(--crimson);">Đặt lại tiến độ môn này</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-fsrs-settings">Hủy</button>
+          <button type="submit" form="fsrs-settings-form" class="btn btn-primary">Lưu cấu hình FSRS-5</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD QUIZ QUESTION ==================== -->
+  <div class="modal-backdrop" id="modal-add-quiz">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:620px;">
+      <div class="modal-header">
+        <h2>Thêm câu hỏi trắc nghiệm hiểu bản chất</h2>
+        <button class="icon-btn" data-close-modal="modal-add-quiz" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="add-quiz-form" class="modal-body">
+        <div class="form-group">
+          <label for="qz-input-question">Câu hỏi *</label>
+          <textarea class="textarea-field" id="qz-input-question" rows="2" required placeholder="VD: Tại sao biến đổi Fourier chỉ áp dụng tốt cho tín hiệu ổn định..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="qz-opt-0">Phương án A *</label>
+            <input type="text" class="input-field" id="qz-opt-0" required />
+          </div>
+          <div class="form-group">
+            <label for="qz-opt-1">Phương án B *</label>
+            <input type="text" class="input-field" id="qz-opt-1" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="qz-opt-2">Phương án C</label>
+            <input type="text" class="input-field" id="qz-opt-2" />
+          </div>
+          <div class="form-group">
+            <label for="qz-opt-3">Phương án D</label>
+            <input type="text" class="input-field" id="qz-opt-3" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="qz-answer-select">Đáp án đúng</label>
+            <select class="select-field" id="qz-answer-select">
+              <option value="0">Phương án A</option>
+              <option value="1">Phương án B</option>
+              <option value="2">Phương án C</option>
+              <option value="3">Phương án D</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qz-input-tag">Chủ đề</label>
+            <input type="text" class="input-field" id="qz-input-tag" placeholder="VD: Chương 1 · Bản chất" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="qz-input-explain">Giải thích bản chất (hiển thị sau khi chọn đáp án)</label>
+          <textarea class="textarea-field" id="qz-input-explain" rows="3" placeholder="Giải thích tại sao đáp án đó đúng để hiểu sâu bản chất..."></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-add-quiz">Hủy</button>
+        <button type="submit" form="add-quiz-form" class="btn btn-primary">Lưu câu hỏi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BULK QUIZ IMPORT ==================== -->
+  <div class="modal-backdrop" id="modal-bulk-quiz">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:640px;">
+      <div class="modal-header">
+        <h2>Nhập nhanh nhiều câu hỏi trắc nghiệm</h2>
+        <button class="icon-btn" data-close-modal="modal-bulk-quiz" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="bulk-qz-form" class="modal-body">
+        <div class="helper-note">
+          Cách nhau 1 dòng trống giữa các câu hỏi (hoặc dán mảng JSON):<br />
+          <code>Câu 1: Nội dung câu hỏi...</code> / <code>A. ...</code> / <code>B. ...</code> / <code>Đáp án: B</code> / <code>Giải thích: ...</code>
+        </div>
+        <div class="form-group">
+          <label for="bulk-qz-text">Danh sách câu hỏi</label>
+          <textarea class="textarea-field" id="bulk-qz-text" rows="10" required placeholder="Câu 1: Hệ thống LTI có hai tính chất cơ bản nào?&#10;A. Tuyến tính và Bất biến theo thời gian&#10;B. Nhân quả và Ổn định&#10;C. Tuần hoàn và Đối xứng&#10;D. Rời rạc và Liên tục&#10;Đáp án: A&#10;Giải thích: LTI là viết tắt của Linear Time-Invariant (Tuyến tính và Bất biến theo thời gian)."></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-bulk-quiz">Hủy</button>
+        <button type="submit" form="bulk-qz-form" class="btn btn-primary">Nhập bộ câu hỏi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD COLLECTED EXAM ==================== -->
+  <div class="modal-backdrop" id="modal-add-exam">
+    <div class="modal-card" role="dialog" aria-modal="true" style="max-width:650px;">
+      <div class="modal-header">
+        <h2>Thêm đề sưu tầm mới</h2>
+        <button class="icon-btn" data-close-modal="modal-add-exam" title="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="add-exam-form" class="modal-body">
+        <div class="form-group">
+          <label for="exam-title-input">Tên bộ đề *</label>
+          <input type="text" class="input-field" id="exam-title-input" required placeholder="VD: Đề thi Giữa kỳ 2025.1 — Mã đề 01" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="exam-source-input">Nguồn / Tác giả</label>
+            <input type="text" class="input-field" id="exam-source-input" placeholder="VD: Đề thi Bách Khoa" />
+          </div>
+          <div class="form-group">
+            <label for="exam-duration-input">Thời gian thi thử (phút)</label>
+            <input type="number" class="input-field" id="exam-duration-input" min="5" max="180" value="30" />
+          </div>
+        </div>
+        <div class="helper-note">
+          Dán danh sách câu hỏi cách nhau 1 dòng trống (hỗ trợ công thức <code>$...$</code> và <code>$$...$$</code>):<br />
+          <code>Câu 1: ...</code> / <code>A. ...</code> / <code>B. ...</code> / <code>Đáp án: B</code> / <code>Giải thích: ...</code>
+        </div>
+        <div class="form-group">
+          <label for="exam-questions-input">Nội dung câu hỏi &amp; lời giải *</label>
+          <textarea class="textarea-field" id="exam-questions-input" rows="9" required placeholder="Câu 1: ...&#10;A. ...&#10;B. ...&#10;C. ...&#10;D. ...&#10;Đáp án: A&#10;Giải thích: ..."></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-add-exam">Hủy</button>
+        <button type="submit" form="add-exam-form" class="btn btn-primary">Lưu đề sưu tầm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING UTILITY: POMODORO ==================== -->
+  <div class="utility-panel" id="panel-pomodoro" role="dialog" aria-label="Đồng hồ tập trung Pomodoro">
+    <div class="utility-panel-head">
+      <h3>Đồng hồ Tập trung (Pomodoro)</h3>
+      <button class="icon-btn" id="btn-close-pomo" style="width:28px;height:28px;" title="Đóng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="utility-panel-body">
+      <div class="pomo-presets">
+        <button class="pomo-preset-btn active" data-pomo-preset="focus">25p Tập trung</button>
+        <button class="pomo-preset-btn" data-pomo-preset="deep">50p Học sâu</button>
+        <button class="pomo-preset-btn" data-pomo-preset="break">5p Nghỉ ngắn</button>
+      </div>
+      <div class="pomo-clock-face">
+        <div class="pomo-mode-label" id="pomo-mode-label">Tập trung Pomodoro</div>
+        <div class="pomo-big-time" id="pomo-big-time">25:00</div>
+        <div style="display:flex;justify-content:center;gap:8px;">
+          <button class="btn btn-primary btn-sm" id="btn-pomo-start">Bắt đầu</button>
+          <button class="btn btn-secondary btn-sm" id="btn-pomo-reset">Đặt lại</button>
+        </div>
+      </div>
+      <div id="pomo-today-stats" style="text-align:center;font-size:12px;color:var(--ink-secondary);font-weight:600;"></div>
+
+      <div style="border-top:1px solid var(--border-subtle);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);">Âm thanh nền tập trung</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+          <button class="pomo-preset-btn active" data-ambient="off">Tắt</button>
+          <button class="pomo-preset-btn" data-ambient="rain">Mưa nhẹ</button>
+          <button class="pomo-preset-btn" data-ambient="brown">Ồn nâu</button>
+          <button class="pomo-preset-btn" data-ambient="library">Thư viện</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-row-head">
+            <span>Âm lượng nền</span>
+          </div>
+          <input type="range" class="range-slider" id="ambient-vol-slider" min="5" max="100" value="35" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING UTILITY: QUICK SCRATCHPAD ==================== -->
+  <div class="utility-panel" id="panel-scratchpad" role="dialog" aria-label="Giấy nháp giải bài nhanh" style="width:360px;">
+    <div class="utility-panel-head">
+      <h3>Giấy nháp giải bài nhanh</h3>
+      <button class="icon-btn" id="btn-close-scratch" style="width:28px;height:28px;" title="Đóng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="utility-panel-body">
+      <textarea class="textarea-field" id="scratchpad-textarea" rows="10" style="font-family:var(--font-mono);font-size:12.5px;line-height:1.6;" placeholder="Ghi nhanh số liệu đề bài, bước biến đổi trung gian hoặc danh sách bài tập cần làm hôm nay..."></textarea>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span id="scratchpad-status" style="font-size:11.5px;color:var(--ink-muted);">Tự động lưu</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-secondary btn-sm" id="btn-scratch-copy">Sao chép</button>
+          <button class="btn btn-ghost btn-sm" id="btn-scratch-clear" style="color:var(--crimson);">Xóa nháp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING UTILITY: CALCULATOR & CONSTANTS ==================== -->
+  <div class="utility-panel" id="panel-calculator" role="dialog" aria-label="Máy tính khoa học và Hằng số Vật lý" style="width:368px;">
+    <div class="utility-panel-head">
+      <h3>Máy tính &amp; Hằng số Vật lý</h3>
+      <button class="icon-btn" id="btn-close-calc" style="width:28px;height:28px;" title="Đóng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="utility-panel-body">
+      <div class="calc-tabs">
+        <button class="calc-tab-btn active" data-calc-tab="eval">Máy tính nhanh</button>
+        <button class="calc-tab-btn" data-calc-tab="const">Bảng hằng số</button>
+      </div>
+
+      <div id="calc-pane-eval" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="calc-output" id="calc-output">0</div>
+        <input type="text" class="input-field" id="calc-expr-input" style="font-family:var(--font-mono);font-size:13px;" placeholder="VD: 1/(4*pi*eps0) * (2e-6)^2 / 0.1^2" />
+        <div class="calc-quick-keys">
+          <button type="button" class="calc-key" data-calc-insert="eps0">ε₀</button>
+          <button type="button" class="calc-key" data-calc-insert="mu0">μ₀</button>
+          <button type="button" class="calc-key" data-calc-insert="pi">π</button>
+          <button type="button" class="calc-key" data-calc-insert="c">c</button>
+          <button type="button" class="calc-key" data-calc-insert="qe">e</button>
+          <button type="button" class="calc-key" data-calc-insert="sqrt(">√(</button>
+          <button type="button" class="calc-key" data-calc-insert="ln(">ln(</button>
+          <button type="button" class="calc-key" data-calc-insert="log(">log(</button>
+          <button type="button" class="calc-key" data-calc-insert="sin(">sin(</button>
+          <button type="button" class="calc-key" data-calc-insert="cos(">cos(</button>
+          <button type="button" class="calc-key" data-calc-insert="^">^</button>
+          <button type="button" class="calc-key" data-calc-insert="e-6">×10⁻⁶</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-calc-eval" style="flex:1;">Tính kết quả (Enter)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-calc-clear">Xóa</button>
+        </div>
+      </div>
+
+      <div id="calc-pane-const" style="display:none;flex-direction:column;gap:8px;">
+        <div style="font-size:11.5px;color:var(--ink-muted);">Bấm vào bất kỳ hằng số nào để sao chép &amp; chèn nhanh vào máy tính:</div>
+        <div class="constants-list" id="physics-constants-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: COMMAND PALETTE (CTRL+K) ==================== -->
+  <div class="modal-backdrop" id="modal-cmd-search">
+    <div class="modal-card cmd-modal-card" role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-muted);flex-shrink:0;">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" id="cmd-search-input" placeholder="Tìm môn học, sách, mục lục, công thức, câu hỏi..." autocomplete="off" />
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="cmd-results" id="cmd-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- SVG Convolution Sharpen Filter for on-the-fly Crisp Text mode -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="studyhub-sharpen">
+        <feConvolveMatrix order="3" kernelMatrix="0 -0.45 0 -0.45 2.8 -0.45 0 -0.45 0" preserveAlpha="true" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Scripts (classic script tags so double-clicking index.html via file:// works cleanly!) -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="books/catalog.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/math-render.js"></script>
+  <script src="js/exam-data.js"></script>
+  <script src="js/exam-data-vl3.js"></script>
+  <script src="js/ee2000-data.js"></script>
+  <script src="js/mln-data.js"></script>
+  <script src="js/fsrs.js"></script>
+  <script src="js/study-data.js"></script>
+  <script src="js/page-flip.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/exams.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/subjects.js"></script>
+  <script src="js/file-extractors.js"></script>
+  <script src="js/file-studio.js"></script>
+  <script src="js/utilities.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

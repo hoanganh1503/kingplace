@@ -1,0 +1,54 @@
+{
+    "title":  "EE2000 — Chương 5: Phép biến đổi Laplace",
+    "author":  "Viện Điện (SEE-HUST) — ĐH Bách Khoa Hà Nội",
+    "publisher":  "ĐH Bách Khoa Hà Nội",
+    "subject":  "Tín hiệu hệ thống",
+    "description":  "Slide bài giảng EE2000 — Chương 5: Biến đổi Laplace hai phía \u0026 một phía, miền hội tụ ROC, bảng biến đổi, tính chất, Laplace ngược, hàm truyền H(s) và ổn định BIBO.",
+    "toc":  [
+                {
+                    "title":  "Bìa — Chương 5: Phép biến đổi Laplace",
+                    "level":  1,
+                    "page":  1
+                },
+                {
+                    "title":  "Biến đổi Laplace hai phía \u0026 Miền hội tụ ROC",
+                    "level":  1,
+                    "page":  5
+                },
+                {
+                    "title":  "Biến đổi Laplace một phía \u0026 Bảng 15 công thức",
+                    "level":  1,
+                    "page":  10
+                },
+                {
+                    "title":  "Các tính chất của Biến đổi Laplace",
+                    "level":  1,
+                    "page":  15
+                },
+                {
+                    "title":  "Định lý Giá trị đầu \u0026 Giá trị cuối",
+                    "level":  2,
+                    "page":  29
+                },
+                {
+                    "title":  "Bảng tóm tắt 11 tính chất Laplace",
+                    "level":  2,
+                    "page":  32
+                },
+                {
+                    "title":  "Biến đổi Laplace ngược (Phân thức tối giản)",
+                    "level":  1,
+                    "page":  34
+                },
+                {
+                    "title":  "Hàm truyền H(s), Dạng chuẩn \u0026 Ghép nối",
+                    "level":  1,
+                    "page":  40
+                },
+                {
+                    "title":  "Điểm cực, Điểm không \u0026 Xét ổn định BIBO",
+                    "level":  1,
+                    "page":  46
+                }
+            ]
+}

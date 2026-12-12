@@ -1,0 +1,59 @@
+{
+    "title":  "EE2000 — Chương 4: Phép biến đổi Fourier",
+    "author":  "Viện Điện (SEE-HUST) — ĐH Bách Khoa Hà Nội",
+    "publisher":  "ĐH Bách Khoa Hà Nội",
+    "subject":  "Tín hiệu hệ thống",
+    "description":  "Slide bài giảng EE2000 — Chương 4: Biến đổi Fourier thuận/ngược, bảng 24 cặp công thức, 12 tính chất, bộ lọc tín hiệu, định lý lấy mẫu Nyquist và điều chế AM.",
+    "toc":  [
+                {
+                    "title":  "Bìa — Chương 4: Phép biến đổi Fourier",
+                    "level":  1,
+                    "page":  1
+                },
+                {
+                    "title":  "Biến đổi Fourier thuận và ngược",
+                    "level":  1,
+                    "page":  6
+                },
+                {
+                    "title":  "Bảng 24 công thức Biến đổi Fourier",
+                    "level":  1,
+                    "page":  11
+                },
+                {
+                    "title":  "Điều kiện tồn tại Biến đổi Fourier",
+                    "level":  2,
+                    "page":  12
+                },
+                {
+                    "title":  "Các tính chất của Biến đổi Fourier",
+                    "level":  1,
+                    "page":  14
+                },
+                {
+                    "title":  "Bảng tóm tắt 12 tính chất Biến đổi Fourier",
+                    "level":  1,
+                    "page":  27
+                },
+                {
+                    "title":  "Định lý Parseval \u0026 Tín hiệu tuần hoàn",
+                    "level":  2,
+                    "page":  34
+                },
+                {
+                    "title":  "Ứng dụng 1: Lọc tín hiệu (LPF, HPF, BPF, Notch)",
+                    "level":  1,
+                    "page":  38
+                },
+                {
+                    "title":  "Ứng dụng 2: Định lý lấy mẫu Nyquist",
+                    "level":  1,
+                    "page":  43
+                },
+                {
+                    "title":  "Ứng dụng 3: Điều chế biên độ (AM)",
+                    "level":  1,
+                    "page":  47
+                }
+            ]
+}

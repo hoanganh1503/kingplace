@@ -1,0 +1,351 @@
+/* ==========================================================================
+   Kingplace — Mobile-First Responsive Overrides (Phones & Tablets)
+   Supports PWA Standalone Mode & Safe Area Insets (iOS / Android)
+   ========================================================================== */
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Bottom Navigation Bar (App-like feel on Phones) */
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    height: calc(60px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(10px);
+  }
+
+  .app-shell.reader-active .mobile-bottom-nav {
+    display: none;
+  }
+
+  .mobile-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 100%;
+    padding: 6px 4px;
+    color: var(--ink-muted);
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 0.15s ease, background 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav-btn svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-btn.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Compact Top Header */
+  .topbar-primary {
+    height: 52px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .top-nav-list,
+  .brand-subtitle,
+  .cmd-search-trigger span,
+  .cmd-search-trigger kbd {
+    display: none;
+  }
+
+  .brand-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-title {
+    font-size: 14.5px;
+  }
+
+  .topbar-utilities {
+    gap: 6px;
+  }
+
+  .cmd-search-trigger {
+    padding: 7px 9px;
+  }
+
+  .theme-switcher {
+    padding: 2px;
+  }
+
+  .theme-pill {
+    padding: 4px 7px;
+    font-size: 11.5px;
+  }
+
+  .pomo-pill {
+    padding: 4px 8px;
+    font-size: 11.5px;
+  }
+
+  /* Horizontally Scrollable Subject Ribbon */
+  .subject-ribbon-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .subject-ribbon-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .subject-ribbon {
+    padding: 7px 12px;
+    flex-wrap: nowrap;
+    min-width: max-content;
+  }
+
+  .ribbon-subjects-list {
+    flex-wrap: nowrap;
+  }
+
+  /* Main View Containers */
+  .view-panel {
+    padding: 14px 12px calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .library-container {
+    gap: 14px;
+  }
+
+  .library-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .library-title {
+    font-size: 20px;
+  }
+
+  .library-actions {
+    width: 100%;
+  }
+
+  .library-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .continue-reading-card {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .spotlight-cover {
+    width: 110px;
+    margin: 0 auto;
+  }
+
+  .library-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .search-box {
+    max-width: none;
+    width: 100%;
+  }
+
+  .filter-pills {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .subjects-grid,
+  .docs-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Subject Workspace */
+  .subject-hero {
+    padding: 16px;
+  }
+
+  .subject-hero-title {
+    font-size: 20px;
+  }
+
+  .workspace-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .workspace-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .workspace-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Flashcards, Quizzes & Exams Touch Targets */
+  .fc-card-face {
+    padding: 20px 16px;
+    min-height: 250px;
+  }
+
+  .fsrs-rating-grid,
+  .fc-rate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+
+  .fsrs-rate-btn,
+  .fc-rate-btn {
+    min-height: 50px;
+  }
+
+  .quiz-card,
+  .exam-question-card {
+    padding: 16px 14px;
+  }
+
+  .quiz-option-btn,
+  .exam-option-btn {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+
+  /* Modals & Utility Panels */
+  .modal-card {
+    width: calc(100vw - 20px) !important;
+    max-width: none !important;
+    max-height: 88vh;
+    margin: 10px;
+  }
+
+  .utility-panel {
+    width: calc(100vw - 20px) !important;
+    right: 10px !important;
+    left: 10px !important;
+    max-height: 82vh;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Prevent iOS Safari Auto-Zoom on Inputs */
+  .input-field,
+  .textarea-field,
+  .select-field {
+    font-size: 16px;
+  }
+
+  /* Ebook Reader on Mobile */
+  .reader-topbar {
+    padding: 0 8px;
+    height: 50px;
+    gap: 4px;
+  }
+
+  .reader-chapter-label,
+  .reader-topbar .segmented-control span,
+  .reader-topbar-right .pomo-pill,
+  #btn-fullscreen,
+  #btn-shortcuts {
+    display: none;
+  }
+
+  .reader-book-title {
+    font-size: 13px;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .reader-drawer {
+    position: fixed;
+    top: 50px;
+    bottom: 48px;
+    left: 0;
+    z-index: 60;
+    width: min(86vw, 320px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .reader-drawer:not(.open) {
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+
+  .nav-arrow-btn {
+    width: 34px;
+    height: 48px;
+    opacity: 0.72;
+  }
+
+  .nav-arrow-btn.prev {
+    left: 6px;
+  }
+
+  .nav-arrow-btn.next {
+    right: 6px;
+  }
+
+  .page-jump-input {
+    font-size: 14px;
+    min-height: 30px;
+  }
+
+  /* Toast positioned safely above Bottom Nav */
+  .toast-container {
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    right: 12px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-nav-btn span {
+    font-size: 10px;
+  }
+}

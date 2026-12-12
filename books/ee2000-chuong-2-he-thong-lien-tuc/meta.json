@@ -1,0 +1,59 @@
+{
+    "title":  "EE2000 — Chương 2: Hệ thống liên tục",
+    "author":  "Viện Điện (SEE-HUST) — ĐH Bách Khoa Hà Nội",
+    "publisher":  "ĐH Bách Khoa Hà Nội",
+    "subject":  "Tín hiệu hệ thống",
+    "description":  "Slide bài giảng EE2000 — Chương 2: Phân loại hệ thống (tuyến tính, bất biến, nhân quả, BIBO), hệ LTI, đáp ứng xung, tích chập và phương trình vi phân.",
+    "toc":  [
+                {
+                    "title":  "Bìa — Chương 2: Hệ thống liên tục",
+                    "level":  1,
+                    "page":  1
+                },
+                {
+                    "title":  "Định nghĩa \u0026 Phân loại hệ thống",
+                    "level":  1,
+                    "page":  3
+                },
+                {
+                    "title":  "Hệ Tuyến tính \u0026 Phi tuyến",
+                    "level":  2,
+                    "page":  5
+                },
+                {
+                    "title":  "Hệ Bất biến \u0026 Có nhớ / Không nhớ",
+                    "level":  2,
+                    "page":  9
+                },
+                {
+                    "title":  "Hệ Nhân quả, Khả nghịch \u0026 Ổn định BIBO",
+                    "level":  2,
+                    "page":  12
+                },
+                {
+                    "title":  "Hệ Tuyến tính Bất biến (LTI) \u0026 Đáp ứng xung",
+                    "level":  1,
+                    "page":  16
+                },
+                {
+                    "title":  "Tích chập \u0026 Tính chất tích chập",
+                    "level":  1,
+                    "page":  20
+                },
+                {
+                    "title":  "Tính tích chập bằng đồ thị",
+                    "level":  2,
+                    "page":  28
+                },
+                {
+                    "title":  "Các tính chất của hệ LTI theo h(t)",
+                    "level":  1,
+                    "page":  31
+                },
+                {
+                    "title":  "Phương trình vi phân \u0026 Đáp ứng y_zs, y_zi",
+                    "level":  1,
+                    "page":  36
+                }
+            ]
+}

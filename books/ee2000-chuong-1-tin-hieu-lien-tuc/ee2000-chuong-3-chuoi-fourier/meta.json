@@ -1,0 +1,54 @@
+{
+    "title":  "EE2000 — Chương 3: Chuỗi Fourier",
+    "author":  "Viện Điện (SEE-HUST) — ĐH Bách Khoa Hà Nội",
+    "publisher":  "ĐH Bách Khoa Hà Nội",
+    "subject":  "Tín hiệu hệ thống",
+    "description":  "Slide bài giảng EE2000 — Chương 3: Tập tín hiệu trực giao, chuỗi Fourier phức, phổ biên độ/pha, điều kiện Dirichlet, định lý Parseval, hàm truyền và hiện tượng Gibbs.",
+    "toc":  [
+                {
+                    "title":  "Bìa — Chương 3: Chuỗi Fourier",
+                    "level":  1,
+                    "page":  1
+                },
+                {
+                    "title":  "Ý tưởng \u0026 Tập tín hiệu trực giao",
+                    "level":  1,
+                    "page":  3
+                },
+                {
+                    "title":  "Định nghĩa Chuỗi Fourier \u0026 Hệ số c_n",
+                    "level":  1,
+                    "page":  8
+                },
+                {
+                    "title":  "Phổ biên độ \u0026 Phổ pha (Miền tần số)",
+                    "level":  2,
+                    "page":  11
+                },
+                {
+                    "title":  "Điều kiện Dirichlet",
+                    "level":  2,
+                    "page":  17
+                },
+                {
+                    "title":  "Tính chất Chuỗi Fourier (Tuyến tính, Đối xứng, Dịch)",
+                    "level":  1,
+                    "page":  19
+                },
+                {
+                    "title":  "Định lý Parseval cho Chuỗi Fourier",
+                    "level":  2,
+                    "page":  24
+                },
+                {
+                    "title":  "Hệ thống LTI với tín hiệu tuần hoàn \u0026 Hàm truyền",
+                    "level":  1,
+                    "page":  27
+                },
+                {
+                    "title":  "Hiện tượng Gibbs",
+                    "level":  1,
+                    "page":  36
+                }
+            ]
+}

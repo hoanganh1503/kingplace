@@ -1,0 +1,23 @@
+{
+  "title": "Bài tập Vật lý Đại cương — Tập 4: Từ học (Quyển 1)",
+  "author": "Đặng Đức Dũng (Chủ biên), Dương Quốc Văn",
+  "publisher": "NXB Bách Khoa Hà Nội",
+  "subject": "Vật lý đại cương 2",
+  "description": "Tóm tắt lý thuyết, bài tập và hướng dẫn giải chi tiết Tập 4 Từ học — Quyển 1 (Chương 1: Từ trường, Chương 2: Hiện tượng cảm ứng điện từ).",
+  "toc": [
+    { "title": "Bìa sách", "page": 1, "level": 1 },
+    { "title": "Lời nói đầu", "page": 4, "level": 1 },
+    { "title": "Mục lục (bản in)", "page": 5, "level": 1 },
+    { "title": "Chương 1. TỪ TRƯỜNG", "page": 6, "level": 1 },
+    { "title": "I. Tóm tắt lý thuyết", "page": 6, "level": 2 },
+    { "title": "1–3. Biot-Savart-Laplace, Chồng chất từ trường", "page": 6, "level": 3 },
+    { "title": "4–8. Ostrogradsky-Gauss, Ampere, Lực từ", "page": 7, "level": 3 },
+    { "title": "II. Bài tập và lời giải tham khảo", "page": 8, "level": 2 },
+    { "title": "Chương 2. HIỆN TƯỢNG CẢM ỨNG ĐIỆN TỪ", "page": 84, "level": 1 },
+    { "title": "I. Tóm tắt lý thuyết", "page": 84, "level": 2 },
+    { "title": "1–4. Suất điện động cảm ứng, tự cảm, hỗ cảm", "page": 84, "level": 3 },
+    { "title": "5–7. Năng lượng từ trường, Mạch RC", "page": 85, "level": 3 },
+    { "title": "8. Mạch RL", "page": 86, "level": 3 },
+    { "title": "II. Bài tập và lời giải tham khảo", "page": 87, "level": 2 }
+  ]
+}

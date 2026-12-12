@@ -1,0 +1,19 @@
+{
+  "name": "Kingplace - Nơi các vị vua ngự trị",
+  "short_name": "Kingplace",
+  "description": "Nền tảng học tập cá nhân: Đọc Ebook 2 trang, Flashcards FSRS-5, Trắc nghiệm Bản chất, Đề sưu tầm & Xử lý File.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f4ef",
+  "theme_color": "#274c77",
+  "icons": [
+    {
+      "src": "icons/kingplace-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
