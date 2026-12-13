@@ -274,6 +274,9 @@
     document.querySelectorAll("[data-nav]").forEach(function (b) { b.classList.remove("active"); });
     document.querySelectorAll(".view-panel").forEach(function (p) { p.classList.remove("active"); });
     qs("view-subject-detail").classList.add("active");
+    if (global.StudyHubUI && global.StudyHubUI.recordSubjectRoute) {
+      global.StudyHubUI.recordSubjectRoute(subjectId, currentTab, options);
+    }
 
     renderSidebarSubjects();
 

@@ -64,7 +64,57 @@
     });
   }
 
-  function switchView(navName) {
+  var navHistory = [];
+  var currentRoute = { type: "nav", nav: "library" };
+  var ignoreNextPopstate = false;
+
+  function routesEqual(a, b) {
+    if (!a || !b || a.type !== b.type) return false;
+    if (a.type === "subject") return a.subjectId === b.subjectId;
+    return a.nav === b.nav;
+  }
+
+  function pushCurrentToHistory() {
+    if (!currentRoute) return;
+    var last = navHistory.length ? navHistory[navHistory.length - 1] : null;
+    if (!routesEqual(last, currentRoute)) {
+      navHistory.push(Object.assign({}, currentRoute));
+      if (navHistory.length > 30) navHistory.shift();
+    }
+    try {
+      if (global.history && global.history.pushState) {
+        global.history.pushState({ kp: true }, "");
+      }
+    } catch (e) {}
+  }
+
+  function updateBackButtonVisibility() {
+    var btn = document.getElementById("btn-global-back");
+    if (!btn) return;
+    var canGoBack = navHistory.length > 0 || (currentRoute && (currentRoute.type !== "nav" || currentRoute.nav !== "library"));
+    btn.hidden = !canGoBack;
+  }
+
+  function recordSubjectRoute(subjectId, tabName, options) {
+    var nextRoute = { type: "subject", subjectId: subjectId, tabName: tabName || "materials" };
+    if (!(options && options.fromBack)) {
+      if (!routesEqual(currentRoute, nextRoute)) {
+        pushCurrentToHistory();
+      }
+    }
+    currentRoute = nextRoute;
+    updateBackButtonVisibility();
+  }
+
+  function switchView(navName, options) {
+    var nextRoute = { type: "nav", nav: navName };
+    if (!(options && options.fromBack)) {
+      if (!routesEqual(currentRoute, nextRoute)) {
+        pushCurrentToHistory();
+      }
+    }
+    currentRoute = nextRoute;
+
     document.querySelectorAll("[data-nav], [data-subject-nav]").forEach(function (btn) {
       btn.classList.toggle("active", btn.dataset.nav === navName);
     });
@@ -94,6 +144,34 @@
       document.getElementById("cs-desc").textContent = mod.desc;
       document.getElementById("view-coming-soon").classList.add("active");
     }
+
+    updateBackButtonVisibility();
+  }
+
+  function goBack() {
+    if (document.querySelector(".modal-backdrop.open")) {
+      closeAllModals();
+      return;
+    }
+    var shell = document.getElementById("app-shell");
+    if (shell && shell.classList.contains("reader-active")) {
+      var readerBack = document.getElementById("btn-back-library");
+      if (readerBack) readerBack.click();
+      return;
+    }
+    if (navHistory.length > 0) {
+      var prev = navHistory.pop();
+      if (prev.type === "subject" && global.StudySubjects) {
+        global.StudySubjects.openSubjectWorkspace(prev.subjectId, prev.tabName || "materials", { fromBack: true });
+      } else {
+        switchView(prev.nav || "library", { fromBack: true });
+      }
+      updateBackButtonVisibility();
+      return;
+    }
+    if (currentRoute.type !== "nav" || currentRoute.nav !== "library") {
+      switchView("library", { fromBack: true });
+    }
   }
 
   function openFileStudio(subjectId) {
@@ -116,6 +194,8 @@
     openModal: openModal,
     closeAllModals: closeAllModals,
     switchView: switchView,
+    goBack: goBack,
+    recordSubjectRoute: recordSubjectRoute,
     openFileStudio: openFileStudio,
     openFileStudioWithDoc: openFileStudioWithDoc
   };
@@ -193,6 +273,39 @@
         switchView("library");
       });
     }
+
+    // Global & Contextual Back Buttons + Phone/Browser Hardware Back + Alt+ArrowLeft
+    ["btn-global-back", "btn-studio-back", "btn-notes-back"].forEach(function (btnId) {
+      var b = document.getElementById(btnId);
+      if (b) {
+        b.addEventListener("click", function () {
+          goBack();
+        });
+      }
+    });
+
+    try {
+      if (global.history && global.history.replaceState) {
+        global.history.replaceState({ kp: true }, "");
+      }
+    } catch (e) {}
+
+    window.addEventListener("popstate", function () {
+      if (ignoreNextPopstate) {
+        ignoreNextPopstate = false;
+        return;
+      }
+      goBack();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.altKey && e.key === "ArrowLeft") {
+        e.preventDefault();
+        goBack();
+      }
+    });
+
+    updateBackButtonVisibility();
 
     // Top Navigation
     document.querySelectorAll("[data-nav]").forEach(function (btn) {

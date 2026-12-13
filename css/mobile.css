@@ -65,9 +65,17 @@
 
   .top-nav-list,
   .brand-subtitle,
+  .global-back-btn span,
   .cmd-search-trigger span,
   .cmd-search-trigger kbd {
     display: none;
+  }
+
+  .global-back-btn {
+    padding: 7px 8px;
+    min-width: 34px;
+    min-height: 34px;
+    justify-content: center;
   }
 
   .brand-logo {
