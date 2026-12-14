@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 6;
+  var CURRENT_SEED_VER = 7;
 
   var memFallback = {};
 
@@ -633,6 +633,23 @@
         SEED_DOCS["triet-hoc-mac-lenin"] = [global.MLN_DATA.doc];
       }
     }
+    if (global.VL3_DATA) {
+      if (Array.isArray(global.VL3_DATA.flashcards)) {
+        var curVl3Seed = Array.isArray(SEED_FLASHCARDS["vat-ly-dai-cuong-3"]) ? SEED_FLASHCARDS["vat-ly-dai-cuong-3"] : [];
+        var seenVl3Ids = {};
+        curVl3Seed.forEach(function (c) { seenVl3Ids[c.id] = true; });
+        global.VL3_DATA.flashcards.forEach(function (c) {
+          if (!seenVl3Ids[c.id]) curVl3Seed.push(c);
+        });
+        SEED_FLASHCARDS["vat-ly-dai-cuong-3"] = curVl3Seed;
+      }
+      if (Array.isArray(global.VL3_DATA.quizzes)) {
+        SEED_QUIZZES["vat-ly-dai-cuong-3"] = global.VL3_DATA.quizzes;
+      }
+      if (Array.isArray(global.VL3_DATA.docs)) {
+        SEED_DOCS["vat-ly-dai-cuong-3"] = global.VL3_DATA.docs;
+      }
+    }
 
     var ver = readJson(SEED_VER_KEY) || 1;
     if (ver >= CURRENT_SEED_VER) return;
@@ -663,10 +680,17 @@
         fcMap["vat-ly-dai-cuong-2"] = userCustomCards.concat(upgradedSeeds);
       }
 
-      // v4: Seed VL3 atomic formula deck if not yet present, and ensure every card has FSRS state
-      if (!Array.isArray(fcMap["vat-ly-dai-cuong-3"]) || !fcMap["vat-ly-dai-cuong-3"].some(function (c) { return c.id && c.id.indexOf("fc-vl3-") === 0; })) {
+      // v4 + v7: Seed VL3 atomic formula deck non-destructively (append any missing fc-vl3-* cards)
+      if (Array.isArray(SEED_FLASHCARDS["vat-ly-dai-cuong-3"])) {
         var existingVl3 = Array.isArray(fcMap["vat-ly-dai-cuong-3"]) ? fcMap["vat-ly-dai-cuong-3"] : [];
-        fcMap["vat-ly-dai-cuong-3"] = existingVl3.concat(JSON.parse(JSON.stringify(SEED_FLASHCARDS["vat-ly-dai-cuong-3"])));
+        var existingVl3Ids = {};
+        existingVl3.forEach(function (c) { if (c && c.id) existingVl3Ids[c.id] = true; });
+        SEED_FLASHCARDS["vat-ly-dai-cuong-3"].forEach(function (seedCard) {
+          if (!existingVl3Ids[seedCard.id]) {
+            existingVl3.push(JSON.parse(JSON.stringify(seedCard)));
+          }
+        });
+        fcMap["vat-ly-dai-cuong-3"] = existingVl3;
       }
 
       // v5: Seed EE2000 Tín hiệu hệ thống atomic formula deck if not yet present
@@ -713,17 +737,42 @@
         var existingQzMln = Array.isArray(qzMap["triet-hoc-mac-lenin"]) ? qzMap["triet-hoc-mac-lenin"] : [];
         qzMap["triet-hoc-mac-lenin"] = existingQzMln.concat(JSON.parse(JSON.stringify(SEED_QUIZZES["triet-hoc-mac-lenin"])));
       }
+      // v7: Seed Vật lý Đại cương 3 conceptual quizzes if not yet present
+      if (Array.isArray(SEED_QUIZZES["vat-ly-dai-cuong-3"]) && (!Array.isArray(qzMap["vat-ly-dai-cuong-3"]) || !qzMap["vat-ly-dai-cuong-3"].some(function (q) { return q.id && q.id.indexOf("qz-vl3-") === 0; }))) {
+        var existingQzVl3 = Array.isArray(qzMap["vat-ly-dai-cuong-3"]) ? qzMap["vat-ly-dai-cuong-3"] : [];
+        qzMap["vat-ly-dai-cuong-3"] = existingQzVl3.concat(JSON.parse(JSON.stringify(SEED_QUIZZES["vat-ly-dai-cuong-3"])));
+      }
       writeJson(QUIZZES_KEY, qzMap);
     }
 
     // v6: Seed Triết học Mác – Lênin outline document cleanly without overwriting user docs
+    var docMap = readJson(DOCS_KEY) || {};
+    var docsDirty = false;
     if (Array.isArray(SEED_DOCS["triet-hoc-mac-lenin"]) && SEED_DOCS["triet-hoc-mac-lenin"].length) {
-      var docMap = readJson(DOCS_KEY) || {};
       var curMlnDocs = Array.isArray(docMap["triet-hoc-mac-lenin"]) ? docMap["triet-hoc-mac-lenin"] : [];
       if (!curMlnDocs.some(function (d) { return d && d.id === "doc-mln-decuong-2025"; })) {
         docMap["triet-hoc-mac-lenin"] = JSON.parse(JSON.stringify(SEED_DOCS["triet-hoc-mac-lenin"])).concat(curMlnDocs);
-        writeJson(DOCS_KEY, docMap);
+        docsDirty = true;
       }
+    }
+    // v7: Seed Vật lý Đại cương 3 formula sheet & syllabus cleanly
+    if (Array.isArray(SEED_DOCS["vat-ly-dai-cuong-3"]) && SEED_DOCS["vat-ly-dai-cuong-3"].length) {
+      var curVl3Docs = Array.isArray(docMap["vat-ly-dai-cuong-3"]) ? docMap["vat-ly-dai-cuong-3"] : [];
+      var seenDocIds = {};
+      curVl3Docs.forEach(function (d) { if (d && d.id) seenDocIds[d.id] = true; });
+      var toPrepend = [];
+      SEED_DOCS["vat-ly-dai-cuong-3"].forEach(function (seedDoc) {
+        if (!seenDocIds[seedDoc.id]) {
+          toPrepend.push(JSON.parse(JSON.stringify(seedDoc)));
+          docsDirty = true;
+        }
+      });
+      if (toPrepend.length) {
+        docMap["vat-ly-dai-cuong-3"] = toPrepend.concat(curVl3Docs);
+      }
+    }
+    if (docsDirty) {
+      writeJson(DOCS_KEY, docMap);
     }
 
     writeJson(SEED_VER_KEY, CURRENT_SEED_VER);
