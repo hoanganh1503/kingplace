@@ -752,10 +752,49 @@
     }
 
     // Active Question Card
+    bindQuizKeyboardShortcuts();
     var q = quizState.questions[quizState.index];
     var chosen = quizState.answers.hasOwnProperty(q.id) ? quizState.answers[q.id] : -1;
     var revealNow = quizState.mode === "practice" && chosen !== -1;
     var srcBook = q.sourceBookId ? findBookById(q.sourceBookId) : null;
+
+    // Numbered Jump Pills Strip above Quiz Card
+    var dotStrip = document.createElement("div");
+    dotStrip.className = "quiz-dot-strip";
+    quizState.questions.forEach(function (item, idx) {
+      var dot = document.createElement("button");
+      var ans = quizState.answers.hasOwnProperty(item.id) ? quizState.answers[item.id] : -1;
+      var cls = "quiz-dot-pill";
+      if (ans !== -1) {
+        if (quizState.mode === "practice") {
+          cls += ans === item.answerIndex ? " is-correct" : " is-wrong";
+        } else {
+          cls += " is-answered";
+        }
+      }
+      if (idx === quizState.index) cls += " is-current";
+      dot.className = cls;
+      dot.textContent = String(idx + 1);
+      dot.title = "Chuyển tới câu " + (idx + 1);
+      dot.addEventListener("click", function () {
+        quizState.index = idx;
+        renderQuizPane(sub);
+      });
+      dotStrip.appendChild(dot);
+    });
+    pane.appendChild(dotStrip);
+
+    var stageWrap = document.createElement("div");
+    stageWrap.className = "quiz-stage-wrap";
+
+    var sidePrev = document.createElement("button");
+    sidePrev.type = "button";
+    sidePrev.className = "quiz-side-arrow prev";
+    sidePrev.id = "btn-qz-side-prev";
+    sidePrev.title = "Câu trước (←)";
+    sidePrev.setAttribute("aria-label", "Câu trước");
+    if (quizState.index === 0) sidePrev.disabled = true;
+    sidePrev.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
 
     var qCard = document.createElement("div");
     qCard.className = "quiz-card";
@@ -772,7 +811,8 @@
         return (
           '<button class="' + cls + '" data-opt-idx="' + idx + '"' + (revealNow ? " disabled" : "") + '>' +
             '<span class="quiz-option-letter">' + String.fromCharCode(65 + idx) + '</span>' +
-            '<span>' + formatMathHtml(opt) + '</span>' +
+            '<span class="quiz-option-text">' + formatMathHtml(opt) + '</span>' +
+            '<kbd class="quiz-key-hint">' + (idx + 1) + '</kbd>' +
           '</button>'
         );
       })
@@ -815,9 +855,54 @@
       '<div class="quiz-footer-nav">' +
         '<button class="btn btn-secondary btn-sm" id="btn-qz-prev"' + (quizState.index === 0 ? " disabled" : "") + '>← Câu trước</button>' +
         '<button class="btn btn-primary btn-sm" id="btn-qz-next">' + (isLast ? "Hoàn thành &amp; Xem kết quả" : "Câu tiếp theo →") + '</button>' +
+      '</div>' +
+      '<div class="quiz-kbd-legend">' +
+        '<span><kbd>1</kbd>–<kbd>4</kbd> Chọn A–D</span>' +
+        '<span><kbd>←</kbd> <kbd>→</kbd> Chuyển câu</span>' +
       '</div>';
 
-    pane.appendChild(qCard);
+    var sideNext = document.createElement("button");
+    sideNext.type = "button";
+    sideNext.className = "quiz-side-arrow next";
+    sideNext.id = "btn-qz-side-next";
+    sideNext.title = isLast ? "Hoàn thành & Xem kết quả (→)" : "Câu tiếp theo (→)";
+    sideNext.setAttribute("aria-label", isLast ? "Xem kết quả" : "Câu tiếp theo");
+    sideNext.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    stageWrap.appendChild(sidePrev);
+    stageWrap.appendChild(qCard);
+    stageWrap.appendChild(sideNext);
+    pane.appendChild(stageWrap);
+
+    function goPrevQuiz() {
+      if (quizState.index > 0) {
+        quizState.index--;
+        renderQuizPane(sub);
+      }
+    }
+    function goNextQuiz() {
+      if (isLast) quizState.finished = true;
+      else quizState.index++;
+      renderQuizPane(sub);
+    }
+
+    // Touch swipe on mobile
+    var qTouchX = 0, qTouchY = 0;
+    qCard.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches.length === 1) {
+        qTouchX = e.touches[0].clientX;
+        qTouchY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    qCard.addEventListener("touchend", function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - qTouchX;
+      var dy = e.changedTouches[0].clientY - qTouchY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goNextQuiz();
+        else goPrevQuiz();
+      }
+    }, { passive: true });
 
     qCard.querySelectorAll("[data-opt-idx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -833,21 +918,10 @@
       });
     }
 
-    qCard.querySelector("#btn-qz-prev").addEventListener("click", function () {
-      if (quizState.index > 0) {
-        quizState.index--;
-        renderQuizPane(sub);
-      }
-    });
-
-    qCard.querySelector("#btn-qz-next").addEventListener("click", function () {
-      if (isLast) {
-        quizState.finished = true;
-      } else {
-        quizState.index++;
-      }
-      renderQuizPane(sub);
-    });
+    sidePrev.addEventListener("click", goPrevQuiz);
+    sideNext.addEventListener("click", goNextQuiz);
+    qCard.querySelector("#btn-qz-prev").addEventListener("click", goPrevQuiz);
+    qCard.querySelector("#btn-qz-next").addEventListener("click", goNextQuiz);
 
     qCard.querySelector("#btn-del-this-quiz").addEventListener("click", function () {
       if (window.confirm("Xóa câu hỏi trắc nghiệm này?")) {
@@ -856,6 +930,60 @@
         renderSidebarSubjects();
         renderSubjectWorkspace();
         global.StudyHubUI.toast("Đã xóa câu hỏi");
+      }
+    });
+  }
+
+  var quizShortcutsBound = false;
+  function bindQuizKeyboardShortcuts() {
+    if (quizShortcutsBound) return;
+    quizShortcutsBound = true;
+    document.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      var tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (document.querySelector(".modal-backdrop.open")) return;
+      var shell = qs("app-shell");
+      if (shell && shell.classList.contains("reader-active")) return;
+      var detailView = qs("view-subject-detail");
+      var quizPane = qs("sub-pane-quiz");
+      if (!detailView || !detailView.classList.contains("active") || !quizPane || !quizPane.classList.contains("active")) return;
+      if (quizState.finished || !quizState.questions.length || !currentSubjectId) return;
+
+      var sub = global.StudyCourses.getSubjectById(currentSubjectId);
+      if (!sub) return;
+      var q = quizState.questions[quizState.index];
+      if (!q) return;
+
+      var optIdx = -1;
+      var lower = (e.key || "").toLowerCase();
+      if (e.key === "1" || lower === "a") optIdx = 0;
+      else if (e.key === "2" || lower === "b") optIdx = 1;
+      else if (e.key === "3" || lower === "c") optIdx = 2;
+      else if (e.key === "4" || lower === "d") optIdx = 3;
+
+      if (optIdx >= 0 && optIdx < (q.options ? q.options.length : 0)) {
+        var alreadyLocked = quizState.mode === "practice" && quizState.answers.hasOwnProperty(q.id);
+        if (!alreadyLocked) {
+          e.preventDefault();
+          quizState.answers[q.id] = optIdx;
+          renderQuizPane(sub);
+        }
+        return;
+      }
+
+      if (e.key === "ArrowLeft" && quizState.index > 0) {
+        e.preventDefault();
+        quizState.index--;
+        renderQuizPane(sub);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        if (quizState.index >= quizState.questions.length - 1) {
+          quizState.finished = true;
+        } else {
+          quizState.index++;
+        }
+        renderQuizPane(sub);
       }
     });
   }

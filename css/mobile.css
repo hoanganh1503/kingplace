@@ -256,6 +256,16 @@
     font-size: 13.5px;
   }
 
+  .quiz-side-arrow,
+  .quiz-key-hint,
+  .quiz-kbd-legend {
+    display: none;
+  }
+
+  .quiz-stage-wrap {
+    gap: 0;
+  }
+
   /* Modals & Utility Panels */
   .modal-card {
     width: calc(100vw - 20px) !important;

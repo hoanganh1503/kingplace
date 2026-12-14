@@ -398,6 +398,7 @@
     }
 
     // Main 2-Column Layout: Active Question + Question Map
+    bindExamKeyboardShortcuts();
     var layout = document.createElement("div");
     layout.className = "exam-runner-layout";
 
@@ -407,6 +408,19 @@
     var q = qsList[runner.index];
     var isEssay = q.type === "essay";
     var isLast = runner.index === total - 1;
+
+    var stageWrap = document.createElement("div");
+    stageWrap.className = "quiz-stage-wrap";
+
+    var sidePrev = document.createElement("button");
+    sidePrev.type = "button";
+    sidePrev.className = "quiz-side-arrow prev";
+    sidePrev.id = "btn-ex-side-prev";
+    sidePrev.title = "Câu trước (←)";
+    sidePrev.setAttribute("aria-label", "Câu trước");
+    if (runner.index === 0) sidePrev.disabled = true;
+    sidePrev.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+
     var qCard = document.createElement("div");
     qCard.className = "quiz-card";
 
@@ -432,9 +446,13 @@
         '<div class="quiz-footer-nav">' +
           '<button class="btn btn-secondary btn-sm" id="btn-ex-prev"' + (runner.index === 0 ? " disabled" : "") + '>← Câu trước</button>' +
           '<button class="btn btn-primary btn-sm" id="btn-ex-next">' + (isLast ? (runner.submitted ? "Về câu 1" : "Hoàn thành &amp; Chấm điểm") : "Câu tiếp theo →") + '</button>' +
+        '</div>' +
+        '<div class="quiz-kbd-legend">' +
+          '<span><kbd>←</kbd> <kbd>→</kbd> Chuyển câu</span>' +
         '</div>';
 
-      mainCol.appendChild(qCard);
+      stageWrap.appendChild(sidePrev);
+      stageWrap.appendChild(qCard);
 
       qCard.querySelector("#btn-toggle-essay-sol").addEventListener("click", function () {
         runner.revealed[q.id] = !showEssaySol;
@@ -459,7 +477,8 @@
           return (
             '<button class="' + cls + '" data-ex-opt="' + idx + '"' + (showAnswer ? " disabled" : "") + '>' +
               '<span class="quiz-option-letter">' + String.fromCharCode(65 + idx) + '</span>' +
-              '<span>' + formatInline(opt) + '</span>' +
+              '<span class="quiz-option-text">' + formatInline(opt) + '</span>' +
+              '<kbd class="quiz-key-hint">' + (idx + 1) + '</kbd>' +
             '</button>'
           );
         })
@@ -502,9 +521,14 @@
         '<div class="quiz-footer-nav">' +
           '<button class="btn btn-secondary btn-sm" id="btn-ex-prev"' + (runner.index === 0 ? " disabled" : "") + '>← Câu trước</button>' +
           '<button class="btn btn-primary btn-sm" id="btn-ex-next">' + (isLast ? (runner.submitted ? "Về câu 1" : "Hoàn thành &amp; Chấm điểm") : "Câu tiếp theo →") + '</button>' +
+        '</div>' +
+        '<div class="quiz-kbd-legend">' +
+          '<span><kbd>1</kbd>–<kbd>4</kbd> Chọn A–D</span>' +
+          '<span><kbd>←</kbd> <kbd>→</kbd> Chuyển câu</span>' +
         '</div>';
 
-      mainCol.appendChild(qCard);
+      stageWrap.appendChild(sidePrev);
+      stageWrap.appendChild(qCard);
 
       qCard.querySelectorAll("[data-ex-opt]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -522,14 +546,24 @@
       }
     }
 
-    qCard.querySelector("#btn-ex-prev").addEventListener("click", function () {
+    var sideNext = document.createElement("button");
+    sideNext.type = "button";
+    sideNext.className = "quiz-side-arrow next";
+    sideNext.id = "btn-ex-side-next";
+    sideNext.title = isLast ? (runner.submitted ? "Về câu 1 (→)" : "Hoàn thành & Chấm điểm (→)") : "Câu tiếp theo (→)";
+    sideNext.setAttribute("aria-label", isLast ? "Hoàn thành" : "Câu tiếp theo");
+    sideNext.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    stageWrap.appendChild(sideNext);
+    mainCol.appendChild(stageWrap);
+
+    function goPrevExam() {
       if (runner.index > 0) {
         runner.index--;
         renderPane(pane, sub);
       }
-    });
-
-    qCard.querySelector("#btn-ex-next").addEventListener("click", function () {
+    }
+    function goNextExam() {
       if (isLast) {
         if (runner.submitted) {
           runner.index = 0;
@@ -541,7 +575,30 @@
         runner.index++;
         renderPane(pane, sub);
       }
-    });
+    }
+
+    // Touch swipe on mobile
+    var eTouchX = 0, eTouchY = 0;
+    qCard.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches.length === 1) {
+        eTouchX = e.touches[0].clientX;
+        eTouchY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    qCard.addEventListener("touchend", function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - eTouchX;
+      var dy = e.changedTouches[0].clientY - eTouchY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goNextExam();
+        else goPrevExam();
+      }
+    }, { passive: true });
+
+    sidePrev.addEventListener("click", goPrevExam);
+    sideNext.addEventListener("click", goNextExam);
+    qCard.querySelector("#btn-ex-prev").addEventListener("click", goPrevExam);
+    qCard.querySelector("#btn-ex-next").addEventListener("click", goNextExam);
 
     // Right Column: Question Navigator Map
     var mapCard = document.createElement("aside");
@@ -587,6 +644,58 @@
     layout.appendChild(mainCol);
     layout.appendChild(mapCard);
     pane.appendChild(layout);
+  }
+
+  var examShortcutsBound = false;
+  function bindExamKeyboardShortcuts() {
+    if (examShortcutsBound) return;
+    examShortcutsBound = true;
+    document.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      var tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (document.querySelector(".modal-backdrop.open")) return;
+      var shell = document.getElementById("app-shell");
+      if (shell && shell.classList.contains("reader-active")) return;
+      var detailView = document.getElementById("view-subject-detail");
+      var examPane = document.getElementById("sub-pane-exams");
+      if (!detailView || !detailView.classList.contains("active") || !examPane || !examPane.classList.contains("active")) return;
+      if (!activeExam || !activeSubject || !Array.isArray(activeExam.questions)) return;
+
+      var qsList = activeExam.questions;
+      var q = qsList[runner.index];
+      if (!q) return;
+
+      if (q.type !== "essay") {
+        var optIdx = -1;
+        var lower = (e.key || "").toLowerCase();
+        if (e.key === "1" || lower === "a") optIdx = 0;
+        else if (e.key === "2" || lower === "b") optIdx = 1;
+        else if (e.key === "3" || lower === "c") optIdx = 2;
+        else if (e.key === "4" || lower === "d") optIdx = 3;
+
+        if (optIdx >= 0 && optIdx < (q.options ? q.options.length : 0)) {
+          var chosen = runner.answers.hasOwnProperty(q.id) ? runner.answers[q.id] : -1;
+          var locked = runner.submitted || (runner.mode === "practice" && (chosen !== -1 || runner.revealed[q.id]));
+          if (!locked) {
+            e.preventDefault();
+            runner.answers[q.id] = optIdx;
+            renderPane(examPane, activeSubject);
+          }
+          return;
+        }
+      }
+
+      if (e.key === "ArrowLeft" && runner.index > 0) {
+        e.preventDefault();
+        runner.index--;
+        renderPane(examPane, activeSubject);
+      } else if (e.key === "ArrowRight" && runner.index < qsList.length - 1) {
+        e.preventDefault();
+        runner.index++;
+        renderPane(examPane, activeSubject);
+      }
+    });
   }
 
   global.StudyExams = {
