@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 7;
+  var CURRENT_SEED_VER = 8;
 
   var memFallback = {};
 
@@ -650,6 +650,26 @@
         SEED_DOCS["vat-ly-dai-cuong-3"] = global.VL3_DATA.docs;
       }
     }
+    if (global.VL2_DATA) {
+      if (Array.isArray(global.VL2_DATA.flashcards)) {
+        var curVl2Seed = Array.isArray(SEED_FLASHCARDS["vat-ly-dai-cuong-2"]) ? SEED_FLASHCARDS["vat-ly-dai-cuong-2"] : [];
+        var seenVl2Ids = {};
+        curVl2Seed.forEach(function (c) { seenVl2Ids[c.id] = true; });
+        global.VL2_DATA.flashcards.forEach(function (c) {
+          if (!seenVl2Ids[c.id]) curVl2Seed.push(c);
+        });
+        SEED_FLASHCARDS["vat-ly-dai-cuong-2"] = curVl2Seed;
+      }
+      if (Array.isArray(global.VL2_DATA.quizzes)) {
+        var curVl2Qz = Array.isArray(SEED_QUIZZES["vat-ly-dai-cuong-2"]) ? SEED_QUIZZES["vat-ly-dai-cuong-2"] : [];
+        var seenVl2QzIds = {};
+        curVl2Qz.forEach(function (q) { seenVl2QzIds[q.id] = true; });
+        global.VL2_DATA.quizzes.forEach(function (q) {
+          if (!seenVl2QzIds[q.id]) curVl2Qz.push(q);
+        });
+        SEED_QUIZZES["vat-ly-dai-cuong-2"] = curVl2Qz;
+      }
+    }
 
     var ver = readJson(SEED_VER_KEY) || 1;
     if (ver >= CURRENT_SEED_VER) return;
@@ -678,6 +698,19 @@
         });
 
         fcMap["vat-ly-dai-cuong-2"] = userCustomCards.concat(upgradedSeeds);
+      }
+
+      // v8: Append any newly verified PH1120 VL2 formula flashcards non-destructively
+      if (Array.isArray(SEED_FLASHCARDS["vat-ly-dai-cuong-2"])) {
+        var existingVl2 = Array.isArray(fcMap["vat-ly-dai-cuong-2"]) ? fcMap["vat-ly-dai-cuong-2"] : [];
+        var existingVl2Ids = {};
+        existingVl2.forEach(function (c) { if (c && c.id) existingVl2Ids[c.id] = true; });
+        SEED_FLASHCARDS["vat-ly-dai-cuong-2"].forEach(function (seedCard) {
+          if (!existingVl2Ids[seedCard.id]) {
+            existingVl2.push(JSON.parse(JSON.stringify(seedCard)));
+          }
+        });
+        fcMap["vat-ly-dai-cuong-2"] = existingVl2;
       }
 
       // v4 + v7: Seed VL3 atomic formula deck non-destructively (append any missing fc-vl3-* cards)
@@ -723,9 +756,18 @@
       if (Array.isArray(qzMap["vat-ly-dai-cuong-2"])) {
         var seedQzById = {};
         SEED_QUIZZES["vat-ly-dai-cuong-2"].forEach(function (q) { seedQzById[q.id] = q; });
+        var existingQzVl2Ids = {};
         qzMap["vat-ly-dai-cuong-2"] = qzMap["vat-ly-dai-cuong-2"].map(function (existing) {
+          if (existing && existing.id) existingQzVl2Ids[existing.id] = true;
           return seedQzById[existing.id] ? Object.assign({}, seedQzById[existing.id]) : existing;
         });
+        SEED_QUIZZES["vat-ly-dai-cuong-2"].forEach(function (seedQz) {
+          if (!existingQzVl2Ids[seedQz.id]) {
+            qzMap["vat-ly-dai-cuong-2"].push(JSON.parse(JSON.stringify(seedQz)));
+          }
+        });
+      } else if (Array.isArray(SEED_QUIZZES["vat-ly-dai-cuong-2"])) {
+        qzMap["vat-ly-dai-cuong-2"] = JSON.parse(JSON.stringify(SEED_QUIZZES["vat-ly-dai-cuong-2"]));
       }
       // v5: Seed EE2000 conceptual quizzes if not yet present
       if (Array.isArray(SEED_QUIZZES["tin-hieu-he-thong"]) && (!Array.isArray(qzMap["tin-hieu-he-thong"]) || !qzMap["tin-hieu-he-thong"].some(function (q) { return q.id && q.id.indexOf("qz-thht-") === 0; }))) {
