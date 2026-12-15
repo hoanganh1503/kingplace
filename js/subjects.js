@@ -169,6 +169,11 @@
     var grid = qs("subjects-overview-grid");
     if (!grid) return;
     var subjects = global.StudyCourses.getSubjects();
+    var restoreBtn = qs("btn-restore-builtin-subjects");
+    if (restoreBtn && global.StudyCourses.getMissingBuiltinSubjects) {
+      var missing = global.StudyCourses.getMissingBuiltinSubjects();
+      restoreBtn.hidden = missing.length === 0;
+    }
     grid.innerHTML = "";
 
     subjects.forEach(function (sub) {
@@ -190,11 +195,10 @@
       card.className = "subject-card";
       card.style.setProperty("--sub-color", sub.color);
 
-      var delBtn = !sub.builtin
-        ? '<button class="icon-btn" data-del-subject="' + sub.id + '" title="Xóa môn học" style="width:28px;height:28px;">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' +
-          '</button>'
-        : "";
+      var delBtn =
+        '<button class="icon-btn" data-del-subject="' + sub.id + '" title="Xóa môn học" style="width:28px;height:28px;color:var(--crimson);">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' +
+        '</button>';
 
       card.innerHTML =
         '<div class="subject-card-head">' +
@@ -232,6 +236,9 @@
           e.stopPropagation();
           if (window.confirm('Xóa môn "' + sub.name + '" khỏi danh sách?')) {
             global.StudyCourses.deleteSubject(sub.id);
+            if (currentSubjectId === sub.id) {
+              currentSubjectId = null;
+            }
             renderSidebarSubjects();
             renderSubjectsOverview();
             global.StudyHubUI.toast("Đã xóa môn học");
@@ -1207,11 +1214,42 @@
       });
     }
 
+    var btnRestoreBuiltins = qs("btn-restore-builtin-subjects");
+    if (btnRestoreBuiltins) {
+      btnRestoreBuiltins.addEventListener("click", function () {
+        var restored = global.StudyCourses.restoreBuiltinSubjects
+          ? global.StudyCourses.restoreBuiltinSubjects()
+          : 0;
+        renderSidebarSubjects();
+        renderSubjectsOverview();
+        if (restored > 0) {
+          global.StudyHubUI.toast("Đã khôi phục " + restored + " môn mặc định");
+        }
+      });
+    }
+
     // Back to subjects overview
     var btnBackSubs = qs("btn-back-subjects");
     if (btnBackSubs) {
       btnBackSubs.addEventListener("click", function () {
         global.StudyHubUI.switchView("subjects");
+      });
+    }
+
+    var btnDeleteCurrentSub = qs("btn-delete-current-subject");
+    if (btnDeleteCurrentSub) {
+      btnDeleteCurrentSub.addEventListener("click", function () {
+        if (!currentSubjectId) return;
+        var sub = global.StudyCourses.getSubjectById(currentSubjectId);
+        var name = sub ? sub.name : "môn này";
+        if (window.confirm('Xóa môn "' + name + '" khỏi danh sách?')) {
+          global.StudyCourses.deleteSubject(currentSubjectId);
+          currentSubjectId = null;
+          renderSidebarSubjects();
+          renderSubjectsOverview();
+          global.StudyHubUI.switchView("subjects");
+          global.StudyHubUI.toast("Đã xóa môn học");
+        }
       });
     }
 

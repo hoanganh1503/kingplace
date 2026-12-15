@@ -786,7 +786,7 @@
 
   function getSubjects() {
     var saved = readJson(SUBJECTS_KEY);
-    if (!Array.isArray(saved) || !saved.length) {
+    if (!Array.isArray(saved)) {
       writeJson(SUBJECTS_KEY, DEFAULT_SUBJECTS);
       return DEFAULT_SUBJECTS.slice();
     }
@@ -825,6 +825,29 @@
       return s.id !== subjectId;
     });
     saveSubjects(list);
+  }
+
+  function getMissingBuiltinSubjects() {
+    var existing = getSubjects();
+    var existingIds = {};
+    for (var i = 0; i < existing.length; i++) {
+      existingIds[existing[i].id] = true;
+    }
+    return DEFAULT_SUBJECTS.filter(function (s) {
+      return !existingIds[s.id];
+    });
+  }
+
+  function restoreBuiltinSubjects() {
+    var existing = getSubjects();
+    var missing = getMissingBuiltinSubjects();
+    if (!missing.length) return 0;
+    var restored = [];
+    for (var i = 0; i < missing.length; i++) {
+      restored.push(Object.assign({}, missing[i]));
+    }
+    saveSubjects(existing.concat(restored));
+    return restored.length;
   }
 
   function getSubjectById(id) {
@@ -1486,6 +1509,8 @@
     getSubjects: getSubjects,
     addSubject: addSubject,
     deleteSubject: deleteSubject,
+    getMissingBuiltinSubjects: getMissingBuiltinSubjects,
+    restoreBuiltinSubjects: restoreBuiltinSubjects,
     getSubjectById: getSubjectById,
     findSubjectByName: findSubjectByName,
     getDocs: getDocs,
