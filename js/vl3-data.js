@@ -2,8 +2,8 @@
  * Kingplace — Vật lý Đại cương III (PH1130 & PH1131)
  * Bổ sung:
  *  - 2 Tài liệu chuẩn KaTeX: Tổng hợp Công thức 6 Chương (Vũ Tiến Lâm) & Đề cương học phần 15 tuần
- *  - 14 Flashcards FSRS-5 đơn công thức (fc-vl3-19 -> fc-vl3-32) bổ sung đủ 32 thẻ
- *  - 18 Câu trắc nghiệm hiểu bản chất (qz-vl3-1 -> qz-vl3-18) phủ toàn bộ 6 chương
+ *  - 18 Flashcards FSRS-5 đơn công thức (fc-vl3-19 -> fc-vl3-36) bổ sung đủ 36 thẻ
+ *  - 30 Câu trắc nghiệm hiểu bản chất (qz-vl3-1 -> qz-vl3-30) bám sát 100% Đề cương học phần PH1131 (7 Chương)
  * (Lưu ý: 4 Đề tham khảo PH1131 Mã đề 01–04 đã nằm trọn vẹn trong js/exam-data-vl3.js)
  */
 (function (global) {
@@ -63,7 +63,7 @@
         "- Quay mặt phẳng phân cực đối với dung dịch quang hoạt: $\\varphi = [\\alpha] C d$ ($C$: nồng độ dung dịch — dùng xác định nồng độ bằng phân cực kế).",
         "",
         "# CHƯƠNG IV. QUANG HỌC LƯỢNG TỬ",
-        "- Vật đen tuyệt đối (VĐTĐ): hấp thụ hoàn toàn mọi bức xạ điện từ gửi tới nó ($\alpha = 1$).",
+        "- Vật đen tuyệt đối (VĐTĐ): hấp thụ hoàn toàn mọi bức xạ điện từ gửi tới nó ($\\alpha = 1$).",
         "- Công thức Stefan – Boltzmann: $R_T = \\sigma T^4$ với $\\sigma = 5{,}67\\cdot 10^{-8}\\,\\text{W/(m}^2\\cdot\\text{K}^4)$. Với vật xám có hệ số hấp thụ $\\alpha$: $R'_T = \\alpha\\sigma T^4$.",
         "- Định luật dịch chuyển Wien: $\\lambda_{\\max} T = b \\Rightarrow \\lambda_{\\max} = \\dfrac{b}{T}$ với $b = 2{,}898\\cdot 10^{-3}\\,\\text{m}\\cdot\\text{K}$ (trong tài liệu ghi $2{,}896\\cdot 10^{-3}\\,\\text{m}\\cdot\\text{K}$).",
         "- Công thức Planck về năng suất phát xạ đơn sắc: $\\varepsilon_{f,T} = \\dfrac{2\\pi\\nu^2}{c^2}\\dfrac{hf}{e^{hf/(kT)}-1}$ hoặc $\\varepsilon_{\\lambda,T} = \\dfrac{2\\pi h c^2}{\\lambda^5}\\dfrac{1}{e^{hc/(\\lambda kT)}-1}$.",
@@ -240,11 +240,43 @@
       back: "Phụ thuộc cả hai số lượng tử $n$ và $l$ thông qua số bổ chính Rydberg $x$ (phụ thuộc $l$ và nguyên tố). Quy tắc lọc lựa chuyển trạng thái bức xạ: $\\Delta l = \\pm 1$.",
       tag: "Chương 7 · Nguyên tử – Phân tử",
       mastery: 0
+    },
+    {
+      id: "fc-vl3-33",
+      front: "Quang lộ và điều kiện dịch chuyển vân trong giao thoa kế Michelson",
+      formula: "L = n d, \\quad \\Delta d = k\\dfrac{\\lambda}{2}",
+      back: "Quang lộ $L$ là quãng đường ánh sáng truyền được trong chân không cùng thời gian truyền đoạn $d$ trong môi trường chiết suất $n$. Khi gương di động Michelson dịch đoạn $\\Delta d$, có $k$ vân đi qua thị trường kính.",
+      tag: "Chương 1 · Quang lộ & Michelson",
+      mastery: 0
+    },
+    {
+      id: "fc-vl3-34",
+      front: "Định luật tán xạ phân tử Rayleigh về cường độ ánh sáng tán xạ",
+      formula: "I \\propto \\dfrac{1}{\\lambda^4}",
+      back: "Cường độ ánh sáng tán xạ phân tử tỷ lệ nghịch với lũy thừa bậc $4$ của bước sóng $\\lambda$. Ánh sáng bước sóng ngắn (tím, lam) tán xạ mạnh hơn nhiều ánh sáng bước sóng dài (đỏ).",
+      tag: "Chương 4 · Tán xạ ánh sáng",
+      mastery: 0
+    },
+    {
+      id: "fc-vl3-35",
+      front: "Hệ thức liên hệ năng lượng – động lượng trong thuyết tương đối hẹp",
+      formula: "E^2 = p^2 c^2 + m_0^2 c^4",
+      back: "Bất biến Lorentz: với hạt có khối lượng nghỉ $m_0$, năng lượng toàn phần $E = \\gamma m_0 c^2$ và động lượng $p = \\gamma m_0 v$. Với phôtôn ($m_0 = 0$): $E = p c$.",
+      tag: "Chương 5 · Thuyết tương đối hẹp",
+      mastery: 0
+    },
+    {
+      id: "fc-vl3-36",
+      front: "Mức năng lượng lượng tử hóa của dao tử điều hòa một chiều",
+      formula: "E_n = \\left(n + \\dfrac{1}{2}\\right)\\hbar\\omega \\quad (n = 0, 1, 2, \\dots)",
+      back: "Các mức năng lượng cách đều nhau khoảng $\\Delta E = \\hbar\\omega$. Ở trạng thái cơ bản ($n=0$), năng lượng điểm không $E_0 = \\frac{1}{2}\\hbar\\omega > 0$ do hệ thức bất định Heisenberg.",
+      tag: "Chương 7 · Dao tử điều hòa",
+      mastery: 0
     }
   ];
 
   /* ========================================================================
-     18 Conceptual MCQs for Vật lý Đại cương 3 (Chương 1 -> Chương 6)
+     30 Conceptual MCQs for Vật lý Đại cương 3 (PH1131 — Chương 1 -> Chương 7)
      ======================================================================== */
   var VL3_QUIZZES = [
     {
@@ -265,12 +297,12 @@
       tag: "Chương 1 · Giao thoa nguồn dịch chuyển",
       question: "Trong thí nghiệm giao thoa khe Young, nếu nguồn sáng điểm $S$ dịch chuyển song song với đoạn nối hai khe $S_1 S_2$ về phía $S_2$ một đoạn nhỏ, thì:",
       options: [
-        "Hệ vân dịch chuyển ngược chiều (về phía $S_1$) và khoảng vân $i$ không thay đổi.",
-        "Hệ vân dịch chuyển cùng chiều (về phía $S_2$) và khoảng vân $i$ tăng lên.",
         "Hệ vân đứng yên nhưng độ sáng các vân giảm một nửa.",
+        "Hệ vân dịch chuyển cùng chiều (về phía $S_2$) và khoảng vân $i$ tăng lên.",
+        "Hệ vân dịch chuyển ngược chiều (về phía $S_1$) và khoảng vân $i$ không thay đổi.",
         "Khoảng vân $i$ thay đổi tỷ lệ thuận với độ dịch chuyển của $S$."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Do hiệu quang lộ từ $S'$ là $\\Delta L = \\frac{ax_0}{d} + \\frac{ax}{D}$, tại vân trung tâm $\\Delta L = 0 \\Rightarrow x = -\\frac{x_0 D}{d}$: hệ vân dịch chuyển **ngược chiều** với nguồn $S$, còn khoảng vân $i = \\lambda D/a$ hoàn toàn không đổi."
     },
     {
@@ -279,11 +311,11 @@
       question: "Khi quan sát giao thoa ánh sáng phản xạ trên nêm không khí hoặc vân tròn Newton (chiếu vuông góc), tại nơi bề dày lớp không khí $d = 0$ (cạnh nêm hoặc tâm tiếp xúc) luôn quan sát thấy gì và vì sao?",
       options: [
         "Luôn là vân sáng vì hai tia phản xạ đi quãng đường bằng nhau.",
-        "Luôn là vân tối vì tia phản xạ trên mặt thủy tinh phía dưới bị nhảy pha $\\pi$ (tương đương mất $\\lambda/2$).",
+        "Không có hiện tượng giao thoa tại vị trí tiếp xúc.",
         "Có thể sáng hoặc tối tùy thuộc vào bước sóng ánh sáng chiếu tới.",
-        "Không có hiện tượng giao thoa tại vị trí tiếp xúc."
+        "Luôn là vân tối vì tia phản xạ trên mặt thủy tinh phía dưới bị nhảy pha $\\pi$ (tương đương mất $\\lambda/2$)."
       ],
-      answerIndex: 1,
+      answerIndex: 3,
       explanation: "Tại $d=0$, hiệu đường đi hình học bằng $0$, nhưng tia phản xạ ở mặt dưới (từ không khí $n=1$ gặp thủy tinh $n>1$) chịu sự đảo pha $\\pi$ làm hiệu quang lộ $\\Delta L = 2d - \\lambda/2 = -\\lambda/2$ — thỏa mãn điều kiện cực tiểu giao thoa nên **luôn là vân tối** với mọi bước sóng."
     },
     {
@@ -291,12 +323,12 @@
       tag: "Chương 2 · Đới cầu Fresnel",
       question: "Trong nhiễu xạ sóng cầu qua một lỗ tròn nhỏ, nếu kích thước lỗ tròn vừa đúng chứa **2 đới cầu Fresnel** ($n = 2$), cường độ sáng tại điểm $M$ trên trục lỗ tròn sẽ:",
       options: [
-        "Lớn gấp 4 lần cường độ sáng khi không có màn chắn ($4I_0$).",
         "Xấp xỉ bằng $0$ (tối) vì sóng từ hai đới cầu ngược pha nhau từng đôi một.",
+        "Lớn gấp 4 lần cường độ sáng khi không có màn chắn ($4I_0$).",
         "Đúng bằng cường độ sáng $I_0$ khi truyền tự do.",
         "Lớn gấp 2 lần cường độ sáng truyền tự do."
       ],
-      answerIndex: 1,
+      answerIndex: 0,
       explanation: "Biên độ tổng hợp $a_M = \\frac{a_1}{2} \\pm \\frac{a_n}{2}$. Với $n=2$ (chẵn): $a_2 = a_1 - a_2 \\approx 0 \\Rightarrow I \\approx 0$! Ngược lại khi chỉ mở đúng $1$ đới ($n=1$): $a_M = a_1 \\approx 2a_\\infty \\Rightarrow I = 4I_0$."
     },
     {
@@ -317,12 +349,12 @@
       tag: "Chương 2 · Nhiễu xạ 1 khe & Cách tử",
       question: "Điểm khác biệt quan trọng nhất giữa cực đại giữa trong nhiễu xạ qua 1 khe hẹp ($b\\sin\\varphi = k\\lambda$) so với các cực đại thứ cấp hai bên là:",
       options: [
-        "Bề rộng góc của cực đại giữa rộng gấp đôi các cực đại phụ và tập trung phần lớn năng lượng chùm sáng.",
-        "Cực đại giữa có cường độ bằng đúng các cực đại bậc 1 hai bên.",
         "Khi giảm bề rộng khe $b$, cực đại giữa thu hẹp lại.",
+        "Cực đại giữa có cường độ bằng đúng các cực đại bậc 1 hai bên.",
+        "Bề rộng góc của cực đại giữa rộng gấp đôi các cực đại phụ và tập trung phần lớn năng lượng chùm sáng.",
         "Vị trí cực tiểu đầu tiên ứng với $\\sin\\varphi_1 = \\frac{\\lambda}{2b}$."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Các cực tiểu nằm tại $\\sin\\varphi = k\\lambda/b$ ($k = \\pm 1, \\pm 2\\dots$), nên cực đại giữa trải từ $-\\lambda/b$ đến $+\\lambda/b$ (bề rộng góc $2\\lambda/b$, gấp đôi khoảng cách $\\lambda/b$ giữa các cực tiểu khác) và càng thu hẹp $b$ thì dải sáng giữa càng loe rộng."
     },
     {
@@ -331,12 +363,12 @@
       question: "Trong nhiễu xạ tia X qua mạng tinh thể (định luật Bragg $2d\\sin\\theta = k\\lambda$), đại lượng $\\theta$ được định nghĩa là góc nào?",
       options: [
         "Góc hợp bởi tia tới và pháp tuyến của mặt phẳng nguyên tử.",
-        "Góc trượt — tức góc hợp bởi tia tới và **mặt phẳng nguyên tử**.",
+        "Góc giữa hai mặt phẳng nguyên tử kề nhau.",
         "Góc lệch giữa tia phản xạ và tia tới.",
-        "Góc giữa hai mặt phẳng nguyên tử kề nhau."
+        "Góc trượt — tức góc hợp bởi tia tới và **mặt phẳng nguyên tử**."
       ],
-      answerIndex: 1,
-      explanation: "Cần chú ý tránh nhầm với góc tới $i$ trong quang hình! Trong công thức Bragg $2d\\sin\\theta = k\\lambda$, $\\theta$ là góc nghiêng giữa tia tia X tới và chính **mặt phẳng nguyên tử** ($\theta = 90^\\circ - i$)."
+      answerIndex: 3,
+      explanation: "Cần chú ý tránh nhầm với góc tới $i$ trong quang hình! Trong công thức Bragg $2d\\sin\\theta = k\\lambda$, $\\theta$ là góc nghiêng giữa tia X tới và chính **mặt phẳng nguyên tử** ($\\theta = 90^\\circ - i$)."
     },
     {
       id: "qz-vl3-8",
@@ -353,7 +385,7 @@
     },
     {
       id: "qz-vl3-9",
-      tag: "Chương 4 · Thuyết tương đối hẹp",
+      tag: "Chương 5 · Thuyết tương đối hẹp",
       question: "Một thanh chiều dài riêng $l_0$ chuyển động dọc theo trục của nó với tốc độ $v$ đối với quan sát viên đứng yên. Theo thuyết tương đối hẹp, phát biểu nào đúng?",
       options: [
         "Thanh bị dãn dài thêm khi chuyển động nhanh.",
@@ -366,47 +398,47 @@
     },
     {
       id: "qz-vl3-10",
-      tag: "Chương 5 · Vật đen tuyệt đối",
+      tag: "Chương 6 · Vật đen tuyệt đối",
       question: "Khi nhiệt độ tuyệt đối $T$ của một vật đen tuyệt đối tăng lên gấp **2 lần** ($T_2 = 2T_1$), năng suất phát xạ toàn phần $R_T$ và bước sóng cực đại $\\lambda_{\\max}$ thay đổi thế nào?",
       options: [
-        "$R_T$ tăng $16$ lần và $\\lambda_{\\max}$ giảm $2$ lần.",
-        "$R_T$ tăng $4$ lần và $\\lambda_{\\max}$ tăng $2$ lần.",
         "$R_T$ tăng $8$ lần và $\\lambda_{\\max}$ giảm $4$ lần.",
+        "$R_T$ tăng $4$ lần và $\\lambda_{\\max}$ tăng $2$ lần.",
+        "$R_T$ tăng $16$ lần và $\\lambda_{\\max}$ giảm $2$ lần.",
         "$R_T$ tăng $16$ lần và $\\lambda_{\\max}$ không đổi."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Theo Stefan–Boltzmann $R_T = \\sigma T^4 \\Rightarrow$ khi $T$ tăng $2$ lần thì $R_T$ tăng $2^4 = 16$ lần. Theo định luật dịch chuyển Wien $\\lambda_{\\max} = b/T \\Rightarrow$ khi $T$ tăng $2$ lần thì $\\lambda_{\\max}$ giảm $2$ lần (dịch về phía sóng ngắn)."
     },
     {
       id: "qz-vl3-11",
-      tag: "Chương 5 · Hiệu ứng quang điện",
+      tag: "Chương 6 · Hiệu ứng quang điện",
       question: "Trong thí nghiệm quang điện ngoài, nếu tăng cường độ chùm sáng kích thích nhưng vẫn giữ nguyên tần số ánh sáng ($f > f_0$), đại lượng nào sau đây **tăng lên**, còn đại lượng nào **không đổi**?",
       options: [
-        "Cường độ dòng quang điện bão hòa tăng lên; động năng ban đầu cực đại $K_{\\max}$ của quang electron không đổi.",
+        "Giới hạn quang điện $\\lambda_0$ của kim loại giảm xuống.",
         "Động năng ban đầu cực đại $K_{\\max}$ tăng lên; dòng bão hòa không đổi.",
         "Cả $K_{\\max}$ và hiệu điện thế hãm $U_h$ đều tăng tỷ lệ với cường độ sáng.",
-        "Giới hạn quang điện $\\lambda_0$ của kim loại giảm xuống."
+        "Cường độ dòng quang điện bão hòa tăng lên; động năng ban đầu cực đại $K_{\\max}$ của quang electron không đổi."
       ],
-      answerIndex: 0,
+      answerIndex: 3,
       explanation: "Theo phương trình Einstein $hf = A + K_{\\max} = A + eU_h$, $K_{\\max}$ và $U_h$ chỉ phụ thuộc vào **tần số (bước sóng)** ánh sáng tới và công thoát $A$. Tăng cường độ sáng tức là tăng số phôtôn gửi tới mỗi giây, làm tăng số quang electron bứt ra (tăng dòng bão hòa)."
     },
     {
       id: "qz-vl3-12",
-      tag: "Chương 5 · Hiệu ứng Compton",
+      tag: "Chương 6 · Hiệu ứng Compton",
       question: "Trong hiện tượng tán xạ Compton của tia X lên các electron tự do, độ tăng bước sóng $\\Delta\\lambda = \\lambda' - \\lambda = 2\\Lambda_C\\sin^2(\\theta/2)$ phụ thuộc vào yếu tố nào?",
       options: [
-        "Phụ thuộc vào bước sóng $\\lambda$ của tia X tới và khối lượng chất tán xạ.",
         "Chỉ phụ thuộc vào **góc tán xạ $\\theta$** (và cực đại khi tán xạ ngược $\\theta = 180^\\circ$).",
+        "Phụ thuộc vào bước sóng $\\lambda$ của tia X tới và khối lượng chất tán xạ.",
         "Chỉ xảy ra khi dùng ánh sáng nhìn thấy bước sóng dài.",
         "Bằng $0$ ở mọi góc tán xạ khác $0$."
       ],
-      answerIndex: 1,
+      answerIndex: 0,
       explanation: "Độ dịch bước sóng $\\Delta\\lambda = 2\\Lambda_C\\sin^2(\\theta/2)$ hoàn toàn độc lập với bước sóng $\\lambda$ tới và bản chất chất tán xạ, chỉ phụ thuộc góc tán xạ $\\theta$ (khi $\\theta = 180^\\circ \\Rightarrow \\Delta\\lambda_{\\max} = 2\\Lambda_C$). Đây là bằng chứng thực nghiệm chứng tỏ phôtôn mang động lượng $p = h/\\lambda$."
     },
     {
       id: "qz-vl3-13",
-      tag: "Chương 6 · Sóng De Broglie",
-      question: "Một electron và một prôtôn chuyển động phi tương đối tính với **cùng động năng** $W_d$. So sánh bước sóng De Broglie của chúng ($\lambda_e$ và $\\lambda_p$):",
+      tag: "Chương 7 · Sóng De Broglie",
+      question: "Một electron và một prôtôn chuyển động phi tương đối tính với **cùng động năng** $W_d$. So sánh bước sóng De Broglie của chúng ($\\lambda_e$ và $\\lambda_p$):",
       options: [
         "$\\lambda_e = \\lambda_p$ vì cùng động năng.",
         "$\\lambda_e > \\lambda_p$ vì khối lượng electron nhỏ hơn nhiều khối lượng prôtôn ($m_e \\ll m_p$).",
@@ -418,33 +450,33 @@
     },
     {
       id: "qz-vl3-14",
-      tag: "Chương 6 · Hệ thức bất định Heisenberg",
+      tag: "Chương 7 · Hệ thức bất định Heisenberg",
       question: "Hệ quả vật lý trực tiếp nào được suy ra từ hệ thức bất định Heisenberg $\\Delta x \\cdot \\Delta p_x \\ge \\hbar/2$ đối với electron trong nguyên tử hoặc trong giếng thế?",
       options: [
         "Electron luôn chuyển động theo quỹ đạo tròn phẳng xác định như hành tinh quay quanh Mặt Trời.",
+        "Vận tốc của hạt vi mô luôn lớn hơn tốc độ ánh sáng $c$.",
         "Trong nguyên tử hay giếng thế không tồn tại khái niệm quỹ đạo chính xác; năng lượng cơ bản tối thiểu của hạt trong giếng thế luôn dương ($E_1 > 0$).",
-        "Vị trí và động lượng của hạt vi mô có thể đo chính xác đồng thời nếu dùng kính hiển vi đủ tốt.",
-        "Vận tốc của hạt vi mô luôn lớn hơn tốc độ ánh sáng $c$."
+        "Vị trí và động lượng của hạt vi mô có thể đo chính xác đồng thời nếu dùng kính hiển vi đủ tốt."
       ],
-      answerIndex: 1,
+      answerIndex: 2,
       explanation: "Do bị giam trong vùng hẹp $\\Delta x \\sim a$, độ bất định động lượng $\\Delta p_x \\gtrsim \\hbar/a > 0$, nên động năng tối thiểu của hạt không bao giờ bằng $0$ ($E_1 > 0$) và khái niệm quỹ đạo cổ điển mất ý nghĩa trong thế giới vi mô."
     },
     {
       id: "qz-vl3-15",
-      tag: "Chương 6 · Hàm sóng & Phương trình Schrödinger",
+      tag: "Chương 7 · Hàm sóng & Phương trình Schrödinger",
       question: "Trong cơ học lượng tử, đại lượng $|\\psi(x,y,z)|^2\\,dV$ và các điều kiện chuẩn của hàm sóng $\\psi$ có ý nghĩa gì?",
       options: [
-        "$|\\psi|^2 dV$ là xác suất tìm thấy hạt trong phần tử thể tích $dV$; $\\psi$ phải đơn trị, liên tục (kể cả $\\psi'$) và tiến tới $0$ khi $r \\to \\infty$.",
         "$|\\psi|^2 dV$ là điện tích của hạt tại điểm $(x,y,z)$; $\\psi$ có thể gián đoạn tùy ý.",
+        "$|\\psi|^2$ biểu diễn vận tốc tức thời của hạt.",
         "$\\psi$ trực tiếp đo tọa độ chính xác của hạt tại thời điểm $t$.",
-        "$|\\psi|^2$ biểu diễn vận tốc tức thời của hạt."
+        "$|\\psi|^2 dV$ là xác suất tìm thấy hạt trong phần tử thể tích $dV$; $\\psi$ phải đơn trị, liên tục (kể cả $\\psi'$) và tiến tới $0$ khi $r \\to \\infty$."
       ],
-      answerIndex: 0,
+      answerIndex: 3,
       explanation: "Theo cách giải thích xác suất (Max Born): $|\\psi|^2$ là mật độ xác suất và $|\\psi|^2 dV$ là **xác suất tìm thấy hạt** trong thể tích $dV$. Vì thế hàm sóng bắt buộc phải đơn trị, liên tục (với đạo hàm bậc 1 liên tục khi thế năng hữu hạn) và hữu hạn, tiến về $0$ ở vô cùng để tích phân chuẩn hóa hội tụ về $1$."
     },
     {
       id: "qz-vl3-16",
-      tag: "Chương 6 · Giếng thế 1D sâu vô hạn",
+      tag: "Chương 7 · Giếng thế 1D sâu vô hạn",
       question: "Một electron bị giam trong giếng thế 1 chiều sâu vô hạn bề rộng $a$. Xác suất tìm thấy electron ở trạng thái kích thích thứ nhất ($n = 2$) sẽ bằng $0$ tại điểm nào bên trong giếng ($0 < x < a$)?",
       options: [
         "Tại chính giữa giếng $x = a/2$.",
@@ -457,7 +489,7 @@
     },
     {
       id: "qz-vl3-17",
-      tag: "Chương 6 · Giếng thế năng 1D",
+      tag: "Chương 7 · Giếng thế năng 1D",
       question: "Vi hạt trong giếng thế 1D sâu vô hạn có năng lượng cơ bản là $E_1$. Để chuyển từ trạng thái cơ bản ($n=1$) lên trạng thái kích thích thứ **hai** ($n=3$), hạt phải hấp thụ phôtôn có năng lượng bằng:",
       options: [
         "$3 E_1$.",
@@ -470,16 +502,172 @@
     },
     {
       id: "qz-vl3-18",
-      tag: "Chương 7 · Nguyên tử Hydro & Kim loại kiềm",
-      question: "Điểm khác biệt về mức năng lượng và quy tắc chuyển trạng thái giữa nguyên tử Hydro và nguyên tử kim loại kiềm là:",
+      tag: "Chương 7 · Dao tử điều hòa lượng tử",
+      question: "Theo cơ học lượng tử (Mục 7.4.3 đề cương PH1131), phổ năng lượng của một dao tử điều hòa một chiều có tần số góc $\\omega$ có đặc điểm nào sau đây?",
       options: [
-        "Ở Hydro, $E_n$ chỉ phụ thuộc $n$; ở kim loại kiềm, $E_{n,l} = -\\dfrac{Rh}{(n+x)^2}$ phụ thuộc cả $n$ và $l$, và chuyển dời bức xạ tuân theo quy tắc $\\Delta l = \\pm 1$.",
-        "Mức năng lượng trong kim loại kiềm chỉ phụ thuộc $n$ giống hệt nguyên tử Hydro.",
-        "Ở kim loại kiềm, quy tắc lọc lựa là $\\Delta l = 0$.",
-        "Số lượng tử quỹ đạo $l$ có thể nhận giá trị bằng đúng $n$."
+        "Năng lượng biến thiên liên tục và đạt giá trị cực tiểu $E_{\\min} = 0$.",
+        "Năng lượng tỷ lệ với bình phương số lượng tử $E_n \\propto n^2$.",
+        "Năng lượng lượng tử hóa cách đều $E_n = \\left(n + \\dfrac{1}{2}\\right)\\hbar\\omega$ ($n = 0, 1, 2,\\dots$) với năng lượng điểm không $E_0 = \\dfrac{1}{2}\\hbar\\omega > 0$.",
+        "Chỉ tồn tại hai mức năng lượng duy nhất tương ứng $n=0$ và $n=1$."
+      ],
+      answerIndex: 2,
+      explanation: "Khác với giếng thế vô hạn ($E_n \\propto n^2$), các mức năng lượng của dao tử điều hòa **cách đều nhau** một lượng $\\Delta E = \\hbar\\omega$, và ngay ở trạng thái cơ bản ($n=0$) dao tử vẫn dao động với năng lượng điểm không $E_0 = \\frac{1}{2}\\hbar\\omega > 0$ phù hợp với hệ thức bất định Heisenberg."
+    },
+    {
+      id: "qz-vl3-19",
+      tag: "Chương 1 · Quang lộ & Định lý Malus",
+      question: "Trong quang học sóng (Mục 1.1 đề cương PH1131), khái niệm **quang lộ** $L$ và nội dung **Định lý Malus** được phát biểu chuẩn xác như thế nào?",
+      options: [
+        "Quang lộ luôn nhỏ hơn quãng đường hình học trong môi trường chiết suất $n > 1$.",
+        "Quang lộ chỉ được định nghĩa cho ánh sáng đơn sắc truyền trong chân không.",
+        "Định lý Malus khẳng định vận tốc ánh sáng không phụ thuộc vào chiết suất môi trường.",
+        "Quang lộ $L = n d$ (hay $\\int n\\,ds$) là quãng đường ánh sáng đi được trong chân không trong cùng khoảng thời gian truyền trong môi trường; mọi tia sáng giữa hai mặt sóng liên tiếp có quang lộ bằng nhau."
+      ],
+      answerIndex: 3,
+      explanation: "Theo Định lý Malus, các tia sáng xuất phát từ một mặt sóng và vuông góc với nó thì sau bao nhiêu phản xạ/khúc xạ vẫn vuông góc với mặt sóng mới, đồng thời quang lộ dọc theo tất cả các tia giữa hai mặt sóng bất kỳ luôn bằng nhau."
+    },
+    {
+      id: "qz-vl3-20",
+      tag: "Chương 1 · Ánh sáng trắng & Gương Lloyd",
+      question: "Khi làm thí nghiệm giao thoa bằng **ánh sáng trắng** trên khe Young và giao thoa bằng **gương Lloyd** (chiếu ánh sáng là là mặt gương), hiện tượng quan sát được ở vị trí trung tâm (hiệu đường đi hình học bằng $0$) lần lượt là:",
+      options: [
+        "Ở khe Young là vân sáng trắng; ở gương Lloyd tại cạnh tiếp xúc gương luôn là **vân tối** do tia phản xạ trên gương chịu bước nhảy pha $\\pi$ (mất $\\lambda/2$).",
+        "Ở cả hai thí nghiệm đều thu được vân sáng trắng cực đại.",
+        "Ở khe Young vân trung tâm có màu đỏ, còn ở gương Lloyd là vân sáng trắng.",
+        "Ánh sáng trắng không thể tạo vân giao thoa ngay cả tại vân trung tâm."
       ],
       answerIndex: 0,
-      explanation: "Trong nguyên tử nhiều electron (kim loại kiềm), lõi nguyên tử gây tác dụng chắn làm năng lượng phụ thuộc thêm vào số lượng tử quỹ đạo $l$ thông qua số bổ chính Rydberg $x$: $E_{n,l} = -\\frac{Rh}{(n+x)^2}$, và chỉ các chuyển dời thỏa mãn $\\Delta l = \\pm 1$ mới phát/hấp thụ bức xạ (ví dụ vạch cộng hưởng $\\text{Na}(3P \\to 3S)$)."
+      explanation: "Ở khe Young, hiệu quang lộ tại $x=0$ bằng $0$ cho mọi bước sóng nên các màu chồng khít tạo **vân sáng trắng**, hai bên là dải màu cầu vồng. Ở gương Lloyd, tia phản xạ trên mặt gương ($n > 1$) bị đảo pha $\\pi$ (tương đương mất $\\lambda/2$) nên ngay tại mép gương ($d=0$) luôn là **vân tối**."
+    },
+    {
+      id: "qz-vl3-21",
+      tag: "Chương 1 · Giao thoa kế Michelson",
+      question: "Trong giao thoa kế Michelson (Mục 1.5 đề cương PH1131), khi dịch chuyển gương di động $M_1$ tịnh tiến một đoạn $\\Delta d$, ta đếm được $m$ vân giao thoa dịch qua dấu chữ thập của kính ngắm. Bước sóng ánh sáng $\\lambda$ liên hệ với $\\Delta d$ theo hệ thức nào?",
+      options: [
+        "$\\Delta d = m\\lambda$",
+        "$\\Delta d = m\\dfrac{\\lambda}{2}$",
+        "$\\Delta d = m\\dfrac{\\lambda}{4}$",
+        "$\\Delta d = 2m\\lambda$"
+      ],
+      answerIndex: 1,
+      explanation: "Khi gương dịch đi đoạn $\\Delta d$, chùm sáng đi tới gương và phản xạ ngược lại thêm quãng đường $2\\Delta d$, nên hiệu quang lộ thay đổi $2\\Delta d = m\\lambda \\Rightarrow \\Delta d = m\\dfrac{\\lambda}{2}$ (mỗi nửa bước sóng dịch chuyển gương ứng với $1$ vân sáng đi qua)."
+    },
+    {
+      id: "qz-vl3-22",
+      tag: "Chương 2 · Phân biệt Giao thoa & Nhiễu xạ",
+      question: "Theo chuẩn đầu ra M1.1 của đề cương PH1131, điểm giống nhau và khác nhau bản chất nhất giữa hai hiện tượng **Giao thoa** và **Nhiễu xạ** ánh sáng là gì?",
+      options: [
+        "Giao thoa là hiện tượng lượng tử của phôtôn, còn nhiễu xạ là hiện tượng truyền thẳng của tia sáng.",
+        "Nhiễu xạ chỉ xảy ra với tia X, không xảy ra với ánh sáng nhìn thấy.",
+        "Cả hai đều là sự chồng chất của các sóng kết hợp; nhưng giao thoa thường xét chồng chất từ số hữu hạn nguồn kết hợp rời rạc, còn nhiễu xạ là sóng lệch khỏi phương truyền thẳng qua khe/vật cản rồi tự giao thoa giữa vô số nguồn thứ cấp Huygens–Fresnel.",
+        "Giao thoa luôn tạo cực đại sáng đều nhau vô tận, còn nhiễu xạ chỉ tạo một vết tối duy nhất."
+      ],
+      answerIndex: 2,
+      explanation: "Về bản chất vật lý, cả hai đều chứng minh tính sóng và tuân theo nguyên lý chồng chất sóng kết hợp. Về mặt hiện tượng: nhiễu xạ nhấn mạnh sự uốn cong/lan truyền lệch khỏi phương thẳng của mặt sóng qua lỗ hẹp/mép vật cản, tạo các nguồn thứ cấp liên tục giao thoa với nhau."
+    },
+    {
+      id: "qz-vl3-23",
+      tag: "Chương 3 · Ánh sáng tự nhiên & Định luật Malus",
+      question: "Chiếu chùm ánh sáng tự nhiên có cường độ $I_{\\text{tn}}$ truyền lần lượt qua kính phân cực $P_1$ rồi qua kính phân tích $P_2$ có quang trục hợp với nhau góc $\\alpha = 60^\\circ$ (bỏ qua hấp thụ). Cường độ sáng sau $P_1$ và sau $P_2$ lần lượt bằng:",
+      options: [
+        "$I_1 = I_{\\text{tn}}$ và $I_2 = \\dfrac{1}{4}I_{\\text{tn}}$",
+        "$I_1 = \\dfrac{1}{2}I_{\\text{tn}}$ và $I_2 = \\dfrac{1}{4}I_{\\text{tn}}$",
+        "$I_1 = \\dfrac{1}{2}I_{\\text{tn}}$ và $I_2 = \\dfrac{3}{8}I_{\\text{tn}}$",
+        "$I_1 = \\dfrac{1}{2}I_{\\text{tn}}$ và $I_2 = \\dfrac{1}{8}I_{\\text{tn}}$"
+      ],
+      answerIndex: 3,
+      explanation: "Ánh sáng tự nhiên dao động đẳng hướng theo mọi phương nên khi qua kính $P_1$, cường độ giảm đúng một nửa: $I_1 = \\frac{1}{2}I_{\\text{tn}}$. Ánh sáng sau $P_1$ là ánh sáng phân cực phẳng, truyền tiếp qua $P_2$ tuân theo Định luật Malus: $I_2 = I_1\\cos^2(60^\\circ) = \\frac{1}{2}I_{\\text{tn}}\\cdot\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{8}I_{\\text{tn}}$."
+    },
+    {
+      id: "qz-vl3-24",
+      tag: "Chương 3 · Hiệu ứng quay mặt phẳng phân cực",
+      question: "Khi ánh sáng phân cực phẳng truyền qua lớp dung dịch chất quang hoạt (như nước đường) bề dày $d$ và nồng độ $C$, hoặc qua bản tinh thể đơn trục khối lượng riêng $\\rho$, mặt phẳng phân cực quay đi một góc $\\varphi$ tuân theo công thức nào?",
+      options: [
+        "$\\varphi = [\\alpha] C d$ (dung dịch) và $\\varphi = [\\alpha] \\rho d$ (tinh thể)",
+        "$\\varphi = \\dfrac{[\\alpha]}{C d}$",
+        "$\\varphi = [\\alpha] C^2 d$",
+        "Góc quay $\\varphi$ không phụ thuộc vào bề dày $d$ mà chỉ phụ thuộc cường độ sáng tới"
+      ],
+      answerIndex: 0,
+      explanation: "Theo định luật Biot (Mục 3.3 đề cương PH1131), góc quay mặt phẳng phân cực tỷ lệ thuận với nồng độ $C$ (hoặc $\\rho$) và chiều dày $d$ mà tia sáng đi qua. Đây là nguyên lý chế tạo đường kế / phân cực kế dùng trong hóa học và y dược."
+    },
+    {
+      id: "qz-vl3-25",
+      tag: "Chương 4 · Tán xạ Tyndall",
+      question: "Theo Chương 4 đề cương PH1131, điều kiện để ánh sáng truyền thẳng không bị tán xạ và nguyên nhân gây ra **tán xạ Tyndall** là gì?",
+      options: [
+        "Ánh sáng truyền thẳng tốt nhất trong môi trường vẩn có nhiều hạt bụi lơ lửng.",
+        "Ánh sáng truyền thẳng trong môi trường đồng nhất quang học (chiết suất không đổi); tán xạ Tyndall xảy ra trong môi trường vẩn chứa các hạt ngoại lai lơ lửng (khói, sương mù, dung dịch keo) có kích thước cỡ bước sóng ánh sáng.",
+        "Tán xạ Tyndall chỉ xảy ra trong chân không tuyệt đối.",
+        "Tán xạ Tyndall làm tăng bước sóng tia X tương tự hiệu ứng Compton."
+      ],
+      answerIndex: 1,
+      explanation: "Trong môi trường hoàn toàn đồng nhất (không có bất đồng nhất chiết suất), các sóng thứ cấp triệt tiêu theo phương bên và chỉ tăng cường theo phương truyền thẳng. Khi có các hạt lơ lửng gây bất đồng nhất chiết suất, chùm sáng bị tán xạ sang mọi phương (hiệu ứng Tyndall giúp nhìn rõ vệt nắng xuyên qua bụi hay sương)."
+    },
+    {
+      id: "qz-vl3-26",
+      tag: "Chương 4 · Tán xạ phân tử Rayleigh",
+      question: "Ngay cả trong khí quyển sạch không bụi, ánh sáng Mặt Trời vẫn chịu **tán xạ phân tử** (do thăng giáng mật độ phân tử) với cường độ $I \\propto \\dfrac{1}{\\lambda^4}$. Hệ quả tự nhiên nổi bật của quy luật này là:",
+      options: [
+        "Bầu trời ban ngày hoàn toàn đen tối như ngoài vũ trụ.",
+        "Ánh sáng đỏ bước sóng dài tán xạ mạnh nhất vào giữa trưa nên bầu trời có màu đỏ.",
+        "Các tia bước sóng ngắn (xanh lam, tím) bị tán xạ mạnh gấp nhiều lần tia đỏ, khiến bầu trời ban ngày có màu xanh lam, còn lúc hoàng hôn tia sáng truyền xiên qua khí quyển mất hết tia xanh nên Mặt Trời có màu đỏ cam.",
+        "Mọi bước sóng đều tán xạ với cường độ như nhau nên mây và bầu trời luôn cùng một màu."
+      ],
+      answerIndex: 2,
+      explanation: "Vì $\\lambda_{\\text{đỏ}} \\approx 0{,}7\\,\\mu\\text{m}$ và $\\lambda_{\\text{lam}} \\approx 0{,}45\\,\\mu\\text{m}$, tỷ số $\\left(\\frac{0{,}7}{0{,}45}\\right)^4 \\approx 6$, tức ánh sáng xanh lam tán xạ mạnh hơn ánh sáng đỏ gần $6$ lần — giải thích màu xanh của bầu trời quang đãng và màu đỏ khi Mặt Trời lặn."
+    },
+    {
+      id: "qz-vl3-27",
+      tag: "Chương 5 · Hai tiên đề Einstein & Tính đồng thời",
+      question: "Theo thuyết tương đối hẹp Einstein (Mục 5.1–5.3 đề cương PH1131), nhận định nào sau đây ĐÚNG về tính bất biến của tốc độ ánh sáng và **tính tương đối của sự đồng thời**?",
+      options: [
+        "Tốc độ ánh sáng trong chân không thay đổi tùy theo vận tốc nguồn phát sáng.",
+        "Hai biến cố xảy ra đồng thời tại hai vị trí khác nhau trong hệ quy chiếu $K$ thì luôn luôn đồng thời trong mọi hệ quy chiếu $K'$ khác.",
+        "Mọi định luật vật lý đều có dạng khác nhau trong các hệ quy chiếu quán tính.",
+        "Tốc độ ánh sáng $c$ trong chân không như nhau trong mọi hệ quy chiếu quán tính; hai biến cố đồng thời tại hai điểm khác nhau trong hệ $K$ nói chung **không đồng thời** trong hệ $K'$ chuyển động đối với $K$."
+      ],
+      answerIndex: 3,
+      explanation: "Từ 2 tiên đề Einstein (Nguyên lý tương đối + Nguyên lý bất biến của $c$) suy ra biến đổi Lorentz $t' = \\gamma(t - vx/c^2)$: vì số hạng $vx/c^2$ phụ thuộc tọa độ $x$, hai sự kiện cùng thời điểm $t_1 = t_2$ ở hai vị trí $x_1 \\neq x_2$ sẽ cho $t'_1 \\neq t'_2$."
+    },
+    {
+      id: "qz-vl3-28",
+      tag: "Chương 5 · Khối lượng & Hệ thức năng lượng Einstein",
+      question: "Xét một hạt tự do có khối lượng nghỉ $m_0$ chuyển động với tốc độ $v$ trong thuyết tương đối hẹp ($\\gamma = 1/\\sqrt{1-v^2/c^2}$). Biểu thức ĐÚNG của năng lượng toàn phần $E$, động năng $K$ và liên hệ năng lượng – động lượng là:",
+      options: [
+        "$E = \\gamma m_0 c^2,\\quad K = (\\gamma - 1)m_0 c^2,\\quad E^2 = p^2 c^2 + m_0^2 c^4$",
+        "$E = \\dfrac{1}{2}m_0 v^2,\\quad K = \\gamma m_0 c^2,\\quad E = p c^2$",
+        "$E = m_0 c^2,\\quad K = \\gamma m_0 c^2,\\quad E^2 = p^2 c^2 - m_0^2 c^4$",
+        "$E = \\gamma m_0 v^2,\\quad K = \\dfrac{1}{2}\\gamma m_0 v^2$"
+      ],
+      answerIndex: 0,
+      explanation: "Năng lượng toàn phần $E = m c^2 = \\gamma m_0 c^2$ bằng tổng năng lượng nghỉ $E_0 = m_0 c^2$ và động năng $K = E - E_0 = (\\gamma - 1)m_0 c^2$. Khi $v \\ll c$, khai triển cho $K \\approx \\frac{1}{2}m_0 v^2$. Ngoài ra $E^2 - p^2 c^2 = (m_0 c^2)^2$ là bất biến Lorentz."
+    },
+    {
+      id: "qz-vl3-29",
+      tag: "Chương 6 · Kirchhoff, Planck & Hỏa kế quang học",
+      question: "Trong Chương 6 đề cương PH1131 (M3.1–M3.2), phát biểu nào ĐÚNG về Định luật Kirchhoff, giả thuyết lượng tử Planck và ứng dụng đo nhiệt độ bằng **hỏa kế quang học**?",
+      options: [
+        "Theo Kirchhoff, vật có hệ số hấp thụ càng nhỏ thì phát xạ càng mạnh.",
+        "Định luật Kirchhoff khẳng định tỷ số $r_{\\lambda,T}/a_{\\lambda,T}$ là hàm phổ quát chỉ phụ thuộc $\\lambda, T$ (chính bằng năng suất phát xạ của VĐTĐ); giả thuyết Planck ($\\varepsilon = hf$) giải quyết khủng hoảng tử ngoại; hỏa kế quang học dùng các định luật bức xạ nhiệt để đo nhiệt độ lò nung từ xa.",
+        "Công thức Rayleigh–Jeans phù hợp hoàn toàn ở vùng bước sóng ngắn (tử ngoại).",
+        "Hỏa kế quang học phải tiếp xúc trực tiếp vào lõi lò nung mới đo được nhiệt độ."
+      ],
+      answerIndex: 1,
+      explanation: "Định luật Kirchhoff cho thấy vật hấp thụ tốt tia nào thì cũng phát xạ tốt tia đó. Dựa vào Stefan–Boltzmann và Wien/Planck, hỏa kế quang học so sánh độ chói hoặc tổng bức xạ từ vật nóng sáng ở xa mà không cần tiếp xúc."
+    },
+    {
+      id: "qz-vl3-30",
+      tag: "Chương 7 · Hiệu ứng đường ngầm",
+      question: "Trong cơ học lượng tử (Mục 7.4.2 đề cương PH1131), bản chất của **hiệu ứng đường ngầm** (tunneling) là gì?",
+      options: [
+        "Hạt có năng lượng $E < U_0$ luôn bị phản xạ $100\\%$ tại vách rào thế giống như cơ học cổ điển.",
+        "Hạt phải mượn năng lượng vô hạn từ bên ngoài để nhảy qua đỉnh rào thế.",
+        "Với rào thế cao $U_0$ bề rộng hữu hạn, hàm sóng của hạt có năng lượng $E < U_0$ không triệt tiêu ngay lập tức mà suy giảm theo hàm mũ trong rào và còn khác $0$ phía sau rào — tạo xác suất khác $0$ để hạt xuyên qua rào.",
+        "Hiệu ứng đường ngầm chỉ xuất hiện khi thế năng $U_0 = \\infty$."
+      ],
+      answerIndex: 2,
+      explanation: "Do tính sóng của vi hạt, nghiệm phương trình Schrödinger bên trong vùng cấm cổ điển ($E < U_0$) có dạng suy giảm hàm mũ $e^{-\\kappa x}$. Nếu rào thế đủ hẹp, biên độ sóng lọt sang phía bên kia vẫn khác $0$, giải thích được phân rã phóng xạ $\\alpha$ và nguyên lý kính hiển vi quét đường ngầm STM."
     }
   ];
 

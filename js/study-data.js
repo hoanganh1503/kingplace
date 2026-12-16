@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 8;
+  var CURRENT_SEED_VER = 9;
 
   var memFallback = {};
 
@@ -753,37 +753,38 @@
 
     var qzMap = readJson(QUIZZES_KEY);
     if (qzMap) {
-      if (Array.isArray(qzMap["vat-ly-dai-cuong-2"])) {
-        var seedQzById = {};
-        SEED_QUIZZES["vat-ly-dai-cuong-2"].forEach(function (q) { seedQzById[q.id] = q; });
-        var existingQzVl2Ids = {};
-        qzMap["vat-ly-dai-cuong-2"] = qzMap["vat-ly-dai-cuong-2"].map(function (existing) {
-          if (existing && existing.id) existingQzVl2Ids[existing.id] = true;
-          return seedQzById[existing.id] ? Object.assign({}, seedQzById[existing.id]) : existing;
+      var upsertSeedQuizzes = function (subId) {
+        var seedList = SEED_QUIZZES[subId];
+        if (!Array.isArray(seedList)) return;
+        if (!Array.isArray(qzMap[subId])) {
+          qzMap[subId] = JSON.parse(JSON.stringify(seedList));
+          return;
+        }
+        var seedById = {};
+        seedList.forEach(function (q) { seedById[q.id] = q; });
+        var existingIds = {};
+        qzMap[subId] = qzMap[subId].map(function (existing) {
+          var eid = existing && existing.id;
+          if (eid) existingIds[eid] = true;
+          return eid && seedById[eid] ? Object.assign({}, seedById[eid]) : existing;
         });
-        SEED_QUIZZES["vat-ly-dai-cuong-2"].forEach(function (seedQz) {
-          if (!existingQzVl2Ids[seedQz.id]) {
-            qzMap["vat-ly-dai-cuong-2"].push(JSON.parse(JSON.stringify(seedQz)));
+        seedList.forEach(function (seedQz) {
+          if (!existingIds[seedQz.id]) {
+            qzMap[subId].push(JSON.parse(JSON.stringify(seedQz)));
           }
         });
-      } else if (Array.isArray(SEED_QUIZZES["vat-ly-dai-cuong-2"])) {
-        qzMap["vat-ly-dai-cuong-2"] = JSON.parse(JSON.stringify(SEED_QUIZZES["vat-ly-dai-cuong-2"]));
-      }
+      };
+
+      upsertSeedQuizzes("vat-ly-dai-cuong-2");
       // v5: Seed EE2000 conceptual quizzes if not yet present
       if (Array.isArray(SEED_QUIZZES["tin-hieu-he-thong"]) && (!Array.isArray(qzMap["tin-hieu-he-thong"]) || !qzMap["tin-hieu-he-thong"].some(function (q) { return q.id && q.id.indexOf("qz-thht-") === 0; }))) {
         var existingQzThht = Array.isArray(qzMap["tin-hieu-he-thong"]) ? qzMap["tin-hieu-he-thong"] : [];
         qzMap["tin-hieu-he-thong"] = existingQzThht.concat(JSON.parse(JSON.stringify(SEED_QUIZZES["tin-hieu-he-thong"])));
       }
-      // v6: Seed Triết học Mác – Lênin quizzes if not yet present
-      if (Array.isArray(SEED_QUIZZES["triet-hoc-mac-lenin"]) && (!Array.isArray(qzMap["triet-hoc-mac-lenin"]) || !qzMap["triet-hoc-mac-lenin"].some(function (q) { return q.id && q.id.indexOf("qz-mln-") === 0; }))) {
-        var existingQzMln = Array.isArray(qzMap["triet-hoc-mac-lenin"]) ? qzMap["triet-hoc-mac-lenin"] : [];
-        qzMap["triet-hoc-mac-lenin"] = existingQzMln.concat(JSON.parse(JSON.stringify(SEED_QUIZZES["triet-hoc-mac-lenin"])));
-      }
-      // v7: Seed Vật lý Đại cương 3 conceptual quizzes if not yet present
-      if (Array.isArray(SEED_QUIZZES["vat-ly-dai-cuong-3"]) && (!Array.isArray(qzMap["vat-ly-dai-cuong-3"]) || !qzMap["vat-ly-dai-cuong-3"].some(function (q) { return q.id && q.id.indexOf("qz-vl3-") === 0; }))) {
-        var existingQzVl3 = Array.isArray(qzMap["vat-ly-dai-cuong-3"]) ? qzMap["vat-ly-dai-cuong-3"] : [];
-        qzMap["vat-ly-dai-cuong-3"] = existingQzVl3.concat(JSON.parse(JSON.stringify(SEED_QUIZZES["vat-ly-dai-cuong-3"])));
-      }
+      // v6 + v9: Seed/update Triết học Mác – Lênin outline-aligned quizzes cleanly
+      upsertSeedQuizzes("triet-hoc-mac-lenin");
+      // v7 + v9: Seed/update Vật lý Đại cương 3 PH1131 outline-aligned quizzes cleanly
+      upsertSeedQuizzes("vat-ly-dai-cuong-3");
       writeJson(QUIZZES_KEY, qzMap);
     }
 

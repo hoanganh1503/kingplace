@@ -2,7 +2,7 @@
  * Kingplace — Triết học Mác – Lênin (HK 2025.1 — 15 câu trọng tâm)
  * Gồm:
  *  - 1 Tài liệu đầy đủ 15 câu (Phần I: Bộ 6 điểm; Phần II: Bộ 4 điểm)
- *  - 30 Câu trắc nghiệm khoa học (Active Recall + Phân biệt khái niệm + Mẹo nhớ)
+ *  - 40 Câu trắc nghiệm khoa học (bám sát 100% Đề cương 15 câu, phân bố đều đáp án A/B/C/D)
  *  - 15 Flashcards FSRS-5 khung ý chính (1 thẻ / 1 câu đề cương)
  */
 (function (global) {
@@ -125,7 +125,7 @@
   };
 
   /* ========================================================================
-     30 Scientific Active-Recall MCQs covering ALL 15 questions (Câu 1 -> Câu 15)
+     40 Scientific Active-Recall MCQs covering ALL 15 questions (Câu 1 -> Câu 15)
      ======================================================================== */
   var MLN_QUIZZES = [
     // --- Câu 1 & Câu 9: Vấn đề cơ bản của triết học ---
@@ -134,12 +134,12 @@
       tag: "Câu 1 & 9 · Vấn đề cơ bản",
       question: "Theo Ph. Ăngghen, vấn đề cơ bản lớn của mọi triết học (đặc biệt là triết học hiện đại) là gì và gồm mấy mặt?",
       options: [
-        "Mối quan hệ giữa tư duy và tồn tại (vật chất và ý thức), gồm 2 mặt: Bản thể luận và Nhận thức luận.",
         "Mối quan hệ giữa cá nhân và xã hội, gồm 2 mặt: Đạo đức học và Chính trị học.",
+        "Mối quan hệ giữa tư duy và tồn tại (vật chất và ý thức), gồm 2 mặt: Bản thể luận và Nhận thức luận.",
         "Mối quan hệ giữa lý luận và thực tiễn, gồm 3 mặt: Cảm tính, Lý tính và Thực tiễn.",
         "Mối quan hệ giữa lượng và chất, gồm 2 mặt: Thống nhất và Đấu tranh."
       ],
-      answerIndex: 0,
+      answerIndex: 1,
       explanation: "Mẹo nhớ Câu 1 & 9: Ăngghen khẳng định vấn đề cơ bản là quan hệ giữa TƯ DUY với TỒN TẠI (Vật chất & Ý thức), gồm 2 mặt: (1) Bản thể luận (cái nào có trước, quyết định cái nào?) và (2) Nhận thức luận (con người có nhận thức được thế giới không?)."
     },
     {
@@ -160,12 +160,12 @@
       tag: "Câu 1 · Các hình thức CNDV",
       question: "Ba hình thức cơ bản của Chủ nghĩa duy vật (CNDV) trong lịch sử theo đúng trình tự phát triển là:",
       options: [
-        "CNDV chất phác (cổ đại) → CNDV siêu hình (TK XV–XVIII) → CNDV biện chứng (TK XIX).",
         "CNDV siêu hình (cổ đại) → CNDV chất phác (TK XV–XVIII) → CNDV biện chứng (TK XIX).",
         "CNDV chất phác → CNDV chủ quan → CNDV khách quan.",
+        "CNDV chất phác (cổ đại) → CNDV siêu hình (TK XV–XVIII) → CNDV biện chứng (TK XIX).",
         "CNDV tự phát → CNDV thực chứng → CNDV lịch sử."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Mẹo nhớ 3 mốc CNDV: (1) Chất phác (cổ đại: nước, lửa, nguyên tử... trực quan cảm tính); (2) Siêu hình (TK XV–XVIII: cỗ máy khổng lồ, biệt lập, tĩnh tại); (3) Biện chứng (TK XIX: Mác – Ăngghen sáng lập, Lênin phát triển — đỉnh cao)."
     },
     {
@@ -188,12 +188,12 @@
       tag: "Câu 2 · Định nghĩa vật chất",
       question: "Hoàn cảnh khoa học tự nhiên cuối TK XIX – đầu TK XX nào đã làm sụp đổ quan niệm cũ về 'nguyên tử bất biến', đòi hỏi Lênin đưa ra định nghĩa mới về vật chất?",
       options: [
-        "Tia X (Roentgen 1895), Phóng xạ (Becquerel 1896), Điện tử (Thomson 1897), Thuyết tương đối (Einstein 1905–1916).",
         "Định luật vạn vật hấp dẫn (Newton 1687), Định luật bảo toàn khối lượng (Lomonosov).",
+        "Tia X (Roentgen 1895), Phóng xạ (Becquerel 1896), Điện tử (Thomson 1897), Thuyết tương đối (Einstein 1905–1916).",
         "Học thuyết tế bào, Thuyết tiến hóa Darwin và Định luật bảo toàn năng lượng.",
         "Phát minh ra máy hơi nước, động cơ đốt trong và mạng Internet."
       ],
-      answerIndex: 0,
+      answerIndex: 1,
       explanation: "Mẹo nhớ chuỗi năm 1895–1896–1897–1905: 1895 Roentgen (tia X) → 1896 Becquerel (phóng xạ) → 1897 Thomson (điện tử) → 1905–1916 Einstein (Thuyết tương đối). CNDT lợi dụng xuyên tạc 'vật chất tiêu tan' gây khủng hoảng vật lý học."
     },
     {
@@ -201,12 +201,12 @@
       tag: "Câu 2 · Định nghĩa vật chất",
       question: "Theo định nghĩa vật chất của Lênin, thuộc tính cơ bản nhất, duy nhất và phổ biến nhất để phân biệt vật chất với ý thức là gì?",
       options: [
-        "Tồn tại với tư cách là thực tại khách quan, ở bên ngoài ý thức và không lệ thuộc vào ý thức.",
-        "Có khối lượng nghỉ xác định và chiếm một thể tích nhất định trong không gian.",
         "Được cấu tạo từ các nguyên tử không thể phân chia nhỏ hơn được nữa.",
+        "Có khối lượng nghỉ xác định và chiếm một thể tích nhất định trong không gian.",
+        "Tồn tại với tư cách là thực tại khách quan, ở bên ngoài ý thức và không lệ thuộc vào ý thức.",
         "Có khả năng tự sinh ra ý thức ở mọi dạng vật chất vô sinh."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Mẹo nhớ 3 nội dung cốt lõi định nghĩa Lênin: (1) Thực tại khách quan — tồn tại ngoài & không lệ thuộc ý thức (đặc tính duy nhất, phổ biến nhất); (2) Tác động vào giác quan đem lại cảm giác; (3) Ý thức chỉ là sự phản ánh (chép lại, chụp lại, phản ánh) của vật chất."
     },
     {
@@ -214,12 +214,12 @@
       tag: "Câu 2 · Ý nghĩa định nghĩa vật chất",
       question: "Đâu là 3 ý nghĩa khoa học cốt lõi từ định nghĩa vật chất của Lênin?",
       options: [
-        "(1) Giải quyết triệt để cả 2 mặt vấn đề cơ bản trên lập trường CNDVBC; (2) Khắc phục CNDV siêu hình & bác bỏ duy tâm, bất khả tri; (3) Cơ sở xác định vật chất trong đời sống xã hội.",
+        "(1) Chỉ giải quyết mặt bản thể luận; (2) Bỏ qua mặt nhận thức luận; (3) Chỉ áp dụng cho giới tự nhiên vô sinh.",
         "(1) Đồng nhất vật chất với khối lượng; (2) Phủ nhận vai trò của cảm giác; (3) Chứng minh nguyên tử bất biến.",
         "(1) Thay thế hoàn toàn vật lý học bằng triết học; (2) Tách rời vật chất khỏi vận động; (3) Đề cao thuyết bất khả tri.",
-        "(1) Chỉ giải quyết mặt bản thể luận; (2) Bỏ qua mặt nhận thức luận; (3) Chỉ áp dụng cho giới tự nhiên vô sinh."
+        "(1) Giải quyết triệt để cả 2 mặt vấn đề cơ bản trên lập trường CNDVBC; (2) Khắc phục CNDV siêu hình & bác bỏ duy tâm, bất khả tri; (3) Cơ sở xác định vật chất trong đời sống xã hội."
       ],
-      answerIndex: 0,
+      answerIndex: 3,
       explanation: "Mẹo nhớ 3 ý nghĩa Câu 2: Giải quyết triệt để CẢ 2 MẶT — Khắc phục siêu hình & bác bỏ duy tâm/bất khả tri — Mở đường xác định vật chất trong XÃ HỘI (tồn tại xã hội, PTSX vật chất)."
     },
 
@@ -242,12 +242,12 @@
       tag: "Câu 3 · Nguồn gốc xã hội",
       question: "Yếu tố nào giữ vai trò là 'điều kiện đủ, quyết định trực tiếp' sự ra đời của ý thức, và đâu được coi là 'vỏ vật chất' của tư duy?",
       options: [
-        "Nguồn gốc xã hội (Lao động và Ngôn ngữ) quyết định trực tiếp; Ngôn ngữ là 'vỏ vật chất' của tư duy.",
         "Nguồn gốc tự nhiên (Bộ não và Thế giới khách quan) quyết định trực tiếp; Bộ não là 'vỏ vật chất' của tư duy.",
+        "Nguồn gốc xã hội (Lao động và Ngôn ngữ) quyết định trực tiếp; Ngôn ngữ là 'vỏ vật chất' của tư duy.",
         "Chỉ riêng bộ não người quyết định trực tiếp; Cảm giác là 'vỏ vật chất' của tư duy.",
         "Tâm lý động vật quyết định trực tiếp; Công cụ lao động là 'vỏ vật chất' của tư duy."
       ],
-      answerIndex: 0,
+      answerIndex: 1,
       explanation: "Mẹo nhớ Câu 3: Tự nhiên (Bộ não + Thế giới KQ) = Điều kiện CẦN. Xã hội (Lao động + Ngôn ngữ) = Điều kiện ĐỦ, QUYẾT ĐỊNH TRỰC TIẾP. Ngôn ngữ = 'vỏ vật chất' của tư duy (giao tiếp, lưu giữ tri thức, khái quát hóa, trừu tượng hóa)."
     },
     {
@@ -255,12 +255,12 @@
       tag: "Câu 3 · Bản chất ý thức",
       question: "Theo CNDV biện chứng, bản chất của ý thức được khái quát đầy đủ qua 3 đặc trưng nào?",
       options: [
-        "Là hình ảnh chủ quan của thế giới khách quan; là quá trình phản ánh tích cực, sáng tạo; mang bản chất xã hội.",
-        "Là bản sao nguyên xi, thụ động của thế giới vật chất giống như ảnh chụp qua gương.",
         "Là thực thể tinh thần độc lập hoàn toàn với bộ não và hoạt động thực tiễn.",
+        "Là bản sao nguyên xi, thụ động của thế giới vật chất giống như ảnh chụp qua gương.",
+        "Là hình ảnh chủ quan của thế giới khách quan; là quá trình phản ánh tích cực, sáng tạo; mang bản chất xã hội.",
         "Chỉ là phản xạ sinh học thuần túy, không chịu chi phối của quy luật xã hội."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Mẹo nhớ 3 ý Bản chất ý thức: (1) Hình ảnh CHỦ QUAN của thế giới KHÁCH QUAN (nội dung khách quan, hình thức chủ quan); (2) Phản ánh TÍCH CỰC, SÁNG TẠO (tạo tri thức mới, tiên đoán, chỉ đạo thực tiễn); (3) Mang BẢN CHẤT XÃ HỘI."
     },
 
@@ -270,12 +270,12 @@
       tag: "Câu 4 · Nguyên tắc Phát triển",
       question: "Bốn tính chất cơ bản của sự phát triển theo Nguyên lý về sự phát triển là gì?",
       options: [
-        "Tính khách quan, Tính phổ biến, Tính kế thừa, Tính đa dạng phong phú.",
+        "Tính đơn giản, Tính cơ học, Tính tuyến tính, Tính tách rời.",
         "Tính chủ quan, Tính ngẫu nhiên, Tính lặp lại tuần hoàn, Tính bất biến.",
         "Tính tạm thời, Tính tuyệt đối, Tính đối lập, Tính điều hòa.",
-        "Tính đơn giản, Tính cơ học, Tính tuyến tính, Tính tách rời."
+        "Tính khách quan, Tính phổ biến, Tính kế thừa, Tính đa dạng phong phú."
       ],
-      answerIndex: 0,
+      answerIndex: 3,
       explanation: "Mẹo nhớ 4 tính chất Câu 4: Khách quan (do mâu thuẫn nội tại) — Phổ biến (tự nhiên, xã hội, tư duy) — Kế thừa (không phủ định sạch trơn, giữ yếu tố tích cực như ếch từ nòng nọc) — Đa dạng, phong phú (tùy không gian, thời gian, điều kiện)."
     },
     {
@@ -298,12 +298,12 @@
       tag: "Câu 5 · Quy luật Mâu thuẫn",
       question: "Quy luật thống nhất và đấu tranh của các mặt đối lập giữ vị trí, vai trò gì trong phép biện chứng duy vật?",
       options: [
-        "Chỉ ra NGUỒN GỐC và ĐỘNG LỰC cơ bản, phổ biến của sự vận động và phát triển.",
         "Chỉ ra CÁCH THỨC của sự vận động và phát triển (từ lượng đổi đến chất đổi).",
+        "Chỉ ra NGUỒN GỐC và ĐỘNG LỰC cơ bản, phổ biến của sự vận động và phát triển.",
         "Chỉ ra KHUYNH HƯỚNG của sự vận động và phát triển (phủ định của phủ định).",
         "Chỉ ra KẾT CẤU của lực lượng sản xuất và quan hệ sản xuất."
       ],
-      answerIndex: 0,
+      answerIndex: 1,
       explanation: "Mẹo nhớ 3 quy luật cơ bản: Quy luật Mâu thuẫn = NGUỒN GỐC & ĐỘNG LỰC (Câu 5); Quy luật Lượng–Chất = CÁCH THỨC; Quy luật Phủ định của phủ định = KHUYNH HƯỚNG."
     },
     {
@@ -311,12 +311,12 @@
       tag: "Câu 5 · Thống nhất vs Đấu tranh",
       question: "Trong mâu thuẫn biện chứng, tính chất của 'Thống nhất' và 'Đấu tranh' giữa các mặt đối lập khác nhau như thế nào?",
       options: [
-        "Thống nhất có tính TẠM THỜI, TƯƠNG ĐỐI (gắn với đứng im tương đối); Đấu tranh có tính TUYỆT ĐỐI (phá vỡ ổn định cũ, dẫn đến chuyển hóa về chất).",
-        "Thống nhất có tính TUYỆT ĐỐI; Đấu tranh có tính TẠM THỜI, TƯƠNG ĐỐI.",
         "Cả thống nhất và đấu tranh đều chỉ có tính tạm thời, tương đối.",
+        "Thống nhất có tính TUYỆT ĐỐI; Đấu tranh có tính TẠM THỜI, TƯƠNG ĐỐI.",
+        "Thống nhất có tính TẠM THỜI, TƯƠNG ĐỐI (gắn với đứng im tương đối); Đấu tranh có tính TUYỆT ĐỐI (phá vỡ ổn định cũ, dẫn đến chuyển hóa về chất).",
         "Đấu tranh chỉ làm sự vật đứng im, còn thống nhất làm sự vật chuyển hóa về chất."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Mẹo nhớ cặp bẫy kinh điển Câu 5: THỐNG NHẤT = tương đối, tạm thời (nương tựa làm tiền đề cho nhau); ĐẤU TRANH = tuyệt đối (bài trừ, phủ định nhau → chuyển hóa về chất)."
     },
     {
@@ -324,12 +324,12 @@
       tag: "Câu 5 · Ý nghĩa PPL Mâu thuẫn",
       question: "Theo ý nghĩa phương pháp luận của Quy luật mâu thuẫn, chúng ta phải giải quyết mâu thuẫn bằng cách nào?",
       options: [
-        "Tôn trọng, chủ động phát hiện, phân tích cụ thể và giải quyết bằng ĐẤU TRANH giữa các mặt đối lập — KHÔNG điều hòa mâu thuẫn, tránh nóng vội hoặc bảo thủ.",
+        "Giải quyết mâu thuẫn càng nhanh càng tốt bất kể điều kiện đã chín muồi hay chưa.",
         "Che giấu và điều hòa mâu thuẫn để giữ nguyên sự ổn định mãi mãi.",
         "Áp dụng một công thức giải quyết máy móc giống nhau cho mọi mâu thuẫn.",
-        "Giải quyết mâu thuẫn càng nhanh càng tốt bất kể điều kiện đã chín muồi hay chưa."
+        "Tôn trọng, chủ động phát hiện, phân tích cụ thể và giải quyết bằng ĐẤU TRANH giữa các mặt đối lập — KHÔNG điều hòa mâu thuẫn, tránh nóng vội hoặc bảo thủ."
       ],
-      answerIndex: 0,
+      answerIndex: 3,
       explanation: "Mẹo nhớ 3 ý nghĩa PPL Câu 5: (1) Tôn trọng & chủ động phát hiện mâu thuẫn; (2) Phân tích mâu thuẫn cụ thể trong hoàn cảnh cụ thể, tránh máy móc; (3) Giải quyết bằng ĐẤU TRANH khi đủ điều kiện chín muồi, KHÔNG điều hòa, tránh nóng vội hoặc bảo thủ."
     },
 
@@ -352,12 +352,12 @@
       tag: "Câu 6 · Nhận thức lý tính",
       question: "Giai đoạn 2 — Nhận thức lý tính (Tư duy trừu tượng) gồm 3 hình thức nào?",
       options: [
-        "Khái niệm → Phán đoán → Suy lý (quy nạp hoặc diễn dịch).",
         "Cảm giác → Tri giác → Biểu tượng.",
+        "Khái niệm → Phán đoán → Suy lý (quy nạp hoặc diễn dịch).",
         "Tâm lý xã hội → Hệ tư tưởng → Khoa học.",
         "Phân tích → Tổng hợp → Đánh giá."
       ],
-      answerIndex: 0,
+      answerIndex: 1,
       explanation: "Mẹo nhớ Câu 6 (Giai đoạn 2): KHÁI NIỆM (thuộc tính chung, bản chất bằng từ/cụm từ) → PHÁN ĐOÁN (liên kết khái niệm khẳng định/phủ định: đơn nhất, đặc thù, phổ biến) → SUY LÝ (liên kết phán đoán rút ra tri thức mới)."
     },
     {
@@ -365,12 +365,12 @@
       tag: "Câu 6 · Vai trò Thực tiễn",
       question: "Trong con đường biện chứng của sự nhận thức chân lý, Thực tiễn giữ vai trò gì và giúp khắc phục 2 sai lầm nào?",
       options: [
-        "Là cơ sở, động lực, mục đích của nhận thức và là tiêu chuẩn kiểm tra chân lý; khắc phục quan điểm DUY CẢM (chỉ tin giác quan) và DUY Ý CHÍ (xa rời thực tế).",
-        "Chỉ là điểm xuất phát ban đầu, không có vai trò kiểm tra tính đúng đắn của tư duy trừu tượng.",
         "Chỉ giúp khắc phục chủ nghĩa duy vật biện chứng và đề cao tư duy thuần túy.",
+        "Chỉ là điểm xuất phát ban đầu, không có vai trò kiểm tra tính đúng đắn của tư duy trừu tượng.",
+        "Là cơ sở, động lực, mục đích của nhận thức và là tiêu chuẩn kiểm tra chân lý; khắc phục quan điểm DUY CẢM (chỉ tin giác quan) và DUY Ý CHÍ (xa rời thực tế).",
         "Đứng tách rời hoàn toàn với nhận thức cảm tính và nhận thức lý tính."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Mẹo nhớ cụm 4 vai trò Thực tiễn: CƠ SỞ — ĐỘNG LỰC — MỤC ĐÍCH — TIÊU CHUẨN KIỂM TRA CHÂN LÝ. Khắc phục 2 cực đoan: Duy cảm (chỉ tin giác quan) và Duy ý chí (xa rời thực tế)."
     },
 
@@ -380,12 +380,12 @@
       tag: "Câu 7 & 11 · Kết cấu LLSX",
       question: "Trong kết cấu của Lực lượng sản xuất (LLSX), yếu tố nào giữ vai trò QUYẾT ĐỊNH NHẤT và tại sao?",
       options: [
-        "Người lao động — vì sáng tạo và sử dụng công cụ, là chủ thể quyết định mục đích/năng suất, và hàm lượng trí tuệ ngày càng tăng thành nguồn lực vô tận.",
+        "Quan hệ phân phối sản phẩm — vì quyết định trực tiếp trình độ công cụ.",
         "Đối tượng lao động — vì thiên nhiên có sẵn quyết định hoàn toàn năng suất xã hội.",
         "Công cụ lao động — vì máy móc tự tạo ra mục đích sản xuất không cần con người.",
-        "Quan hệ phân phối sản phẩm — vì quyết định trực tiếp trình độ công cụ."
+        "Người lao động — vì sáng tạo và sử dụng công cụ, là chủ thể quyết định mục đích/năng suất, và hàm lượng trí tuệ ngày càng tăng thành nguồn lực vô tận."
       ],
-      answerIndex: 0,
+      answerIndex: 3,
       explanation: "Mẹo nhớ phân biệt Câu 11 vs Câu 12: NGƯỜI LAO ĐỘNG = QUYẾT ĐỊNH NHẤT (3 lý do: sáng tạo & sử dụng công cụ; là chủ thể quyết định mục đích/quy mô/hiệu quả; trí tuệ là nguồn lực vô tận)."
     },
     {
@@ -406,12 +406,12 @@
       tag: "Câu 7 · Kết cấu QHSX",
       question: "Quan hệ sản xuất (QHSX) gồm 3 mặt nào, và mặt nào giữ vai trò QUYẾT ĐỊNH NHẤT?",
       options: [
-        "Quan hệ sở hữu về tư liệu sản xuất (QUYẾT ĐỊNH NHẤT), Quan hệ tổ chức – quản lý, và Quan hệ phân phối sản phẩm.",
         "Quan hệ phân phối sản phẩm (quyết định nhất), Quan hệ tiêu dùng, và Quan hệ trao đổi.",
+        "Quan hệ sở hữu về tư liệu sản xuất (QUYẾT ĐỊNH NHẤT), Quan hệ tổ chức – quản lý, và Quan hệ phân phối sản phẩm.",
         "Người lao động, Đối tượng lao động, và Công cụ lao động.",
         "Phương thức sản xuất, Điều kiện tự nhiên – địa lý, và Dân số."
       ],
-      answerIndex: 0,
+      answerIndex: 1,
       explanation: "Mẹo nhớ 3 mặt QHSX: (1) Sở hữu TLSX — QUYẾT ĐỊNH NHẤT (ai nắm TLSX thì chi phối quản lý và phân phối); (2) Tổ chức – quản lý; (3) Phân phối sản phẩm."
     },
     {
@@ -419,12 +419,12 @@
       tag: "Câu 7 · Vận dụng ĐCSVN",
       question: "Theo quy luật QHSX phù hợp trình độ LLSX, sai lầm trước Đổi mới (1986) của Việt Nam là gì và từ Đổi mới ta đã điều chỉnh ra sao?",
       options: [
-        "Trước Đổi mới: chủ quan duy ý chí thiết lập QHSX công hữu vượt quá xa trình độ LLSX thấp kém; Từ 1986: đẩy mạnh CNH–HĐH phát triển LLSX và xây dựng QHSX đa dạng hình thức sở hữu, cổ phần hóa DNNN.",
-        "Trước Đổi mới: để QHSX lạc hậu hơn LLSX hiện đại; Từ 1986: xóa bỏ hoàn toàn kinh tế tư nhân và vốn đầu tư nước ngoài.",
         "Trước Đổi mới: chỉ tập trung phát triển công nghệ cao; Từ 1986: quay lại sản xuất nông nghiệp tự cung tự cấp.",
+        "Trước Đổi mới: để QHSX lạc hậu hơn LLSX hiện đại; Từ 1986: xóa bỏ hoàn toàn kinh tế tư nhân và vốn đầu tư nước ngoài.",
+        "Trước Đổi mới: chủ quan duy ý chí thiết lập QHSX công hữu vượt quá xa trình độ LLSX thấp kém; Từ 1986: đẩy mạnh CNH–HĐH phát triển LLSX và xây dựng QHSX đa dạng hình thức sở hữu, cổ phần hóa DNNN.",
         "QHSX luôn tự động phù hợp với LLSX nên không bao giờ gây kìm hãm hay phá hoại sản xuất."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Mẹo nhớ tác động 2 chiều của QHSX: Không phù hợp có 2 dạng đều kìm hãm LLSX — 'lạc hậu' HOẶC 'vượt trước giả tạo' (như sai lầm công hữu hóa ồ ạt trước 1986)."
     },
     {
@@ -432,12 +432,12 @@
       tag: "Câu 14 · Khoa học là LLSX trực tiếp",
       question: "Đâu tóm lược ĐẦY ĐỦ 5 lý do khiến Khoa học trở thành Lực lượng sản xuất trực tiếp trong xã hội hiện nay?",
       options: [
-        "(1) Trực tiếp tạo hàng hóa đặc biệt (phát minh, công nghệ); (2) Thâm nhập sâu mọi thành tố LLSX; (3) Hợp lý hóa tổ chức, quản lý (AI); (4) Tạo ngành, vật liệu, năng lượng mới (nano, xe điện); (5) Phát triển trí lực người lao động.",
+        "Vì khoa học là một hình thái ý thức xã hội nên không cần tác động vào công cụ hay người lao động.",
         "Chỉ vì các nhà khoa học được trả lương cao và xây nhiều phòng thí nghiệm hơn trước.",
         "Vì khoa học thay thế hoàn toàn vai trò của người lao động trong mọi khâu sản xuất.",
-        "Vì khoa học là một hình thái ý thức xã hội nên không cần tác động vào công cụ hay người lao động."
+        "(1) Trực tiếp tạo hàng hóa đặc biệt (phát minh, công nghệ); (2) Thâm nhập sâu mọi thành tố LLSX; (3) Hợp lý hóa tổ chức, quản lý (AI); (4) Tạo ngành, vật liệu, năng lượng mới (nano, xe điện); (5) Phát triển trí lực người lao động."
       ],
-      answerIndex: 0,
+      answerIndex: 3,
       explanation: "Mẹo nhớ 5 gạch đầu dòng Câu 14: Hàng hóa đặc biệt (robot) — Thâm nhập mọi thành tố — Hợp lý hóa quản lý (AI) — Ngành/vật liệu/năng lượng mới (ô tô điện, nano, hạt nhân) — Nâng cao trí lực người lao động."
     },
 
@@ -460,12 +460,12 @@
       tag: "Câu 8 · TTXH quyết định YTXH",
       question: "Mối quan hệ 'Tồn tại xã hội quyết định Ý thức xã hội' thể hiện qua 3 nội dung nào?",
       options: [
-        "(1) TTXH là nguồn gốc, cơ sở hình thành YTXH; (2) TTXH là cái được phản ánh, YTXH là cái phản ánh; (3) Khi TTXH thay đổi thì sớm muộn YTXH cũng thay đổi theo.",
         "(1) YTXH sinh ra TTXH; (2) TTXH thay đổi bao nhiêu thì YTXH lập tức thay đổi ngay lập tức không có độ trễ; (3) YTXH không bao giờ tác động lại TTXH.",
+        "(1) TTXH là nguồn gốc, cơ sở hình thành YTXH; (2) TTXH là cái được phản ánh, YTXH là cái phản ánh; (3) Khi TTXH thay đổi thì sớm muộn YTXH cũng thay đổi theo.",
         "TTXH chỉ quyết định ý thức thông thường, không quyết định ý thức lý luận.",
         "TTXH và YTXH tồn tại song song, độc lập tuyệt đối với nhau."
       ],
-      answerIndex: 0,
+      answerIndex: 1,
       explanation: "Mẹo nhớ từ 'SỚM MUỘN' ở ý (3): Khi TTXH thay đổi thì sớm muộn YTXH cũng thay đổi theo (chứ không đổi ngay lập tức, vì YTXH có tính độc lập tương đối). VD kinh điển: nền nông nghiệp lúa nước → tư tưởng trọng nam khinh nữ."
     },
     {
@@ -473,12 +473,12 @@
       tag: "Câu 8 · Tính độc lập tương đối YTXH",
       question: "Tính độc lập tương đối của Ý thức xã hội (YTXH) so với Tồn tại xã hội (TTXH) được thể hiện qua ĐỦ 5 biểu hiện nào?",
       options: [
-        "(1) Thường lạc hậu hơn TTXH; (2) Có thể vượt trước TTXH; (3) Có tính kế thừa; (4) Tác động qua lại giữa các hình thái YTXH; (5) Tác động ngược trở lại TTXH.",
-        "(1) Luôn đi sau TTXH; (2) Không bao giờ kế thừa quá khứ; (3) Không tác động lại TTXH.",
         "(1) Tính khách quan; (2) Tính phổ biến; (3) Tính đa dạng; (4) Tính mâu thuẫn; (5) Tính cách mạng.",
+        "(1) Luôn đi sau TTXH; (2) Không bao giờ kế thừa quá khứ; (3) Không tác động lại TTXH.",
+        "(1) Thường lạc hậu hơn TTXH; (2) Có thể vượt trước TTXH; (3) Có tính kế thừa; (4) Tác động qua lại giữa các hình thái YTXH; (5) Tác động ngược trở lại TTXH.",
         "(1) Quyết định hoàn toàn TTXH; (2) Độc lập tuyệt đối với giai cấp; (3) Bất biến theo thời gian."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Mẹo nhớ 5 biểu hiện Câu 8: LẠC HẬU — VƯỢT TRƯỚC — KẾ THỪA (mang tính giai cấp) — TÁC ĐỘNG QUA LẠI (giữa các hình thái) — TÁC ĐỘNG NGƯỢC TRỞ LẠI TTXH."
     },
     {
@@ -486,12 +486,12 @@
       tag: "Câu 10 · Tính vượt trước của YTXH",
       question: "Vì sao YTXH có thể vượt trước TTXH, và sự vượt trước đó CHỈ có tác dụng thực tiễn khi nào?",
       options: [
-        "Do tính độc lập tương đối & khả năng phản ánh năng động, sáng tạo; chỉ có tác dụng khi phản ánh ĐÚNG mối liên hệ bản chất, tất yếu, khách quan của TTXH.",
+        "Chỉ xảy ra trong tôn giáo, không xảy ra trong tư tưởng khoa học.",
         "Do ý thức con người có thể tự sáng tạo ra hiện thực bất chấp quy luật khách quan.",
         "Do mọi dự báo chủ quan, ảo tưởng đều tự động trở thành sự thật trong tương lai.",
-        "Chỉ xảy ra trong tôn giáo, không xảy ra trong tư tưởng khoa học."
+        "Do tính độc lập tương đối & khả năng phản ánh năng động, sáng tạo; chỉ có tác dụng khi phản ánh ĐÚNG mối liên hệ bản chất, tất yếu, khách quan của TTXH."
       ],
-      answerIndex: 0,
+      answerIndex: 3,
       explanation: "Mẹo nhớ Câu 10: Vượt trước = tư tưởng khoa học, dự báo tiên tiến đi trước chỉ đạo thực tiễn (VD: dự báo thời tiết; Mác dự báo khoa học trở thành LLSX trực tiếp). Điều kiện: phản ánh ĐÚNG mối liên hệ bản chất, tất yếu, khách quan."
     },
     {
@@ -514,12 +514,12 @@
       tag: "Câu 13 · Biện chứng vs Siêu hình",
       question: "So sánh Phương pháp biện chứng và Phương pháp siêu hình về 'Mối liên hệ' và 'Vận động – Phát triển', cặp đối lập nào ĐÚNG?",
       options: [
-        "Biện chứng: liên hệ phổ biến (thấy cả bộ phận & toàn thể), luôn phát triển có thay đổi về CHẤT; Siêu hình: cô lập tách rời (chỉ thấy bộ phận), tĩnh tại hoặc chỉ tăng giảm đơn thuần về LƯỢNG.",
         "Biện chứng: cô lập tách rời, chỉ tăng giảm về lượng; Siêu hình: liên hệ phổ biến, có thay đổi về chất.",
+        "Biện chứng: liên hệ phổ biến (thấy cả bộ phận & toàn thể), luôn phát triển có thay đổi về CHẤT; Siêu hình: cô lập tách rời (chỉ thấy bộ phận), tĩnh tại hoặc chỉ tăng giảm đơn thuần về LƯỢNG.",
         "Cả hai phương pháp đều thừa nhận sự thay đổi về chất nhưng khác nhau ở tốc độ biến đổi.",
         "Phương pháp siêu hình hoàn toàn vô dụng trong mọi phạm vi nghiên cứu khoa học."
       ],
-      answerIndex: 0,
+      answerIndex: 1,
       explanation: "Mẹo nhớ bảng Câu 13: Biện chứng = LIÊN HỆ PHỔ BIẾN (bộ phận + toàn thể) & PHÁT TRIỂN VỀ CHẤT. Siêu hình = CÔ LẬP TÁCH RỜI (chỉ bộ phận) & TĨNH TẠI / CHỈ TĂNG GIẢM LƯỢNG (chỉ có ích trong phạm vi hẹp cố định đối tượng)."
     },
     {
@@ -527,13 +527,145 @@
       tag: "Câu 13 · Nguồn gốc biến đổi & Lịch sử",
       question: "Về 'Nguồn gốc biến đổi' và 'Hình thức lịch sử', Phương pháp biện chứng khác Phương pháp siêu hình ở điểm nào?",
       options: [
-        "Biện chứng: nguồn gốc nằm BÊN TRONG (mâu thuẫn nội tại), qua 3 hình thức (cổ đại, duy tâm Hêghen, duy vật Mác–Ăngghen TK XIX); Siêu hình: nguồn gốc nằm BÊN NGOÀI (tác động cơ học), rõ nhất TK XVII–XVIII.",
-        "Biện chứng: nguồn gốc do tác động cơ học bên ngoài; Siêu hình: nguồn gốc do mâu thuẫn nội tại bên trong.",
         "Phép biện chứng chỉ có duy nhất một hình thức là phép biện chứng duy vật.",
+        "Biện chứng: nguồn gốc do tác động cơ học bên ngoài; Siêu hình: nguồn gốc do mâu thuẫn nội tại bên trong.",
+        "Biện chứng: nguồn gốc nằm BÊN TRONG (mâu thuẫn nội tại), qua 3 hình thức (cổ đại, duy tâm Hêghen, duy vật Mác–Ăngghen TK XIX); Siêu hình: nguồn gốc nằm BÊN NGOÀI (tác động cơ học), rõ nhất TK XVII–XVIII.",
         "Phương pháp siêu hình là công cụ tư duy khoa học hữu hiệu nhất để giải quyết các vấn đề phức tạp."
       ],
-      answerIndex: 0,
+      answerIndex: 2,
       explanation: "Mẹo nhớ 2 dòng cuối bảng Câu 13: Nguồn gốc biến đổi: Biện chứng = BÊN TRONG (mâu thuẫn nội tại) vs Siêu hình = BÊN NGOÀI (tác động cơ học). 3 hình thức lịch sử PBC: Cổ đại → Duy tâm Hêghen → Duy vật Mác – Ăngghen (TK XIX)."
+    },
+
+    // --- Câu 31 -> 40: Phủ kín các ý phụ & ví dụ chuẩn trong Đề cương 15 câu ---
+    {
+      id: "qz-mln-31",
+      tag: "Câu 1 · Duy tâm & Thuyết Khả tri",
+      question: "Theo Đề cương Câu 1, điểm khác biệt giữa CNDT khách quan với CNDT chủ quan và giữa quan điểm Duy vật với Duy tâm về Thuyết Khả tri là gì?",
+      options: [
+        "CNDT chủ quan coi ý niệm tuyệt đối có trước; Thuyết khả tri phủ nhận hoàn toàn khả năng nhận thức bản chất.",
+        "CNDT gắn với khoa học tự nhiên; CNDV gắn với thế giới quan tôn giáo.",
+        "Chỉ có CNDT mới thừa nhận thuyết khả tri, còn CNDV là bất khả tri.",
+        "CNDT khách quan coi ý niệm tuyệt đối có trước, CNDT chủ quan coi ý thức cá nhân có trước; về Thuyết Khả tri, Duy vật coi nhận thức là phản ánh thế giới vật chất, còn Duy tâm coi là sự tự phản ánh của ý thức."
+      ],
+      answerIndex: 3,
+      explanation: "Đúng từng ý Câu 1: Mặt 1 chia CNDT thành Khách quan (ý niệm tuyệt đối có trước) và Chủ quan (ý thức cá nhân có trước, phủ nhận thế giới KQ). Mặt 2 về Thuyết Khả tri: đều thừa nhận biết được bản chất, nhưng Duy vật = phản ánh thế giới vật chất (đỉnh cao CNDVBC) vs Duy tâm = tự phản ánh của ý thức."
+    },
+    {
+      id: "qz-mln-32",
+      tag: "Câu 2 · Quan điểm trước Mác & Nguyên văn Lênin",
+      question: "Trước Mác, quan niệm vật chất thời cổ đại và thế kỷ XVII–XVIII (cơ học Newton) khác với định nghĩa của Lênin như thế nào?",
+      options: [
+        "Cổ đại đồng nhất vật chất với dạng cụ thể (nước, lửa, nguyên tử...); TK XVII–XVIII đồng nhất vật chất với KHỐI LƯỢNG; còn Lênin định nghĩa vật chất là THỰC TẠI KHÁCH QUAN được cảm giác chép lại, chụp lại, phản ánh.",
+        "Cổ đại đồng nhất vật chất với khối lượng; TK XVII–XVIII đồng nhất vật chất với thực tại khách quan.",
+        "Cơ học Newton cho rằng vật chất không có khối lượng mà chỉ là cảm giác chủ quan.",
+        "Lênin khẳng định vật chất tiêu tan khi tìm ra điện tử và tia X."
+      ],
+      answerIndex: 0,
+      explanation: "Theo Đề cương Câu 2: Trước Mác mắc hạn chế quy vật chất về dạng cụ thể (cổ đại) hoặc KHỐI LƯỢNG (Newton TK XVII–XVIII), nên khi Roentgen (1895), Becquerel (1896), Thomson (1897), Einstein (1905–1916) xuất hiện, CNDT xuyên tạc 'vật chất tiêu tan'. Lênin nâng vật chất lên phạm trù triết học chỉ thực tại khách quan."
+    },
+    {
+      id: "qz-mln-33",
+      tag: "Câu 3 · Vai trò cụ thể của Lao động",
+      question: "Trong nguồn gốc xã hội của ý thức (Câu 3 Đề cương), **Lao động** trực tiếp mang lại 4 tác động nào?",
+      options: [
+        "Chỉ giúp cơ thể con người tăng cân nhanh hơn động vật.",
+        "(1) Giải phóng con người khỏi thế giới động vật; (2) Sáng tạo công cụ, tìm ra lửa, nấu chín thức ăn giúp bộ não phát triển; (3) Làm thế giới khách quan bộc lộ thuộc tính để nhận thức; (4) Dẫn tới sự hình thành ngôn ngữ.",
+        "Tạo ra tính kích thích ở thực vật và phản ánh vật lý – hóa học ở giới vô sinh.",
+        "Thay thế hoàn toàn vai trò của bộ não người và thế giới khách quan."
+      ],
+      answerIndex: 1,
+      explanation: "Đề cương Câu 3 liệt kê chuẩn 4 vai trò của Lao động: giải phóng khỏi động vật → chế tạo công cụ, tìm ra lửa, nấu chín thức ăn phát triển bộ não → buộc thế giới khách quan bộc lộ thuộc tính → nảy sinh nhu cầu giao tiếp dẫn tới hình thành Ngôn ngữ."
+    },
+    {
+      id: "qz-mln-34",
+      tag: "Câu 4 · Ví dụ chuẩn 4 tính chất Phát triển",
+      question: "Trong Đề cương Câu 4, cặp ví dụ nào minh họa ĐÚNG lần lượt cho Tính khách quan, Tính phổ biến, Tính kế thừa và Tính đa dạng phong phú của sự phát triển?",
+      options: [
+        "Tất cả đều chỉ minh họa bằng ví dụ con ếch kế thừa nòng nọc.",
+        "Khách quan (sinh viên cùng lớp); Phổ biến (sản xuất hàng hóa); Kế thừa (hình thái KT–XH); Đa dạng (con ếch từ nòng nọc).",
+        "Khách quan (sự ra đời sản xuất hàng hóa); Phổ biến (sự phát triển các hình thái KT–XH); Kế thừa (con ếch kế thừa đặc điểm sinh lý từ nòng nọc); Đa dạng phong phú (sinh viên cùng lớp mức độ phát triển khác nhau).",
+        "Kế thừa là phủ định sạch trơn cái cũ để xây dựng lại hoàn toàn từ đầu."
+      ],
+      answerIndex: 2,
+      explanation: "Bám sát 4 ví dụ chuẩn Đề cương Câu 4: Khách quan = sản xuất hàng hóa; Phổ biến = các hình thái KT–XH; Kế thừa = con ếch từ nòng nọc (giữ yếu tố tích cực); Đa dạng phong phú = sinh viên cùng lớp phát triển khác nhau."
+    },
+    {
+      id: "qz-mln-35",
+      tag: "Câu 5 · Khái niệm & Ví dụ Mâu thuẫn biện chứng",
+      question: "Theo Đề cương Câu 5, hai ví dụ tiêu biểu về mâu thuẫn biện chứng và định nghĩa chuẩn của 'mặt đối lập' là gì?",
+      options: [
+        "Mặt đối lập là những thuộc tính hoàn toàn giống nhau; VD: hai viên gạch giống hệt nhau.",
+        "Mặt đối lập chỉ tồn tại trong ý thức chủ quan; VD: nóng và lạnh trong cảm giác.",
+        "Mặt đối lập không bao giờ chuyển hóa lẫn nhau dưới bất kỳ điều kiện nào.",
+        "Mặt đối lập là những mặt, thuộc tính có khuynh hướng biến đổi trái ngược nhau, tồn tại khách quan; VD: cung – cầu trong kinh tế, địa chủ – nông dân trong xã hội phong kiến."
+      ],
+      answerIndex: 3,
+      explanation: "Đề cương Câu 5 nhấn mạnh 2 cặp ví dụ kinh điển cho Mâu thuẫn biện chứng: (1) Cung và cầu trong kinh tế; (2) Địa chủ và nông dân trong xã hội phong kiến — vừa thống nhất nương tựa, vừa đấu tranh, khi chín muồi chuyển hóa thay thế sự vật cũ bằng sự vật mới."
+    },
+    {
+      id: "qz-mln-36",
+      tag: "Câu 6 · Ví dụ Cảm tính & Phân loại Lý tính",
+      question: "Theo Đề cương Câu 6, ví dụ 'nhìn, chạm, nếm muối thấy tinh thể trắng, cứng, vị mặn' và ví dụ khái niệm 'kim loại' lần lượt minh họa cho hình thức nhận thức nào?",
+      options: [
+        "Tri giác (nhận thức cảm tính) và Khái niệm (nhận thức lý tính); ngoài ra Phán đoán gồm đơn nhất/đặc thù/phổ biến và Suy lý gồm quy nạp hoặc diễn dịch.",
+        "Biểu tượng (nhận thức cảm tính) và Suy lý (nhận thức lý tính).",
+        "Cảm giác đơn lẻ và Nhận thức trực quan sinh động.",
+        "Thực tiễn trực tiếp và Phán đoán đơn nhất."
+      ],
+      answerIndex: 0,
+      explanation: "Ghi nhớ chính xác từng ví dụ và phân loại trong Đề cương Câu 6: Tri giác = tác động nhiều giác quan (nhìn, chạm, nếm muối); Khái niệm = khái quát bản chất ('kim loại'); Phán đoán (đơn nhất, đặc thù, phổ biến); Suy lý (quy nạp hoặc diễn dịch)."
+    },
+    {
+      id: "qz-mln-37",
+      tag: "Câu 7 · Biểu hiện trình độ LLSX & Cơ chế QHSX",
+      question: "Theo Đề cương Câu 7, trình độ phát triển của Lực lượng sản xuất (LLSX) được thể hiện qua 4 phương diện cụ thể nào?",
+      options: [
+        "Quan hệ sở hữu TLSX, Quan hệ quản lý, Quan hệ phân phối sản phẩm và Ý thức xã hội.",
+        "(1) Trình độ công cụ lao động; (2) Tổ chức phân công lao động; (3) Ứng dụng khoa học vào sản xuất; (4) Kỹ năng của người lao động.",
+        "Điều kiện tự nhiên – địa lý, Mật độ dân số, Pháp quyền và Đạo đức.",
+        "Chỉ đo bằng số lượng giờ làm việc và diện tích đất đai tự nhiên."
+      ],
+      answerIndex: 1,
+      explanation: "Đừng nhầm Kết cấu LLSX (Người LĐ + TLSX) với 4 biểu hiện Trình độ LLSX trong Câu 7: Công cụ — Phân công lao động — Ứng dụng khoa học — Kỹ năng người lao động. Khi LLSX phát triển đến trình độ nhất định sẽ đòi hỏi ra đời kiểu QHSX mới."
+    },
+    {
+      id: "qz-mln-38",
+      tag: "Câu 8 · Phân loại YTXH & Vận dụng ĐCSVN",
+      question: "Trong Đề cương Câu 8, Ý thức xã hội (YTXH) được phân loại theo 3 tiêu chí nào và ĐCSVN vận dụng quy luật TTXH – YTXH ra sao trong thời kỳ đổi mới?",
+      options: [
+        "Chỉ phân loại theo 2 tiêu chí: Đúng và Sai; ĐCSVN chỉ chú trọng kinh tế, không cần xây dựng đời sống tinh thần.",
+        "Phân loại theo Lực lượng sản xuất và Quan hệ sản xuất; ĐCSVN xóa bỏ hoàn toàn văn hóa truyền thống.",
+        "Phân loại theo: Lĩnh vực (chính trị, pháp quyền, đạo đức, tôn giáo, nghệ thuật, khoa học, triết học), Trình độ (thông thường/lý luận), Tính tự giác (tâm lý xã hội/hệ tư tưởng); ĐCSVN đẩy mạnh SX vật chất đi đôi xây dựng đời sống tinh thần lành mạnh, kế thừa văn hóa & xóa bỏ hủ tục.",
+        "YTXH chỉ gồm tôn giáo và nghệ thuật, không bao gồm khoa học hay triết học."
+      ],
+      answerIndex: 2,
+      explanation: "Đề cương Câu 8 phân loại đủ 3 chiều: (1) Lĩnh vực (7 hình thái); (2) Trình độ (thông thường vs lý luận); (3) Tính tự giác (tâm lý xã hội vs hệ tư tưởng). Vận dụng: phát triển kinh tế + nâng cao đời sống tinh thần + kế thừa truyền thống tốt đẹp + xóa hủ tục."
+    },
+    {
+      id: "qz-mln-39",
+      tag: "Câu 10 · Ví dụ & Ý nghĩa Tính vượt trước ở Việt Nam",
+      question: "Theo Đề cương Câu 10, hai ví dụ kinh điển minh họa cho tính vượt trước của YTXH và định hướng vận dụng của ĐCSVN hiện nay là:",
+      options: [
+        "Chính sách bao cấp trước 1986 và sự bảo thủ trong sinh hoạt.",
+        "Chỉ có dự báo kinh tế thị trường, không liên quan đến khoa học tự nhiên hay nhân tố con người.",
+        "Ví dụ: tư tưởng trọng nam khinh nữ; Ý nghĩa: dùng mệnh lệnh hành chính để thay đổi ý thức ngay lập tức.",
+        "Ví dụ: dự báo thời tiết/thiên tai, và C. Mác dự báo Cách mạng vô sản thắng lợi, khoa học trở thành LLSX trực tiếp; Ở VN hiện nay: phát huy nhân tố con người làm yếu tố cơ bản cho phát triển bền vững, khơi dậy lòng yêu nước & sáng tạo, chống bảo thủ trì trệ."
+      ],
+      answerIndex: 3,
+      explanation: "Nhớ kỹ 2 cặp ví dụ dễ lẫn giữa Câu 10 và Câu 15: Câu 10 (Vượt trước) = dự báo thời tiết/thiên tai + Mác dự báo CMVS & khoa học thành LLSX trực tiếp; Câu 15 (Lạc hậu) = 'trọng nam khinh nữ' và hủ tục phong kiến."
+    },
+    {
+      id: "qz-mln-40",
+      tag: "Câu 15 · Ví dụ & Ý nghĩa thực tiễn YTXH lạc hậu",
+      question: "Theo Đề cương Câu 15, ví dụ chứng minh YTXH thường lạc hậu hơn TTXH ở Việt Nam hiện nay và yêu cầu thực tiễn rút ra là gì?",
+      options: [
+        "VD: Việt Nam đang quá độ lên CNXH với sản xuất hiện đại nhưng tư tưởng 'trọng nam khinh nữ', hủ tục phong kiến vẫn còn tồn tại; Yêu cầu: từng bước xóa tàn dư cũ song song xây YTXH mới, kiên trì, KHÔNG nóng vội hay dùng biện pháp hành chính áp đặt.",
+        "VD: Dự báo thời tiết chính xác trước bão; Yêu cầu: áp dụng mệnh lệnh hành chính xử phạt tư tưởng cũ ngay lập tức.",
+        "VD: Cánh tay robot tự động và AI điều hành nhà máy; Yêu cầu: không cần quan tâm tới tàn dư ý thức cũ.",
+        "VD: Con ếch kế thừa nòng nọc; Yêu cầu: phủ định sạch trơn mọi giá trị truyền thống."
+      ],
+      answerIndex: 0,
+      explanation: "Đề cương Câu 15 chốt rất rõ 2 cụm từ ăn điểm: (1) Ví dụ 'trọng nam khinh nữ' / hủ tục phong kiến trong thời kỳ quá độ lên CNXH; (2) Giải pháp thực tiễn: kiên trì song song xóa cũ – xây mới, **không nóng vội hay dùng biện pháp hành chính áp đặt**."
     }
   ];
 
