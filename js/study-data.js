@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 9;
+  var CURRENT_SEED_VER = 10;
 
   var memFallback = {};
 
@@ -651,6 +651,9 @@
       }
     }
     if (global.VL2_DATA) {
+      if (Array.isArray(global.VL2_DATA.docs)) {
+        SEED_DOCS["vat-ly-dai-cuong-2"] = global.VL2_DATA.docs;
+      }
       if (Array.isArray(global.VL2_DATA.flashcards)) {
         var curVl2Seed = Array.isArray(SEED_FLASHCARDS["vat-ly-dai-cuong-2"]) ? SEED_FLASHCARDS["vat-ly-dai-cuong-2"] : [];
         var seenVl2Ids = {};
@@ -788,32 +791,29 @@
       writeJson(QUIZZES_KEY, qzMap);
     }
 
-    // v6: Seed Triết học Mác – Lênin outline document cleanly without overwriting user docs
+    // v6 + v7 + v10: Seed outline/mind-map documents cleanly without overwriting user docs
     var docMap = readJson(DOCS_KEY) || {};
     var docsDirty = false;
-    if (Array.isArray(SEED_DOCS["triet-hoc-mac-lenin"]) && SEED_DOCS["triet-hoc-mac-lenin"].length) {
-      var curMlnDocs = Array.isArray(docMap["triet-hoc-mac-lenin"]) ? docMap["triet-hoc-mac-lenin"] : [];
-      if (!curMlnDocs.some(function (d) { return d && d.id === "doc-mln-decuong-2025"; })) {
-        docMap["triet-hoc-mac-lenin"] = JSON.parse(JSON.stringify(SEED_DOCS["triet-hoc-mac-lenin"])).concat(curMlnDocs);
-        docsDirty = true;
-      }
-    }
-    // v7: Seed Vật lý Đại cương 3 formula sheet & syllabus cleanly
-    if (Array.isArray(SEED_DOCS["vat-ly-dai-cuong-3"]) && SEED_DOCS["vat-ly-dai-cuong-3"].length) {
-      var curVl3Docs = Array.isArray(docMap["vat-ly-dai-cuong-3"]) ? docMap["vat-ly-dai-cuong-3"] : [];
+    function prependSeedDocs(subId) {
+      var seedDocs = SEED_DOCS[subId];
+      if (!Array.isArray(seedDocs) || !seedDocs.length) return;
+      var curDocs = Array.isArray(docMap[subId]) ? docMap[subId] : [];
       var seenDocIds = {};
-      curVl3Docs.forEach(function (d) { if (d && d.id) seenDocIds[d.id] = true; });
+      curDocs.forEach(function (d) { if (d && d.id) seenDocIds[d.id] = true; });
       var toPrepend = [];
-      SEED_DOCS["vat-ly-dai-cuong-3"].forEach(function (seedDoc) {
+      seedDocs.forEach(function (seedDoc) {
         if (!seenDocIds[seedDoc.id]) {
           toPrepend.push(JSON.parse(JSON.stringify(seedDoc)));
           docsDirty = true;
         }
       });
       if (toPrepend.length) {
-        docMap["vat-ly-dai-cuong-3"] = toPrepend.concat(curVl3Docs);
+        docMap[subId] = toPrepend.concat(curDocs);
       }
     }
+    prependSeedDocs("triet-hoc-mac-lenin");
+    prependSeedDocs("vat-ly-dai-cuong-3");
+    prependSeedDocs("vat-ly-dai-cuong-2");
     if (docsDirty) {
       writeJson(DOCS_KEY, docMap);
     }

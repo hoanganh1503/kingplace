@@ -2,6 +2,7 @@
  * Kingplace — Vật lý Đại cương II (PH1120) — Đã kiểm chứng & đính chính công thức
  * Nguồn tham chiếu: Tổng hợp Công thức Vật lý Đại cương II (PH1120 — Vũ Tiến Lâm)
  * Bổ sung:
+ *  - 1 Tài liệu Sơ đồ tư duy 8 Công thức Gốc -> 7 Chương (doc-vl2-mindmap-8goc)
  *  - 24 Flashcards FSRS-5 đơn công thức (fc-vl2-13 -> fc-vl2-36), nâng tổng VL2 lên 46 thẻ
  *  - 38 Câu trắc nghiệm bản chất & vận dụng (qz-vl2-9 -> qz-vl2-46) phủ đủ Chương I -> Chương VII,
  *    đã rà soát và đính chính 13 lỗi / thiếu sót trong tài liệu PDF gốc (nâng tổng lên 46 câu).
@@ -738,7 +739,97 @@
     }
   ];
 
+  var VL2_DOCS = [
+    {
+      id: "doc-vl2-mindmap-8goc",
+      title: "Sơ đồ tư duy suy luận Công thức Vật lý Đại cương 2 (8 Công thức Gốc → 7 Chương)",
+      fileName: "So-do-tu-duy-8-Cong-thuc-Goc-VLDC2.md",
+      fileKind: "text",
+      hasOriginalFile: false,
+      createdAt: 1765800000000,
+      updatedAt: 1765800000000,
+      content: [
+        "# SƠ ĐỒ TƯ DUY SUY LUẬN CÔNG THỨC VẬT LÝ ĐẠI CƯƠNG II (PH1120)",
+        "Chỉ cần thuộc **8 Công thức Gốc**, bạn có thể tự suy ra hơn 40 công thức còn lại trên toàn bộ 7 Chương (đã kiểm chứng & đính chính các lỗi trong file PDF gốc).",
+        "",
+        "# NHÁNH 1. TĨNH ĐIỆN, ĐIỆN MÔI & TỤ ĐIỆN (GỐC 1 – 3)",
+        "",
+        "## GỐC 1: Định lý Ostrogradsky–Gauss (O-G) trong điện môi",
+        "- Công thức gốc: $\\oint_{(S)} \\vec{D}\\cdot d\\vec{S} = \\sum q_{\\text{tự do}}$ với $\\vec{D} = \\varepsilon_0\\varepsilon\\vec{E} = \\varepsilon_0\\vec{E} + \\vec{P}$.",
+        "- **Chọn mặt cầu ($S = 4\\pi r^2$)**:",
+        "  - Điện tích điểm / ngoài cầu ($r > R$): $E = \\dfrac{|q|}{4\\pi\\varepsilon_0\\varepsilon r^2} \\xrightarrow{\\times |q_2|} F = \\dfrac{|q_1 q_2|}{4\\pi\\varepsilon_0\\varepsilon r^2}$ (Coulomb).",
+        "  - Trong quả cầu điện môi đặc tích điện đều thể tích ($r < R$): $q_{\\text{trong}} = q\\left(\\dfrac{r}{R}\\right)^3 \\Rightarrow E_M = \\dfrac{qr}{4\\pi\\varepsilon_0\\varepsilon R^3}$. (Quả cầu kim loại/rỗng: $E_M = 0$).",
+        "- **Chọn mặt trụ ($S_{\\text{xq}} = 2\\pi r l$)**:",
+        "  - Dây thẳng dài / ngoài ống trụ: $E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon r}$.",
+        "  - Trong ống trụ điện môi đặc ($r < R$): $E_M = \\dfrac{\\lambda r}{2\\pi\\varepsilon_0\\varepsilon R^2}$.",
+        "- **Chọn hộp xuyên mặt phẳng ($2S$)**:",
+        "  - **1 mặt phẳng vô hạn**: $2\\varepsilon_0\\varepsilon E_1 S = \\sigma S \\Rightarrow E_1 = \\dfrac{\\sigma}{2\\varepsilon_0\\varepsilon}$.",
+        "  - **Chồng chất 2 bản phẳng trái dấu (Lòng tụ phẳng)**: $E_{\\text{tụ}} = E_+ + E_- = \\dfrac{\\sigma}{\\varepsilon_0\\varepsilon} = \\dfrac{Q}{\\varepsilon_0\\varepsilon S}$.",
+        "- **Suy sang Điện môi (Chương III)**:",
+        "  - Từ $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P} = \\varepsilon_0\\varepsilon\\vec{E} \\Rightarrow \\vec{P} = (\\varepsilon - 1)\\varepsilon_0\\vec{E} = \\chi\\varepsilon_0\\vec{E}$ (với $\\varepsilon = 1 + \\chi$).",
+        "  - Mật độ điện tích liên kết mặt: $\\sigma' = P_n = (\\varepsilon - 1)\\varepsilon_0 E_n = (\\varepsilon - 1)\\varepsilon_0\\dfrac{U}{d}$.",
+        "- **Nhánh phụ (Tích phân chồng chất Coulomb)**:",
+        "  - Vòng dây tròn trên trục: $E_B = \\dfrac{qh}{4\\pi\\varepsilon_0\\varepsilon(R^2+h^2)^{3/2}}$ $\\xrightarrow{\\text{tích phân từ } 0 \\to R}$ Đĩa tròn: $E_A = \\dfrac{\\sigma}{2\\varepsilon_0\\varepsilon}\\left(1 - \\dfrac{1}{\\sqrt{1 + R^2/h^2}}\\right)$.",
+        "  - Đĩa khoét lỗ ($r < R$, đính chính PDF): $E = E_{\\text{đĩa }R}(h) - E_{\\text{đĩa }r}(h) = \\dfrac{\\sigma}{2\\varepsilon_0\\varepsilon}\\left(\\dfrac{1}{\\sqrt{1 + r^2/h^2}} - \\dfrac{1}{\\sqrt{1 + R^2/h^2}}\\right)$.",
+        "  - Thanh thẳng hữu hạn (trung trực): $E = \\dfrac{q}{4\\pi\\varepsilon_0\\varepsilon h R}$; Nửa vòng xuyến tại tâm: $F = \\dfrac{|qQ|}{2\\pi^2\\varepsilon_0\\varepsilon R^2}$.",
+        "",
+        "## GỐC 2: Liên hệ Điện thế–Điện trường & Định nghĩa Điện dung",
+        "- Công thức gốc: $U_{AB} = V_A - V_B = \\int_{r_A}^{r_B} \\vec{E}\\cdot d\\vec{r}$, $C = \\dfrac{Q}{U}$, $A_{AB} = qU_{AB}$.",
+        "- **Chuỗi suy Tụ điện phẳng (từ ví dụ Mặt vô hạn)**: $E_1 = \\dfrac{\\sigma}{2\\varepsilon_0\\varepsilon} \\to E_{\\text{tụ}} = \\dfrac{Q}{\\varepsilon_0\\varepsilon S} \\to U = E_{\\text{tụ}}d = \\dfrac{Qd}{\\varepsilon_0\\varepsilon S} \\to C_{\\text{phẳng}} = \\dfrac{\\varepsilon_0\\varepsilon S}{d}$.",
+        "- **Đặt tấm điện môi dày $d'$ vào tụ phẳng**: Ghép nối tiếp lớp không khí ($d - d'$) với lớp điện môi ($d'$) $\\Rightarrow C' = \\dfrac{\\varepsilon_0\\varepsilon S}{\\varepsilon d + (1 - \\varepsilon)d'} > C$.",
+        "- **Tụ cầu & Cầu cô lập**: Tích phân $\\int_{R_1}^{R_2} \\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon r^2}dr \\Rightarrow U = \\dfrac{Q(R_2 - R_1)}{4\\pi\\varepsilon_0\\varepsilon R_1 R_2} \\Rightarrow C_{\\text{cầu}} = 4\\pi\\varepsilon_0\\varepsilon\\dfrac{R_1 R_2}{R_2 - R_1}$. Cho $R_2 \\to \\infty \\Rightarrow C_{\\text{1 mặt}} = 4\\pi\\varepsilon_0\\varepsilon R$ và $V(r \\le R) = \\dfrac{q}{4\\pi\\varepsilon_0\\varepsilon R}$ (đính chính lỗi $V_M = 0$).",
+        "- **Tụ trụ**: Tích phân $\\int_{R_1}^{R_2} \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon r}dr \\Rightarrow U = \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\varepsilon}\\ln\\dfrac{R_2}{R_1}$, thay $Q = \\lambda h \\Rightarrow C_{\\text{trụ}} = \\dfrac{2\\pi\\varepsilon_0\\varepsilon h}{\\ln(R_2/R_1)}$.",
+        "- **Tụ một nửa chứa điện môi**: Ghép song song hai nửa $\\Rightarrow C = \\dfrac{1}{2}C_0 + \\dfrac{1}{2}\\varepsilon C_0 = \\dfrac{1}{2}C_0(\\varepsilon + 1)$.",
+        "- **Công & tốc độ electron trong tụ trụ/cầu (đính chính dấu căn)**: $|A| = e|\\Delta V| \\Rightarrow v = \\sqrt{\\dfrac{2|A|}{m}}$ (dùng $\\ln(r_B/r_A)$ khi $r_B > r_A$ và $|r_B - r_A|$ để biểu thức dưới căn luôn dương).",
+        "",
+        "## GỐC 3: Năng lượng & Mật độ năng lượng điện trường",
+        "- Công thức gốc: $W = \\dfrac{1}{2}QU$ và $w_e = \\dfrac{1}{2}\\varepsilon_0\\varepsilon E^2 = \\dfrac{1}{2}\\vec{E}\\cdot\\vec{D}$.",
+        "- Thế $Q = CU$ (Gốc 2) $\\Rightarrow W = \\dfrac{1}{2}QU = \\dfrac{1}{2}CU^2 = \\dfrac{Q^2}{2C}$ (nối nguồn giữ $U$ chọn $\\frac{1}{2}CU^2$; ngắt nguồn giữ $Q$ chọn $\\frac{Q^2}{2C}$).",
+        "- Đạo hàm $W(d) = \\dfrac{Q^2 d}{2\\varepsilon_0\\varepsilon S}$ theo $d \\Rightarrow$ **Lực hút hai bản tụ phẳng**: $F = \\dfrac{W}{d} = \\dfrac{Q^2}{2\\varepsilon_0\\varepsilon S} = \\dfrac{1}{2}QE$.",
+        "- Tích phân $W = \\int w_e (4\\pi r^2 dr)$ cho quả cầu điện môi đặc đặt trong chân không $\\Rightarrow W_{\\text{trong}} = \\dfrac{Q^2}{40\\pi\\varepsilon_0\\varepsilon R}$ và $W_{\\text{ngoài}} = \\dfrac{Q^2}{8\\pi\\varepsilon_0 R}$.",
+        "",
+        "# NHÁNH 2. TỪ TRƯỜNG & LỰC TỪ (GỐC 4 – 5)",
+        "",
+        "## GỐC 4: Biot–Savart–Laplace & Định lý Ampere",
+        "- Công thức gốc: $d\\vec{B} = \\dfrac{\\mu_0\\mu}{4\\pi}\\dfrac{I\\,[d\\vec{l}\\times\\vec{r}]}{r^3}$ và $\\oint_{(C)} \\vec{H}\\cdot d\\vec{l} = \\sum I_k$ ($\\vec{B} = \\mu_0\\mu\\vec{H}$).",
+        "- Đoạn dây thẳng hữu hạn: $B = \\dfrac{\\mu_0\\mu I(\\cos\\theta_1 - \\cos\\theta_2)}{4\\pi r} \\xrightarrow{\\theta_1=0,\\,\\theta_2=\\pi}$ Dây vô hạn: $B = \\dfrac{\\mu_0\\mu I}{2\\pi r}$.",
+        "- Vòng dây tròn trên trục: $B = \\dfrac{\\mu_0\\mu I R^2}{2(R^2+h^2)^{3/2}} \\xrightarrow{h=0}$ Tâm vòng dây: $B = \\dfrac{\\mu_0\\mu I}{2R} \\xrightarrow{\\div 2}$ Tâm nửa vòng: $B' = \\dfrac{\\mu_0\\mu I}{4R}$.",
+        "- Định lý Ampere cho dây trụ đặc: bên trong ($r < R$) $B = \\dfrac{\\mu_0\\mu I r}{2\\pi R^2}$; bên ngoài ($r > R$) $B = \\dfrac{\\mu_0\\mu I}{2\\pi r}$.",
+        "- Định lý Ampere cho ống dây Solenoid: $H l = NI \\Rightarrow B = \\mu_0\\mu \\dfrac{N}{l}I$ (dùng thẳng ở Gốc 6!).",
+        "",
+        "## GỐC 5: Lực Lorentz & Lực Ampère",
+        "- Công thức gốc: $\\vec{F}_L = q(\\vec{v}\\times\\vec{B})$ và $d\\vec{F} = I\\,d\\vec{l}\\times\\vec{B}$.",
+        "- Phân tích $v_\\perp = v\\sin\\alpha$, $v_\\parallel = v\\cos\\alpha$, cân bằng $|q|v_\\perp B = \\dfrac{mv_\\perp^2}{R} \\Rightarrow R = \\dfrac{mv\\sin\\alpha}{|q|B}$, $T = \\dfrac{2\\pi R}{v\\sin\\alpha} = \\dfrac{2\\pi m}{|q|B} = \\dfrac{h}{v\\cos\\alpha}$ (đính chính PDF), $h = v_\\parallel T = \\dfrac{2\\pi mv\\cos\\alpha}{|q|B}$.",
+        "- Bộ lọc vận tốc ($|q|E = |q|vB$) $\\Rightarrow B = \\dfrac{E}{v}$.",
+        "- Vòng dây tròn trong $\\vec{B}$ đều (đính chính PDF): tổng lực từ lên cả vòng $= 0$; lên nửa vòng $= 2BIR$; **lực căng dây** $= BIR$.",
+        "- Từ thông dây thẳng $I_1$ qua khung $a\\times b$: $\\Phi = \\int_r^{r+a} \\dfrac{\\mu_0\\mu I_1 b}{2\\pi x}dx = \\dfrac{\\mu_0\\mu I_1 b}{2\\pi}\\ln\\dfrac{r+a}{r} \\xrightarrow{\\text{quay }180^\\circ} A = I_2(2\\Phi) = \\dfrac{\\mu_0\\mu I_1 I_2 b}{\\pi}\\ln\\dfrac{r+a}{r}$.",
+        "",
+        "# NHÁNH 3. CẢM ỨNG ĐIỆN TỪ, MAXWELL & DAO ĐỘNG (GỐC 6 – 8)",
+        "",
+        "## GỐC 6: Định luật Faraday & Định nghĩa Tự cảm",
+        "- Công thức gốc: $\\mathcal{E}_c = -\\dfrac{d\\Phi}{dt}$, $\\Phi = \\int_S \\vec{B}\\cdot d\\vec{S} = LI$.",
+        "- Ghép $B = \\mu_0\\mu \\dfrac{N}{l}I$ (Gốc 4) vào $\\Phi = NBS \\Rightarrow L = \\mu_0\\mu\\dfrac{N^2 S}{l}$ và $\\mathcal{E}_{\\text{tc}} = -L\\dfrac{dI}{dt}$.",
+        "- Thanh dẫn chuyển động $\\perp \\vec{B}$: $d\\Phi = B(lv\\,dt) \\Rightarrow \\mathcal{E}_c = Blv$.",
+        "- Khung $N$ vòng quay đều $\\Phi = NBS\\cos(\\omega t) \\Rightarrow \\mathcal{E}_c = +NBS\\omega\\sin(\\omega t) = NBS\\omega\\cos\\left(\\omega t - \\dfrac{\\pi}{2}\\right)$ (đính chính dấu đạo hàm).",
+        "- Tích phân công $dW = LI\\,dI \\Rightarrow W_m = \\dfrac{1}{2}LI^2 \\xrightarrow{\\div Sl} w_m = \\dfrac{B^2}{2\\mu_0\\mu} = \\dfrac{1}{2}\\vec{B}\\cdot\\vec{H} \\Rightarrow W_m = \\dfrac{1}{2}\\int_V \\vec{B}\\cdot\\vec{H}\\,dV$.",
+        "- Ngắt nguồn mạch tự cảm ($-L\\frac{dI}{dt} = (R+r)I$): $I(t) = I_0 e^{-\\frac{R+r}{L}t}$ và toàn bộ nhiệt tỏa ra $Q = \\dfrac{1}{2}LI_0^2$.",
+        "",
+        "## GỐC 7: Hệ 4 Phương trình Maxwell (Gom Gốc 1, 4, 6)",
+        "- $\\text{div}\\,\\vec{D} = \\rho$; $\\quad \\text{div}\\,\\vec{B} = 0$; $\\quad \\text{rot}\\,\\vec{E} = -\\dfrac{\\partial\\vec{B}}{\\partial t}$; $\\quad \\text{rot}\\,\\vec{H} = \\vec{j} + \\dfrac{\\partial\\vec{D}}{\\partial t}$.",
+        "- Suy thẳng dòng điện dịch: $\\vec{j}_d = \\dfrac{\\partial\\vec{D}}{\\partial t} = \\varepsilon_0\\varepsilon\\dfrac{\\partial\\vec{E}}{\\partial t}$ và dòng toàn phần $\\vec{j}_{\\text{tp}} = \\sigma\\vec{E} + \\varepsilon_0\\varepsilon\\dfrac{\\partial\\vec{E}}{\\partial t}$.",
+        "- Cộng Gốc 3 + Gốc 6 $\\Rightarrow$ Mật độ năng lượng trường điện từ: $w = w_e + w_m = \\dfrac{1}{2}(\\varepsilon_0\\varepsilon E^2 + \\mu_0\\mu H^2) = \\dfrac{1}{2}(\\vec{D}\\cdot\\vec{E} + \\vec{B}\\cdot\\vec{H})$.",
+        "",
+        "## GỐC 8: Phương trình vi phân mạch RLC (Dao động Điện từ)",
+        "- Công thức gốc: $L\\ddot{Q} + R\\dot{Q} + \\dfrac{1}{C}Q = \\xi_0\\cos(\\Omega t)$, đặt $\\omega_0 = \\dfrac{1}{\\sqrt{LC}}$ và $\\beta = \\dfrac{R}{2L}$.",
+        "- **Mạch $LC$ lý tưởng ($R=0,\\,\\xi_0=0$)**: $\\omega_0 = \\dfrac{1}{\\sqrt{LC}}$, $T = 2\\pi\\sqrt{LC}$, $Q = Q_0\\cos(\\omega_0 t)$, $I = \\dot{Q} = Q_0\\omega_0\\cos(\\omega_0 t + \\frac{\\pi}{2})$ (nếu dùng $I = -\\dot{Q}$ thì pha là $-\\frac{\\pi}{2}$).",
+        "- **Dao động tắt dần ($R>0,\\,\\xi_0=0$)**: $\\omega = \\sqrt{\\dfrac{1}{LC} - \\left(\\dfrac{R}{2L}\\right)^2}$, $\\delta = \\beta T$, thời gian biên độ giảm còn $\\gamma\\%$: $t = \\dfrac{\\ln(\\gamma/100)}{-\\beta} = \\dfrac{1}{\\beta}\\ln\\dfrac{100}{\\gamma}$ (đính chính: không có số $2$ ở mẫu).",
+        "- **Dao động cưỡng bức ($\\xi_0 \\neq 0$)**: $I_0 = \\dfrac{\\xi_0}{\\sqrt{R^2 + \\left(\\Omega L - \\dfrac{1}{\\Omega C}\\right)^2}}$, $\\tan\\varphi = \\dfrac{\\Omega L - \\dfrac{1}{\\Omega C}}{R}$ (đính chính $\\tan\\varphi$ thay vì $\\cot\\varphi$), cộng hưởng khi $\\Omega_{\\text{ch}} = \\omega_0 = \\dfrac{1}{\\sqrt{LC}}$."
+      ].join("\n")
+    }
+  ];
+
   global.VL2_DATA = {
+    docs: VL2_DOCS,
     flashcards: VL2_EXTRA_FLASHCARDS,
     quizzes: VL2_EXTRA_QUIZZES
   };
