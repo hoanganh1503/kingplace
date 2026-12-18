@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 10;
+  var CURRENT_SEED_VER = 11;
 
   var memFallback = {};
 
@@ -672,6 +672,13 @@
         });
         SEED_QUIZZES["vat-ly-dai-cuong-2"] = curVl2Qz;
       }
+    }
+    if (global.VL2_THEORY_DATA && global.VL2_THEORY_DATA.doc) {
+      var existingVl2Docs = Array.isArray(SEED_DOCS["vat-ly-dai-cuong-2"]) ? SEED_DOCS["vat-ly-dai-cuong-2"].slice() : [];
+      if (!existingVl2Docs.some(function (d) { return d && d.id === global.VL2_THEORY_DATA.doc.id; })) {
+        existingVl2Docs.unshift(global.VL2_THEORY_DATA.doc);
+      }
+      SEED_DOCS["vat-ly-dai-cuong-2"] = existingVl2Docs;
     }
 
     var ver = readJson(SEED_VER_KEY) || 1;

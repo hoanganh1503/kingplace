@@ -393,6 +393,16 @@
     qs("doc-viewer-content-input").value = doc.content || "";
     readPane.innerHTML = renderDocPreviewHtml(doc.content || "");
     btnOrig.style.display = doc.hasOriginalFile ? "" : "none";
+    var btnExt = qs("btn-docv-open-ext");
+    if (btnExt) {
+      if (doc.externalUrl) {
+        btnExt.href = doc.externalUrl;
+        btnExt.textContent = doc.externalLabel || "Mở trang tương tác ↗";
+        btnExt.style.display = "";
+      } else {
+        btnExt.style.display = "none";
+      }
+    }
 
     function setMode(mode) {
       var isEdit = mode === "edit";
@@ -498,7 +508,8 @@
             '</div>' +
             '<div class="doc-card-preview" style="cursor:pointer;" data-open-doc="' + doc.id + '">' + escapeHtml(doc.content) + '</div>' +
             '<div class="doc-card-actions">' +
-              '<button class="btn btn-primary btn-sm" data-read-doc="' + doc.id + '">Đọc &amp; Chỉnh sửa</button>' +
+              (doc.externalUrl ? '<a class="btn btn-primary btn-sm" href="' + escapeHtml(doc.externalUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">' + escapeHtml(doc.externalLabel || "Mở trang tương tác ↗") + '</a>' : '') +
+              '<button class="btn ' + (doc.externalUrl ? 'btn-secondary' : 'btn-primary') + ' btn-sm" data-read-doc="' + doc.id + '">Đọc &amp; Chỉnh sửa</button>' +
               (doc.hasOriginalFile ? '<button class="btn btn-secondary btn-sm" data-orig-doc="' + doc.id + '">Mở file gốc ↗</button>' : '') +
               '<button class="btn btn-secondary btn-sm" data-studio-doc="' + doc.id + '">Tách Flashcards / Đề</button>' +
             '</div>';
