@@ -14,6 +14,8 @@
     fileName: "De-cuong-Triet-hoc-Mac-Lenin-2025.1.pdf",
     fileKind: "pdf",
     hasOriginalFile: false,
+    sourcePdfUrl: "docs/pdfs/mln/De-cuong-on-tap-Triet-hoc-Mac-Lenin-Chuan-Hoa.pdf",
+    sourcePdfTitle: "Đề cương Triết học Mác – Lênin (PDF gốc)",
     createdAt: 1765500000000,
     updatedAt: 1765500000000,
     content: [

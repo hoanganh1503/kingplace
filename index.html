@@ -957,12 +957,38 @@
       <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn btn-primary btn-sm" id="btn-docv-open-ext" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none;">Mở trang tương tác ↗</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-docv-open-src-pdf" style="display:none;">Xem PDF bản gốc</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-docv-open-orig" style="display:none;">Mở file gốc ↗</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-docv-to-studio">Xử lý / Tách Flashcards &amp; Đề</button>
         </div>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-doc-viewer">Đóng</button>
           <button type="button" class="btn btn-primary btn-sm" id="btn-docv-save" style="display:none;">Lưu thay đổi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ORIGINAL PDF VIEWER ==================== -->
+  <div class="modal-backdrop" id="modal-pdf-viewer">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Trình xem PDF bản gốc" style="max-width:980px;width:94vw;">
+      <div class="modal-header" style="flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;">
+          <h2 id="pdf-viewer-heading" style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;">Xem PDF bản gốc</h2>
+          <span id="pdf-viewer-meta" style="font-size:12px;color:var(--ink-muted);">Bản PDF nguyên bản</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" id="btn-pdfv-newtab" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Mở tab mới ↗</a>
+          <a class="btn btn-secondary btn-sm" id="btn-pdfv-download" href="#" download style="text-decoration:none;">Tải PDF ↓</a>
+          <button class="icon-btn" data-close-modal="modal-pdf-viewer" title="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding:12px 16px;gap:8px;">
+        <iframe id="pdf-viewer-frame" title="Trình xem PDF bản gốc" src="about:blank" style="width:100%;height:72vh;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:#525659;"></iframe>
+        <div style="font-size:12px;color:var(--ink-muted);">
+          Trên điện thoại nếu khung PDF không hiển thị đầy đủ, bấm <strong>Mở tab mới ↗</strong> để đọc toàn màn hình hoặc <strong>Tải PDF ↓</strong> để lưu về máy.
         </div>
       </div>
     </div>
@@ -1377,6 +1403,7 @@
   <script src="js/vl2-data.js"></script>
   <script src="js/vl2-theory-data.js"></script>
   <script src="js/vl3-data.js"></script>
+  <script src="js/original-pdfs-data.js"></script>
   <script src="js/fsrs.js"></script>
   <script src="js/study-data.js"></script>
   <script src="js/page-flip.js"></script>

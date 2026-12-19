@@ -123,6 +123,7 @@
 
     subjects.forEach(function (sub) {
       var books = getBooksForSubject(sub);
+      var originalPdfs = global.StudyCourses.getOriginalPdfs ? global.StudyCourses.getOriginalPdfs(sub.id) : [];
       var docs = global.StudyCourses.getDocs(sub.id);
       var matCount = books.length + docs.length;
 
@@ -178,6 +179,7 @@
 
     subjects.forEach(function (sub) {
       var books = getBooksForSubject(sub);
+      var originalPdfs = global.StudyCourses.getOriginalPdfs ? global.StudyCourses.getOriginalPdfs(sub.id) : [];
       var docs = global.StudyCourses.getDocs(sub.id);
       var fcs = global.StudyCourses.getFlashcards(sub.id);
       var qzs = global.StudyCourses.getQuizzes(sub.id);
@@ -214,7 +216,7 @@
         '</div>' +
         '<div class="subject-stats-row" style="grid-template-columns:repeat(4,1fr);">' +
           '<div class="subject-stat-cell">' +
-            '<span class="subject-stat-val">' + (books.length + docs.length) + '</span>' +
+            '<span class="subject-stat-val">' + (books.length + docs.length + originalPdfs.length) + '</span>' +
             '<span class="subject-stat-lbl">Tài liệu</span>' +
           '</div>' +
           '<div class="subject-stat-cell">' +
@@ -316,13 +318,14 @@
     qs("subject-detail-desc").textContent = sub.description;
 
     var books = getBooksForSubject(sub);
+    var originalPdfs = global.StudyCourses.getOriginalPdfs ? global.StudyCourses.getOriginalPdfs(sub.id) : [];
     var docs = global.StudyCourses.getDocs(sub.id);
     var fcs = global.StudyCourses.getFlashcards(sub.id);
     var qzs = global.StudyCourses.getQuizzes(sub.id);
     var exams = global.StudyCourses.getExams ? global.StudyCourses.getExams(sub.id) : [];
     var notesCount = countSubjectBookNotes(books);
 
-    qs("tab-count-materials").textContent = String(books.length + docs.length);
+    qs("tab-count-materials").textContent = String(books.length + docs.length + originalPdfs.length);
     qs("tab-count-flashcards").textContent = String(fcs.length);
     qs("tab-count-quiz").textContent = String(qzs.length);
     if (qs("tab-count-exams")) qs("tab-count-exams").textContent = String(exams.length);
@@ -348,6 +351,23 @@
 
   var activeViewerDoc = null;
   var docViewerBound = false;
+
+  function openPdfViewerModal(title, url, downloadName, metaText) {
+    var modal = qs("modal-pdf-viewer");
+    if (!modal || !url) return;
+    qs("pdf-viewer-heading").textContent = title || "Xem PDF bản gốc";
+    qs("pdf-viewer-meta").textContent = metaText || "Bản PDF nguyên bản";
+    var newTabBtn = qs("btn-pdfv-newtab");
+    if (newTabBtn) newTabBtn.href = url;
+    var dlBtn = qs("btn-pdfv-download");
+    if (dlBtn) {
+      dlBtn.href = url;
+      dlBtn.setAttribute("download", downloadName || "tai-lieu-goc.pdf");
+    }
+    var frame = qs("pdf-viewer-frame");
+    if (frame) frame.src = url;
+    global.StudyHubUI.openModal("modal-pdf-viewer");
+  }
 
   function openOriginalDocFile(doc) {
     if (!doc || !global.StudyStorage || !global.StudyStorage.getDocFile) return;
@@ -393,6 +413,10 @@
     qs("doc-viewer-content-input").value = doc.content || "";
     readPane.innerHTML = renderDocPreviewHtml(doc.content || "");
     btnOrig.style.display = doc.hasOriginalFile ? "" : "none";
+    var btnSrcPdf = qs("btn-docv-open-src-pdf");
+    if (btnSrcPdf) {
+      btnSrcPdf.style.display = doc.sourcePdfUrl ? "" : "none";
+    }
     var btnExt = qs("btn-docv-open-ext");
     if (btnExt) {
       if (doc.externalUrl) {
@@ -423,6 +447,14 @@
       btnOrig.addEventListener("click", function () {
         if (activeViewerDoc) openOriginalDocFile(activeViewerDoc.doc);
       });
+      if (btnSrcPdf) {
+        btnSrcPdf.addEventListener("click", function () {
+          if (!activeViewerDoc || !activeViewerDoc.doc.sourcePdfUrl) return;
+          var d = activeViewerDoc.doc;
+          var fname = d.sourcePdfUrl.split("/").pop() || "tai-lieu-goc.pdf";
+          openPdfViewerModal(d.sourcePdfTitle || d.title, d.sourcePdfUrl, fname, "Bản PDF gốc đối chiếu · " + (d.title || ""));
+        });
+      }
       qs("btn-docv-to-studio").addEventListener("click", function () {
         if (!activeViewerDoc) return;
         var cur = activeViewerDoc;
@@ -458,6 +490,95 @@
   function renderMaterialsPane(sub, books, docs) {
     var pane = qs("sub-pane-materials");
     pane.innerHTML = "";
+    var originalPdfs = global.StudyCourses.getOriginalPdfs ? global.StudyCourses.getOriginalPdfs(sub.id) : [];
+    var uploadedOrigDocs = docs.filter(function (d) { return !!d.hasOriginalFile; });
+
+    function buildOriginalPdfsSection() {
+      var totalOrig = originalPdfs.length + uploadedOrigDocs.length;
+      var wrap = document.createElement("div");
+      wrap.style.cssText = "display:flex;flex-direction:column;gap:12px;";
+
+      var header = document.createElement("div");
+      header.className = "section-header";
+      header.innerHTML =
+        '<div style="display:flex;flex-direction:column;gap:2px;">' +
+          '<h3 class="section-title">Tài liệu bản gốc · PDF nguyên bản (' + totalOrig + ')</h3>' +
+          '<span style="font-size:12px;color:var(--ink-muted);">Giữ nguyên file gốc bạn đã gửi để mở xem lại bất cứ lúc nào — tách riêng khỏi các bản biên soạn / sửa lỗi.</span>' +
+        '</div>' +
+        '<button class="btn btn-secondary btn-sm" id="btn-orig-upload-pdf">+ Tải thêm file gốc</button>';
+      wrap.appendChild(header);
+
+      header.querySelector("#btn-orig-upload-pdf").addEventListener("click", function () {
+        if (global.StudyHubUI && global.StudyHubUI.openFileStudio) {
+          global.StudyHubUI.openFileStudio(sub.id);
+        }
+      });
+
+      if (totalOrig > 0) {
+        var grid = document.createElement("div");
+        grid.className = "orig-pdfs-grid";
+
+        originalPdfs.forEach(function (pdf) {
+          var fname = pdf.url.split("/").pop() || "tai-lieu-goc.pdf";
+          var card = document.createElement("article");
+          card.className = "pdf-orig-card";
+          card.dataset.origPdfId = pdf.id;
+          card.innerHTML =
+            '<div class="pdf-orig-head">' +
+              '<h4 class="pdf-orig-title">' + escapeHtml(pdf.title) + '</h4>' +
+              '<span class="pdf-orig-badge">PDF GỐC</span>' +
+            '</div>' +
+            '<div class="pdf-orig-meta">' +
+              (pdf.tag ? '<span>' + escapeHtml(pdf.tag) + '</span>' : '') +
+              (pdf.sizeText ? '<span>· ' + escapeHtml(pdf.sizeText) + '</span>' : '') +
+            '</div>' +
+            (pdf.note ? '<p class="pdf-orig-note">' + escapeHtml(pdf.note) + '</p>' : '') +
+            '<div class="pdf-orig-actions">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-view-pdf="' + escapeHtml(pdf.id) + '">Xem PDF ngay</button>' +
+              '<a class="btn btn-secondary btn-sm" href="' + escapeHtml(pdf.url) + '" target="_blank" rel="noopener">Mở tab mới ↗</a>' +
+              '<a class="btn btn-secondary btn-sm" href="' + escapeHtml(pdf.url) + '" download="' + escapeHtml(fname) + '">Tải về ↓</a>' +
+            '</div>';
+          card.querySelector("[data-view-pdf]").addEventListener("click", function () {
+            openPdfViewerModal(
+              pdf.title,
+              pdf.url,
+              fname,
+              (pdf.originalName ? pdf.originalName + " · " : "") + (pdf.sizeText || "PDF nguyên bản")
+            );
+          });
+          grid.appendChild(card);
+        });
+
+        uploadedOrigDocs.forEach(function (doc) {
+          var card = document.createElement("article");
+          card.className = "pdf-orig-card";
+          card.innerHTML =
+            '<div class="pdf-orig-head">' +
+              '<h4 class="pdf-orig-title">' + escapeHtml(doc.fileName || doc.title) + '</h4>' +
+              '<span class="pdf-orig-badge">FILE ĐÃ TẢI</span>' +
+            '</div>' +
+            '<div class="pdf-orig-meta"><span>Lưu cục bộ trong trình duyệt</span></div>' +
+            '<p class="pdf-orig-note">File gốc đi kèm tài liệu: ' + escapeHtml(doc.title) + '</p>' +
+            '<div class="pdf-orig-actions">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-open-up-orig="' + escapeHtml(doc.id) + '">Mở file gốc ↗</button>' +
+            '</div>';
+          card.querySelector("[data-open-up-orig]").addEventListener("click", function () {
+            openOriginalDocFile(doc);
+          });
+          grid.appendChild(card);
+        });
+
+        wrap.appendChild(grid);
+      } else {
+        var emptyOrig = document.createElement("div");
+        emptyOrig.className = "helper-note";
+        emptyOrig.innerHTML =
+          'Chưa có file PDF bản gốc nào cho môn <strong>' + escapeHtml(sub.name) + '</strong>. Bấm <strong>+ Tải thêm file gốc</strong> để lưu giữ nguyên file PDF/Word/Slide.';
+        wrap.appendChild(emptyOrig);
+      }
+
+      return wrap;
+    }
 
     function buildDocsSection() {
       var wrap = document.createElement("div");
@@ -466,7 +587,10 @@
       var docsHeader = document.createElement("div");
       docsHeader.className = "section-header";
       docsHeader.innerHTML =
-        '<h3 class="section-title">Tài liệu &amp; Nội dung học tập (' + docs.length + ')</h3>' +
+        '<div style="display:flex;flex-direction:column;gap:2px;">' +
+          '<h3 class="section-title">Tài liệu biên soạn, chuẩn hóa &amp; ghi chú (' + docs.length + ')</h3>' +
+          '<span style="font-size:12px;color:var(--ink-muted);">Các bản viết lại, sửa lỗi KaTeX, sơ đồ tư duy và ghi chú học tập tách riêng khỏi file gốc.</span>' +
+        '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
           '<button class="btn btn-primary btn-sm" id="btn-sub-open-studio">+ Tải &amp; Xử lý File (PDF/Word/Slide/Đề)</button>' +
           '<button class="btn btn-secondary btn-sm" id="btn-sub-add-doc">+ Ghi chú / Văn bản nhanh</button>' +
@@ -510,6 +634,7 @@
             '<div class="doc-card-actions">' +
               (doc.externalUrl ? '<a class="btn btn-primary btn-sm" href="' + escapeHtml(doc.externalUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">' + escapeHtml(doc.externalLabel || "Mở trang tương tác ↗") + '</a>' : '') +
               '<button class="btn ' + (doc.externalUrl ? 'btn-secondary' : 'btn-primary') + ' btn-sm" data-read-doc="' + doc.id + '">Đọc &amp; Chỉnh sửa</button>' +
+              (doc.sourcePdfUrl ? '<button class="btn btn-secondary btn-sm" data-src-pdf="' + doc.id + '">Xem PDF gốc</button>' : '') +
               (doc.hasOriginalFile ? '<button class="btn btn-secondary btn-sm" data-orig-doc="' + doc.id + '">Mở file gốc ↗</button>' : '') +
               '<button class="btn btn-secondary btn-sm" data-studio-doc="' + doc.id + '">Tách Flashcards / Đề</button>' +
             '</div>';
@@ -519,6 +644,14 @@
               openDocViewerModal(sub, doc, false);
             });
           });
+
+          var srcPdfBtn = card.querySelector("[data-src-pdf]");
+          if (srcPdfBtn) {
+            srcPdfBtn.addEventListener("click", function () {
+              var fname = doc.sourcePdfUrl.split("/").pop() || "tai-lieu-goc.pdf";
+              openPdfViewerModal(doc.sourcePdfTitle || doc.title, doc.sourcePdfUrl, fname, "Bản PDF gốc đối chiếu · " + (doc.title || ""));
+            });
+          }
 
           var origBtn = card.querySelector("[data-orig-doc]");
           if (origBtn) {
@@ -606,15 +739,17 @@
       return wrap;
     }
 
-    // Content-first: if subject has no flipbooks yet, show Tài liệu & Nội dung right on top (no empty-book nag!)
+    // Always keep Original PDFs strictly separated above Rewritten/Compiled Docs & Ebooks
+    pane.appendChild(buildOriginalPdfsSection());
+    var div1 = document.createElement("hr");
+    div1.className = "materials-section-divider";
+    pane.appendChild(div1);
+    pane.appendChild(buildDocsSection());
     if (books.length) {
-      pane.appendChild(buildDocsSection());
-      var spacer = document.createElement("div");
-      spacer.style.height = "8px";
-      pane.appendChild(spacer);
+      var div2 = document.createElement("hr");
+      div2.className = "materials-section-divider";
+      pane.appendChild(div2);
       pane.appendChild(buildBooksSection());
-    } else {
-      pane.appendChild(buildDocsSection());
     }
   }
 

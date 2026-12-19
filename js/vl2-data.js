@@ -746,6 +746,8 @@
       fileName: "So-do-tu-duy-8-Cong-thuc-Goc-VLDC2.md",
       fileKind: "text",
       hasOriginalFile: false,
+      sourcePdfUrl: "docs/pdfs/vl2/Cong-thuc-VL2-PH1120.pdf",
+      sourcePdfTitle: "Công thức VL2 PH1120 (PDF gốc)",
       createdAt: 1765800000000,
       updatedAt: 1765800000000,
       content: [

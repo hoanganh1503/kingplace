@@ -47,6 +47,7 @@ $mimeTypes = @{
     ".gif"  = "image/gif"
     ".svg"  = "image/svg+xml"
     ".ico"  = "image/x-icon"
+    ".pdf"  = "application/pdf"
 }
 
 function Send-JsonResponse {

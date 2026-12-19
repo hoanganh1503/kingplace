@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 11;
+  var CURRENT_SEED_VER = 12;
 
   var memFallback = {};
 
@@ -798,15 +798,29 @@
       writeJson(QUIZZES_KEY, qzMap);
     }
 
-    // v6 + v7 + v10: Seed outline/mind-map documents cleanly without overwriting user docs
+      // v6 + v7 + v10 + v11 + v12: Seed/enrich outline & theory documents cleanly without overwriting user edits
     var docMap = readJson(DOCS_KEY) || {};
     var docsDirty = false;
     function prependSeedDocs(subId) {
       var seedDocs = SEED_DOCS[subId];
       if (!Array.isArray(seedDocs) || !seedDocs.length) return;
       var curDocs = Array.isArray(docMap[subId]) ? docMap[subId] : [];
+      var seedById = {};
+      seedDocs.forEach(function (sd) { if (sd && sd.id) seedById[sd.id] = sd; });
       var seenDocIds = {};
-      curDocs.forEach(function (d) { if (d && d.id) seenDocIds[d.id] = true; });
+      curDocs.forEach(function (d) {
+        if (!d || !d.id) return;
+        seenDocIds[d.id] = true;
+        var sd = seedById[d.id];
+        if (sd) {
+          ["sourcePdfUrl", "sourcePdfTitle", "externalUrl", "externalLabel"].forEach(function (field) {
+            if (sd[field] && !d[field]) {
+              d[field] = sd[field];
+              docsDirty = true;
+            }
+          });
+        }
+      });
       var toPrepend = [];
       seedDocs.forEach(function (seedDoc) {
         if (!seenDocIds[seedDoc.id]) {
@@ -930,6 +944,11 @@
   function getDocs(subjectId) {
     var map = getAllDocsMap();
     return Array.isArray(map[subjectId]) ? map[subjectId] : [];
+  }
+
+  function getOriginalPdfs(subjectId) {
+    var catalog = global.ORIGINAL_PDFS_CATALOG;
+    return (catalog && Array.isArray(catalog[subjectId])) ? catalog[subjectId].slice() : [];
   }
 
   function addDoc(subjectId, doc) {
@@ -1564,6 +1583,7 @@
     getSubjectById: getSubjectById,
     findSubjectByName: findSubjectByName,
     getDocs: getDocs,
+    getOriginalPdfs: getOriginalPdfs,
     addDoc: addDoc,
     updateDoc: updateDoc,
     deleteDoc: deleteDoc,

@@ -61,6 +61,12 @@
   function closeAllModals() {
     document.querySelectorAll(".modal-backdrop.open").forEach(function (m) {
       m.classList.remove("open");
+      if (m.id === "modal-pdf-viewer") {
+        var frame = document.getElementById("pdf-viewer-frame");
+        if (frame && frame.getAttribute("src") !== "about:blank") {
+          frame.setAttribute("src", "about:blank");
+        }
+      }
     });
   }
 

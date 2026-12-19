@@ -1294,6 +1294,8 @@
     fileName: "Bo-25-Cau-Ly-Thuyet-Tu-Luan-VLDC2-Da-Chuan-Hoa.md",
     fileKind: "text",
     hasOriginalFile: false,
+    sourcePdfUrl: "docs/pdfs/vl2/Bo-cau-hoi-Ly-thuyet-VLDC2-2025.1-CLB-HTHT.pdf",
+    sourcePdfTitle: "Bộ câu hỏi Lý thuyết VLDC2 2025.1 - CLB HTHT (PDF gốc)",
     externalUrl: "on-tap-ly-thuyet-vl2.html",
     externalLabel: "Mở trang Ôn tự luận chuyên biệt ↗",
     createdAt: 1765900000000,

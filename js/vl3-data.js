@@ -16,6 +16,8 @@
       fileName: "Cong-thuc-VLDC3-PH1130-PH1131-Vu-Tien-Lam.pdf",
       fileKind: "pdf",
       hasOriginalFile: false,
+      sourcePdfUrl: "docs/pdfs/vl3/Cong-thuc-VL3-PH1130-PH1131.pdf",
+      sourcePdfTitle: "Công thức VL3 PH1130 & PH1131 (PDF gốc)",
       createdAt: 1765650000000,
       updatedAt: 1765650000000,
       content: [
@@ -94,6 +96,8 @@
       fileName: "De-cuong-hoc-phan-PH1131.pdf",
       fileKind: "pdf",
       hasOriginalFile: false,
+      sourcePdfUrl: "docs/pdfs/vl3/De-cuong-hoc-phan-VLDC3-PH1131.pdf",
+      sourcePdfTitle: "Đề cương học phần VLĐC 3 PH1131 (PDF gốc)",
       createdAt: 1765649000000,
       updatedAt: 1765649000000,
       content: [
