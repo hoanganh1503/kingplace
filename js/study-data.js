@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 13;
+  var CURRENT_SEED_VER = 14;
 
   var memFallback = {};
 
@@ -856,7 +856,7 @@
         seenDocIds[d.id] = true;
         var sd = seedById[d.id];
         if (sd) {
-          ["sourcePdfUrl", "sourcePdfTitle", "externalUrl", "externalLabel"].forEach(function (field) {
+          ["sourcePdfUrl", "sourcePdfTitle", "compiledPdfUrl", "compiledPdfTitle", "externalUrl", "externalLabel"].forEach(function (field) {
             if (sd[field] && !d[field]) {
               d[field] = sd[field];
               docsDirty = true;
@@ -878,6 +878,29 @@
     prependSeedDocs("triet-hoc-mac-lenin");
     prependSeedDocs("vat-ly-dai-cuong-3");
     prependSeedDocs("vat-ly-dai-cuong-2");
+
+    // v14: Refresh seed doc "doc-vl2-lythuyet-25cau" with unabridged 25-question revision + compiled PDF link
+    if (ver < 14 && global.VL2_THEORY_DATA && global.VL2_THEORY_DATA.doc) {
+      var updatedVl2TheoryDoc = global.VL2_THEORY_DATA.doc;
+      var vl2DocsList = Array.isArray(docMap["vat-ly-dai-cuong-2"]) ? docMap["vat-ly-dai-cuong-2"] : [];
+      for (var vi = 0; vi < vl2DocsList.length; vi++) {
+        if (vl2DocsList[vi] && vl2DocsList[vi].id === updatedVl2TheoryDoc.id) {
+          vl2DocsList[vi].title = updatedVl2TheoryDoc.title;
+          vl2DocsList[vi].fileName = updatedVl2TheoryDoc.fileName;
+          vl2DocsList[vi].content = updatedVl2TheoryDoc.content;
+          vl2DocsList[vi].compiledPdfUrl = updatedVl2TheoryDoc.compiledPdfUrl;
+          vl2DocsList[vi].compiledPdfTitle = updatedVl2TheoryDoc.compiledPdfTitle;
+          vl2DocsList[vi].sourcePdfUrl = updatedVl2TheoryDoc.sourcePdfUrl;
+          vl2DocsList[vi].sourcePdfTitle = updatedVl2TheoryDoc.sourcePdfTitle;
+          vl2DocsList[vi].externalUrl = updatedVl2TheoryDoc.externalUrl;
+          vl2DocsList[vi].externalLabel = updatedVl2TheoryDoc.externalLabel;
+          vl2DocsList[vi].updatedAt = updatedVl2TheoryDoc.updatedAt;
+          docsDirty = true;
+          break;
+        }
+      }
+    }
+
     if (docsDirty) {
       writeJson(DOCS_KEY, docMap);
     }

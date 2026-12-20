@@ -497,6 +497,15 @@
       padding: 3px 9px;
       border-radius: 999px;
     }
+    .q-page-badge {
+      background: var(--bg-surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
     .q-status-group {
       display: inline-flex;
       gap: 4px;
@@ -513,9 +522,9 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
     }
-    .status-btn.active[data-status="unseen"] { background: var(--ink-secondary); border-color: var(--ink-secondary); color: #fff; }
-    .status-btn.active[data-status="review"] { background: var(--amber); border-color: var(--amber); color: #fff; }
-    .status-btn.active[data-status="mastered"] { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .status-btn.active[data-set-status="unseen"] { background: var(--ink-secondary); border-color: var(--ink-secondary); color: #fff; }
+    .status-btn.active[data-set-status="review"] { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .status-btn.active[data-set-status="mastered"] { background: var(--emerald); border-color: var(--emerald); color: #fff; }
 
     .q-title {
       margin: 0;
@@ -638,11 +647,117 @@
       .th-input { min-width: 100%; }
     }
 
+    .print-export-banner { display: none; }
+
+    html.is-print-export .th-header,
+    html.is-print-export .th-toolbar,
+    html.is-print-export .th-matrix-wrap,
+    html.is-print-export .th-progress-card,
+    html.is-print-export .q-status-group,
+    html.is-print-export .q-answer-actions,
+    html.is-print-export .drill-controls,
+    html.is-print-export .th-corr-jump { display: none !important; }
+    html.is-print-export .print-export-banner {
+      display: block;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border: 1.5px solid #274c77;
+      border-radius: 10px;
+      background: #f0f5fb;
+      color: #0f172a;
+    }
+    html.is-print-export .print-export-banner h1 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: #1e3a5f;
+    }
+    html.is-print-export .print-export-banner p {
+      margin: 0;
+      font-size: 12.2px;
+      color: #334155;
+    }
+    html.is-print-export .th-main { max-width: 100%; padding: 8px 12px 20px; gap: 12px; }
+    html.is-print-export .th-hero { grid-template-columns: 1fr; box-shadow: none; padding: 12px 15px; }
+    html.is-print-export .th-corrections-body { max-height: none !important; overflow: visible !important; }
+    html.is-print-export .solution-display-math { overflow: visible !important; padding: 7px 9px; font-size: 0.94em; }
+
     @media print {
-      .th-header, .th-toolbar, .th-matrix-wrap, .q-status-group, .q-answer-actions, .drill-controls { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
-      .q-card { box-shadow: none !important; break-inside: avoid; border: 1px solid #ccc; }
+      @page { size: A4; margin: 13mm 13mm 15mm 13mm; }
+      .th-header, .th-toolbar, .th-matrix-wrap, .th-progress-card,
+      .q-status-group, .q-answer-actions, .drill-controls, .th-corr-jump { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 12.2px; }
+      .th-main { max-width: 100% !important; padding: 0 !important; gap: 10px !important; }
+      .print-export-banner {
+        display: block !important;
+        padding: 10px 14px;
+        margin-bottom: 6px;
+        border: 1.5px solid #274c77;
+        border-radius: 8px;
+        background: #f0f5fb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-export-banner h1 { margin: 0 0 3px; font-family: var(--font-serif); font-size: 18px; color: #1e3a5f; }
+      .print-export-banner p { margin: 0; font-size: 11.5px; color: #334155; }
+      .th-hero {
+        grid-template-columns: 1fr !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        padding: 10px 14px;
+        break-inside: avoid;
+      }
+      .th-card { box-shadow: none !important; border: 1px solid #cbd5e1; }
+      .th-corrections-summary {
+        background: #fef3c7 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 10px 14px;
+      }
+      .th-corrections-body {
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 10px 14px;
+        gap: 7px;
+      }
+      .th-corr-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 8px 10px;
+        font-size: 11.2px;
+      }
+      .q-card {
+        box-shadow: none !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        border: 1px solid #cbd5e1;
+        padding: 12px 14px;
+        gap: 8px;
+      }
+      .q-card-top, .q-title, .q-prompt, .q-sec-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .q-rubric-box, .q-correction-box, .solution-display-math {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .q-rubric-box { font-size: 11.5px; padding: 8px 11px; }
+      .q-correction-box { font-size: 11.3px; padding: 7px 10px; }
+      .q-title { font-size: 15.5px; }
+      .q-prompt { font-size: 12px; padding: 8px 11px; }
+      .solution-line { font-size: 12px; line-height: 1.52; margin-bottom: 4px; }
+      .solution-display-math {
+        overflow: visible !important;
+        padding: 6px 8px;
+        margin: 5px 0;
+        font-size: 0.92em;
+      }
       .q-solution.is-hidden { display: flex !important; }
+      .q-num-badge, .q-chap-badge, .q-fix-badge, .q-page-badge, .sev-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
     }
   </style>
 </head>
@@ -653,7 +768,7 @@
         <a class="th-back-btn" href="index.html">← Về Kingplace</a>
         <div class="th-title-wrap">
           <h1>Lý thuyết Tự luận Vật lý Đại cương 2 (PH1120)</h1>
-          <span>25 câu trọng tâm Chương 1–9 · Đã kiểm chứng &amp; đính chính 16 lỗi CLB HTHT 2025.1</span>
+          <span id="header-subtitle">25 câu đầy đủ Chương 1–9 (không bớt ý) · Đã kiểm chứng &amp; đính chính CLB HTHT 2025.1</span>
         </div>
       </div>
       <div class="th-header-actions">
@@ -662,6 +777,7 @@
           <button type="button" class="theme-pill" data-theme-val="sepia">Sepia</button>
           <button type="button" class="theme-pill" data-theme-val="dark">Tối</button>
         </div>
+        <a class="th-btn primary" href="docs/compiled/Bo-cau-hoi-Ly-thuyet-VLDC2-2025.1-Da-Chinh-Sua-Day-Du.pdf" target="_blank" rel="noopener" style="text-decoration:none;">PDF đã sửa (Đầy đủ 25 câu) ↗</a>
         <a class="th-btn" href="docs/pdfs/vl2/Bo-cau-hoi-Ly-thuyet-VLDC2-2025.1-CLB-HTHT.pdf" target="_blank" rel="noopener" style="text-decoration:none;">PDF bản gốc ↗</a>
         <button type="button" class="th-btn" id="btn-print-guide">In / Lưu PDF</button>
       </div>
@@ -669,13 +785,18 @@
   </header>
 
   <main class="th-main">
+    <div class="print-export-banner" id="print-export-banner">
+      <h1>Bộ 25 Câu Hỏi Lý Thuyết Vật Lý Đại Cương 2 (PH1120) — Bản Đã Kiểm Chứng &amp; Chỉnh Sửa Đầy Đủ 100%</h1>
+      <p>Đối chiếu trực tiếp từ <em>Bộ câu hỏi Lý thuyết VLDC2 2025.1 - CLB HTHT.pdf</em> (46 trang, Chương 1 → Chương 9). <strong>Giữ nguyên toàn bộ 25 câu hỏi &amp; mọi ý hỏi phụ, chứng minh, ví dụ và kết luận (không bớt câu nào)</strong> · Đính chính <strong id="print-corr-count">22</strong> lỗi toán học, ký hiệu, thiếu ý &amp; chính tả. Xuất từ Kingplace.</p>
+    </div>
+
     <section class="th-hero">
       <div>
-        <div class="th-hero-badge">PH1120 · Ôn thi Tự luận Lý thuyết</div>
+        <div class="th-hero-badge">PH1120 · Ôn thi Tự luận Lý thuyết · Đầy đủ 100%</div>
         <h2>Bộ 25 Câu Hỏi &amp; Lời Giải Chuẩn Hóa (Chương 1 → Chương 9)</h2>
-        <p>
-          Trình bày theo đúng barem chấm tự luận HUST (<strong>Định nghĩa → Thiết lập / Chứng minh → Hệ quả &amp; Ứng dụng</strong>).
-          Toàn bộ công thức, cận tích phân, dấu vi phân và phân loại vật liệu đã được rà soát độc lập và sửa 16 lỗi từ tài liệu gốc.
+        <p id="hero-desc">
+          Giữ trọn vẹn <strong>100% đề bài gốc, mọi ý hỏi phụ, bước chứng minh, ví dụ &amp; kết luận</strong> từ 46 trang PDF CLB HTHT 2025.1 (không cắt bỏ câu nào).
+          Toàn bộ công thức, cận tích phân, dấu vi phân và phân loại vật liệu đã được rà soát độc lập và đính chính rõ ràng.
         </p>
       </div>
       <div class="th-progress-card">
@@ -697,8 +818,8 @@
 
     <details class="th-card" id="corrections-panel">
       <summary class="th-corrections-summary">
-        <span>⚠ Bảng Đính chính 16 Lỗi &amp; Thiếu sót trong PDF CLB HTHT 2025.1 (Bấm để xem/ẩn)</span>
-        <span style="font-size:12px;color:var(--ink-secondary);">16 mục đã kiểm chứng</span>
+        <span id="corrections-summary-title">⚠ Bảng Đính chính Lỗi &amp; Thiếu sót trong PDF CLB HTHT 2025.1 (Bấm để xem/ẩn)</span>
+        <span id="corrections-summary-badge" style="font-size:12px;color:var(--ink-secondary);">Đã kiểm chứng</span>
       </summary>
       <div class="th-corrections-body" id="corrections-list"></div>
     </details>
@@ -731,7 +852,7 @@
           <option value="unseen">Chưa thuộc</option>
           <option value="review">Cần ôn kỹ</option>
           <option value="mastered">Đã thuộc</option>
-          <option value="fixed">Chỉ câu có đính chính PDF (16)</option>
+          <option value="fixed" id="opt-status-fixed">Chỉ câu có đính chính PDF</option>
         </select>
       </div>
 
@@ -1035,6 +1156,7 @@
               '<div class="q-badges">' +
                 '<span class="q-num-badge">Câu ' + q.num + '</span>' +
                 '<span class="q-chap-badge">' + escapeHtml(q.chapterName) + '</span>' +
+                (q.pdfPages ? '<span class="q-page-badge">PDF gốc · ' + escapeHtml(q.pdfPages) + '</span>' : '') +
                 (hasFix ? '<span class="q-fix-badge">Đã sửa lỗi PDF</span>' : '') +
               '</div>' +
               '<div class="q-status-group">' + statusBtns + '</div>' +
@@ -1231,7 +1353,40 @@
         });
       }
 
-      initTheme();
+      function applyDynamicCounts() {
+        var corrCount = Array.isArray(data.correctionsSummary) ? data.correctionsSummary.length : 0;
+        var fixedQCount = data.questions.filter(function (q) { return q.corrections && q.corrections.length > 0; }).length;
+        var sub = document.getElementById("header-subtitle");
+        if (sub) {
+          sub.textContent = data.questions.length + " câu đầy đủ Chương 1–9 (không bớt ý) · Đã kiểm chứng & đính chính " + corrCount + " mục CLB HTHT 2025.1";
+        }
+        var printCount = document.getElementById("print-corr-count");
+        if (printCount) printCount.textContent = String(corrCount);
+        var corrTitle = document.getElementById("corrections-summary-title");
+        if (corrTitle) {
+          corrTitle.textContent = "⚠ Bảng Đính chính " + corrCount + " Lỗi, Thiếu sót & Khôi phục ý so với PDF CLB HTHT 2025.1 (Bấm để xem/ẩn)";
+        }
+        var corrBadge = document.getElementById("corrections-summary-badge");
+        if (corrBadge) corrBadge.textContent = corrCount + " mục đã kiểm chứng";
+        var optFixed = document.getElementById("opt-status-fixed");
+        if (optFixed) optFixed.textContent = "Chỉ câu có đính chính PDF (" + fixedQCount + ")";
+      }
+
+      var isPrintExport = false;
+      try {
+        isPrintExport = new URLSearchParams(window.location.search).get("print") === "1";
+      } catch (e) {}
+
+      if (isPrintExport) {
+        document.documentElement.classList.add("is-print-export");
+        applyTheme("light");
+        state.mode = "read";
+        var panel = document.getElementById("corrections-panel");
+        if (panel) panel.open = true;
+      } else {
+        initTheme();
+      }
+      applyDynamicCounts();
       updateProgressStats();
       renderCorrectionsPanel();
       renderQuickMatrix();

@@ -415,6 +415,10 @@
     qs("doc-viewer-content-input").value = doc.content || "";
     readPane.innerHTML = renderDocPreviewHtml(doc.content || "");
     btnOrig.style.display = doc.hasOriginalFile ? "" : "none";
+    var btnCompiledPdf = qs("btn-docv-open-compiled-pdf");
+    if (btnCompiledPdf) {
+      btnCompiledPdf.style.display = doc.compiledPdfUrl ? "" : "none";
+    }
     var btnSrcPdf = qs("btn-docv-open-src-pdf");
     if (btnSrcPdf) {
       btnSrcPdf.style.display = doc.sourcePdfUrl ? "" : "none";
@@ -449,6 +453,14 @@
       btnOrig.addEventListener("click", function () {
         if (activeViewerDoc) openOriginalDocFile(activeViewerDoc.doc);
       });
+      if (btnCompiledPdf) {
+        btnCompiledPdf.addEventListener("click", function () {
+          if (!activeViewerDoc || !activeViewerDoc.doc.compiledPdfUrl) return;
+          var d = activeViewerDoc.doc;
+          var fname = d.compiledPdfUrl.split("/").pop() || "tai-lieu-da-chinh-sua.pdf";
+          openPdfViewerModal(d.compiledPdfTitle || d.title, d.compiledPdfUrl, fname, "Bản PDF đã chỉnh sửa đầy đủ 25 câu · " + (d.title || ""));
+        });
+      }
       if (btnSrcPdf) {
         btnSrcPdf.addEventListener("click", function () {
           if (!activeViewerDoc || !activeViewerDoc.doc.sourcePdfUrl) return;
@@ -636,6 +648,7 @@
             '<div class="doc-card-actions">' +
               (doc.externalUrl ? '<a class="btn btn-primary btn-sm" href="' + escapeHtml(doc.externalUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">' + escapeHtml(doc.externalLabel || "Mở trang tương tác ↗") + '</a>' : '') +
               '<button class="btn ' + (doc.externalUrl ? 'btn-secondary' : 'btn-primary') + ' btn-sm" data-read-doc="' + doc.id + '">Đọc &amp; Chỉnh sửa</button>' +
+              (doc.compiledPdfUrl ? '<button class="btn btn-secondary btn-sm" data-compiled-pdf="' + doc.id + '">Xem PDF đã sửa</button>' : '') +
               (doc.sourcePdfUrl ? '<button class="btn btn-secondary btn-sm" data-src-pdf="' + doc.id + '">Xem PDF gốc</button>' : '') +
               (doc.hasOriginalFile ? '<button class="btn btn-secondary btn-sm" data-orig-doc="' + doc.id + '">Mở file gốc ↗</button>' : '') +
               '<button class="btn btn-secondary btn-sm" data-studio-doc="' + doc.id + '">Tách Flashcards / Đề</button>' +
@@ -646,6 +659,14 @@
               openDocViewerModal(sub, doc, false);
             });
           });
+
+          var compiledPdfBtn = card.querySelector("[data-compiled-pdf]");
+          if (compiledPdfBtn) {
+            compiledPdfBtn.addEventListener("click", function () {
+              var fname = doc.compiledPdfUrl.split("/").pop() || "tai-lieu-da-chinh-sua.pdf";
+              openPdfViewerModal(doc.compiledPdfTitle || doc.title, doc.compiledPdfUrl, fname, "Bản PDF đã chỉnh sửa đầy đủ 25 câu · " + (doc.title || ""));
+            });
+          }
 
           var srcPdfBtn = card.querySelector("[data-src-pdf]");
           if (srcPdfBtn) {

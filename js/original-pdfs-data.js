@@ -15,7 +15,7 @@
         url: "docs/pdfs/vl2/Bo-cau-hoi-Ly-thuyet-VLDC2-2025.1-CLB-HTHT.pdf",
         sizeText: "16,0 MB",
         tag: "Lý thuyết tự luận · 46 trang",
-        note: "Bản PDF gốc nguyên vẹn từ CLB HTHT. Bản đã kiểm chứng và sửa 16 lỗi nằm riêng ở mục Tài liệu biên soạn bên dưới."
+        note: "Bản PDF gốc nguyên vẹn từ CLB HTHT. Bản đã kiểm chứng, chỉnh sửa đầy đủ 25 câu (HTML & PDF riêng) nằm ở mục Tài liệu biên soạn bên dưới."
       },
       {
         id: "pdf-vl2-congthuc",
