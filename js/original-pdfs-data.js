@@ -122,6 +122,26 @@
         tag: "Slide PDF · Chương 6",
         note: "Bản PDF slide bài giảng gốc Chương 6 — EE2000."
       }
+    ],
+    "tam-ly-hoc-ung-dung": [
+      {
+        id: "pdf-tlh-giaotrinh",
+        title: "Giáo trình Tâm lý học đại cương (GS.TS. Nguyễn Quang Uẩn)",
+        originalName: "Giáo_trình_Tâm_lý_học.pdf",
+        url: "docs/pdfs/tlh/Giao-trinh-Tam-ly-hoc-dai-cuong-Nguyen-Quang-Uan.pdf",
+        sizeText: "7,5 MB",
+        tag: "Giáo trình gốc · 233 trang",
+        note: "Bản PDF giáo trình Tâm lý học đại cương gốc (Nguyễn Quang Uẩn chủ biên, NXB ĐH Sư phạm) dùng làm nguồn đối chiếu chuẩn lý thuyết và đáp án."
+      },
+      {
+        id: "pdf-tlh-tnkq",
+        title: "Bộ 100 câu hỏi ôn tập Trắc nghiệm khách quan (Tham khảo)",
+        originalName: "Cau_hoi_on_tapTNKQ_(_tham_khao).pdf",
+        url: "docs/pdfs/tlh/Cau-hoi-on-tap-Trac-nghiem-Tam-ly-hoc-ung-dung.pdf",
+        sizeText: "293 KB",
+        tag: "100 câu TNKQ · 16 trang",
+        note: "Bản PDF đề cương câu hỏi trắc nghiệm gốc (Câu 1–100). Toàn bộ 100 câu kèm đáp án chuẩn và giải thích chi tiết đã được nạp vào tab Trắc nghiệm Bản chất và Đề sưu tầm."
+      }
     ]
   };
 })(window);

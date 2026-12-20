@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 12;
+  var CURRENT_SEED_VER = 13;
 
   var memFallback = {};
 
@@ -81,6 +81,14 @@
       code: "MLN",
       color: "#475569",
       description: "Chủ nghĩa duy vật biện chứng, Phép biện chứng duy vật và Chủ nghĩa duy vật lịch sử.",
+      builtin: true
+    },
+    {
+      id: "tam-ly-hoc-ung-dung",
+      name: "Tâm lý học ứng dụng",
+      code: "TLHƯD",
+      color: "#0284c7",
+      description: "Bản chất hiện tượng tâm lý, Ý thức & Chú ý, Trí nhớ, Cảm giác – Tri giác, Tư duy & Tưởng tượng (100 câu TNKQ).",
       builtin: true
     }
   ];
@@ -680,9 +688,29 @@
       }
       SEED_DOCS["vat-ly-dai-cuong-2"] = existingVl2Docs;
     }
+    if (global.TLH_DATA) {
+      if (Array.isArray(global.TLH_DATA.flashcards)) {
+        SEED_FLASHCARDS["tam-ly-hoc-ung-dung"] = global.TLH_DATA.flashcards;
+      }
+      if (Array.isArray(global.TLH_DATA.quizzes)) {
+        SEED_QUIZZES["tam-ly-hoc-ung-dung"] = global.TLH_DATA.quizzes;
+      }
+    }
 
     var ver = readJson(SEED_VER_KEY) || 1;
     if (ver >= CURRENT_SEED_VER) return;
+
+    // v13: Append newly added builtin subject "tam-ly-hoc-ung-dung" without touching user custom subjects or resurrecting deleted ones
+    var savedSubjects = readJson(SUBJECTS_KEY);
+    if (Array.isArray(savedSubjects) && ver < 13) {
+      if (!savedSubjects.some(function (s) { return s && s.id === "tam-ly-hoc-ung-dung"; })) {
+        var tlhDefault = DEFAULT_SUBJECTS.find(function (s) { return s.id === "tam-ly-hoc-ung-dung"; });
+        if (tlhDefault) {
+          savedSubjects.push(Object.assign({}, tlhDefault));
+          writeJson(SUBJECTS_KEY, savedSubjects);
+        }
+      }
+    }
 
     var fcMap = readJson(FLASHCARDS_KEY);
     if (fcMap) {
@@ -748,6 +776,19 @@
         fcMap["triet-hoc-mac-lenin"] = existingFcMln.concat(JSON.parse(JSON.stringify(SEED_FLASHCARDS["triet-hoc-mac-lenin"])));
       }
 
+      // v13: Seed Tâm lý học ứng dụng core concept flashcards non-destructively
+      if (Array.isArray(SEED_FLASHCARDS["tam-ly-hoc-ung-dung"])) {
+        var existingTlh = Array.isArray(fcMap["tam-ly-hoc-ung-dung"]) ? fcMap["tam-ly-hoc-ung-dung"] : [];
+        var existingTlhIds = {};
+        existingTlh.forEach(function (c) { if (c && c.id) existingTlhIds[c.id] = true; });
+        SEED_FLASHCARDS["tam-ly-hoc-ung-dung"].forEach(function (seedCard) {
+          if (!existingTlhIds[seedCard.id]) {
+            existingTlh.push(JSON.parse(JSON.stringify(seedCard)));
+          }
+        });
+        fcMap["tam-ly-hoc-ung-dung"] = existingTlh;
+      }
+
       if (global.StudyFSRS) {
         Object.keys(fcMap).forEach(function (subId) {
           if (!Array.isArray(fcMap[subId])) return;
@@ -795,6 +836,8 @@
       upsertSeedQuizzes("triet-hoc-mac-lenin");
       // v7 + v9: Seed/update Vật lý Đại cương 3 PH1131 outline-aligned quizzes cleanly
       upsertSeedQuizzes("vat-ly-dai-cuong-3");
+      // v13: Seed/update Tâm lý học ứng dụng 100 verified MCQs cleanly
+      upsertSeedQuizzes("tam-ly-hoc-ung-dung");
       writeJson(QUIZZES_KEY, qzMap);
     }
 

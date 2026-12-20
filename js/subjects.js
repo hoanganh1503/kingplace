@@ -10,6 +10,7 @@
   // Quiz session state
   var quizState = {
     mode: "practice", // practice | exam
+    tagFilter: "all",
     questions: [],
     index: 0,
     answers: {}, // { qId: selectedIndex }
@@ -294,6 +295,7 @@
     if (global.StudyFlashcards) {
       global.StudyFlashcards.resetForSubject(subjectId, options.focusCardId || null);
     }
+    quizState.tagFilter = "all";
     resetQuizSession();
 
     if (options.focusQuizId) {
@@ -767,8 +769,16 @@
      Tab 3: Conceptual Quiz Engine
      ======================================================================== */
 
+  function getFilteredQuizzes(subId) {
+    var allQs = subId ? global.StudyCourses.getQuizzes(subId).slice() : [];
+    if (quizState.tagFilter && quizState.tagFilter !== "all") {
+      return allQs.filter(function (q) { return (q.tag || "") === quizState.tagFilter; });
+    }
+    return allQs;
+  }
+
   function resetQuizSession(customQuestions) {
-    var list = customQuestions || (currentSubjectId ? global.StudyCourses.getQuizzes(currentSubjectId).slice() : []);
+    var list = customQuestions || getFilteredQuizzes(currentSubjectId);
     quizState.questions = list;
     quizState.index = 0;
     quizState.answers = {};
@@ -840,8 +850,51 @@
       return;
     }
 
+    // Chapter/Tag filter pills for multi-chapter banks (e.g., 100-question TLH deck)
+    var tagOrder = [];
+    var tagCounts = {};
+    allQs.forEach(function (item) {
+      var t = item.tag || "";
+      if (!t) return;
+      if (!tagCounts.hasOwnProperty(t)) {
+        tagCounts[t] = 0;
+        tagOrder.push(t);
+      }
+      tagCounts[t]++;
+    });
+    if (quizState.tagFilter !== "all" && !tagCounts.hasOwnProperty(quizState.tagFilter)) {
+      quizState.tagFilter = "all";
+    }
+    if (tagOrder.length >= 2 && allQs.length >= 15) {
+      var filterRow = document.createElement("div");
+      filterRow.className = "quiz-tag-filter-row";
+      var allPill = document.createElement("button");
+      allPill.type = "button";
+      allPill.className = "filter-pill" + (quizState.tagFilter === "all" ? " active" : "");
+      allPill.textContent = "Tất cả (" + allQs.length + ")";
+      allPill.addEventListener("click", function () {
+        quizState.tagFilter = "all";
+        resetQuizSession(allQs.slice());
+        renderQuizPane(sub);
+      });
+      filterRow.appendChild(allPill);
+      tagOrder.forEach(function (t) {
+        var pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "filter-pill" + (quizState.tagFilter === t ? " active" : "");
+        pill.textContent = t + " (" + tagCounts[t] + ")";
+        pill.addEventListener("click", function () {
+          quizState.tagFilter = t;
+          resetQuizSession(allQs.filter(function (item) { return (item.tag || "") === t; }));
+          renderQuizPane(sub);
+        });
+        filterRow.appendChild(pill);
+      });
+      pane.appendChild(filterRow);
+    }
+
     if (!quizState.questions.length) {
-      resetQuizSession(allQs.slice());
+      resetQuizSession(getFilteredQuizzes(sub.id));
     }
 
     // Finished Summary View
@@ -913,7 +966,8 @@
 
     // Numbered Jump Pills Strip above Quiz Card
     var dotStrip = document.createElement("div");
-    dotStrip.className = "quiz-dot-strip";
+    dotStrip.className = "quiz-dot-strip" + (quizState.questions.length > 30 ? " is-large" : "");
+    var currentDotEl = null;
     quizState.questions.forEach(function (item, idx) {
       var dot = document.createElement("button");
       var ans = quizState.answers.hasOwnProperty(item.id) ? quizState.answers[item.id] : -1;
@@ -925,7 +979,10 @@
           cls += " is-answered";
         }
       }
-      if (idx === quizState.index) cls += " is-current";
+      if (idx === quizState.index) {
+        cls += " is-current";
+        currentDotEl = dot;
+      }
       dot.className = cls;
       dot.textContent = String(idx + 1);
       dot.title = "Chuyển tới câu " + (idx + 1);
@@ -936,6 +993,13 @@
       dotStrip.appendChild(dot);
     });
     pane.appendChild(dotStrip);
+    if (currentDotEl && quizState.questions.length > 30) {
+      requestAnimationFrame(function () {
+        var topRel = currentDotEl.offsetTop - dotStrip.offsetTop;
+        var targetScroll = topRel - (dotStrip.clientHeight / 2) + (currentDotEl.offsetHeight / 2);
+        dotStrip.scrollTop = Math.max(0, targetScroll);
+      });
+    }
 
     var stageWrap = document.createElement("div");
     stageWrap.className = "quiz-stage-wrap";
