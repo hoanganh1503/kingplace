@@ -543,6 +543,29 @@
 
     docs: [
       {
+        id: "doc-thht-ch5-laplace-3slides",
+        title: "Slide Tóm tắt Công thức & Lý thuyết Chương 5: Biến đổi Laplace (3 Slide 16:9)",
+        fileName: "Slide-Tom-tat-Chuong-5-Bien-doi-Laplace-3-Slide-EE2000.pdf",
+        fileKind: "text",
+        hasOriginalFile: false,
+        sourcePdfUrl: "docs/pdfs/thht/CH5-Laplace-Transform-Vietnamese.pdf",
+        sourcePdfTitle: "Chương 5: Biến đổi Laplace (Slide PDF gốc — EE2000)",
+        compiledPdfUrl: "docs/compiled/Slide-Tom-tat-Chuong-5-Bien-doi-Laplace-3-Slide-EE2000.pdf",
+        compiledPdfTitle: "Slide Tóm tắt Chương 5: Biến đổi Laplace (3 Slide 16:9 · PDF)",
+        compiledPdfLabel: "Xem PDF 3 Slide",
+        externalUrl: "slide-tom-tat-chuong-5-laplace.html",
+        externalLabel: "Mở 3 Slide trình chiếu ↗",
+        createdAt: 1766402000000,
+        updatedAt: 1766402000000,
+        content: [
+          "# 3 SLIDE TÓM TẮT CÔNG THỨC & LÝ THUYẾT CHƯƠNG 5: BIẾN ĐỔI LAPLACE (EE2000)",
+          "Bản cô đọng **không ví dụ** gồm đúng **3 slide 16:9**:",
+          "- **Slide 1/3**: Định nghĩa, Hai phía vs Một phía, Quy tắc Miền hội tụ (ROC) + sơ đồ `s`-plane, và **Bảng 15 cặp Laplace một phía chuẩn hóa**.",
+          "- **Slide 2/3**: **Bảng 11 tính chất cốt lõi** (đủ điều kiện ROC/IVT/FVT) & **Biến đổi Laplace ngược** (Bromwich, chia đa thức, Heaviside, cực bội $N$, cực phức liên hợp).",
+          "- **Slide 3/3**: **Phân tích hệ thống LTI** (Hàm truyền $H(s)$ & cực–không, ghép song song/nối tiếp/hồi tiếp âm, sơ đồ Dạng chuẩn thứ nhất) & **Ổn định BIBO** (bảng 6 trường hợp + mặt phẳng `s`)."
+        ].join("\n")
+      },
+      {
         id: "doc-thht-ch5-laplace-tonghop",
         title: "Tổng hợp Kiến thức & Công thức Chương 5: Phép biến đổi Laplace (Chuẩn hóa)",
         fileName: "Tong-hop-Kien-thuc-Cong-thuc-Chuong-5-Bien-doi-Laplace-EE2000.pdf",

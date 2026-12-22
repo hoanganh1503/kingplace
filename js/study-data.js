@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 15;
+  var CURRENT_SEED_VER = 16;
 
   var memFallback = {};
 
