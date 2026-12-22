@@ -539,6 +539,49 @@
         sourceBookId: B6,
         sourcePage: 22
       }
+    ],
+
+    docs: [
+      {
+        id: "doc-thht-ch5-laplace-tonghop",
+        title: "Tổng hợp Kiến thức & Công thức Chương 5: Phép biến đổi Laplace (Chuẩn hóa)",
+        fileName: "Tong-hop-Kien-thuc-Cong-thuc-Chuong-5-Bien-doi-Laplace-EE2000.pdf",
+        fileKind: "text",
+        hasOriginalFile: false,
+        sourcePdfUrl: "docs/pdfs/thht/CH5-Laplace-Transform-Vietnamese.pdf",
+        sourcePdfTitle: "Chương 5: Biến đổi Laplace (Slide PDF gốc — EE2000)",
+        compiledPdfUrl: "docs/compiled/Tong-hop-Kien-thuc-Cong-thuc-Chuong-5-Bien-doi-Laplace-EE2000.pdf",
+        compiledPdfTitle: "Tổng hợp Kiến thức & Công thức Chương 5: Biến đổi Laplace (PDF)",
+        compiledPdfLabel: "Xem PDF tổng hợp",
+        externalUrl: "tong-hop-chuong-5-laplace.html",
+        externalLabel: "Mở bảng tổng hợp ↗",
+        createdAt: 1766399000000,
+        updatedAt: 1766399000000,
+        content: [
+          "# CHƯƠNG 5: PHÉP BIẾN ĐỔI LAPLACE (EE2000 — TỔNG HỢP CHUẨN HÓA)",
+          "Biên soạn tinh gọn, kiểm chứng độc lập từ trọn bộ **52 slide gốc CH5_Laplace_transform_Vietnamese.pdf** (SEE-HUST) và **đính chính 6 lỗi** trên slide.",
+          "",
+          "## 1. Định nghĩa & Miền hội tụ (ROC)",
+          "- **Hai phía**: $X_B(s) = \\int_{-\\infty}^{+\\infty} x(t)e^{-st}\\,dt$ ($s = \\sigma + j\\omega$) — bắt buộc nêu kèm ROC.",
+          "- **Một phía** (dùng chính cho hệ nhân quả): $X(s) = \\int_{0^-}^{+\\infty} x(t)e^{-st}\\,dt$ — giữ được $\\delta(t)$ và điều kiện đầu $0^-$.",
+          "- Nhân quả: $\\text{Re}(s) > \\sigma_{\\max}$; Phản nhân quả: $\\text{Re}(s) < \\sigma_{\\min}$; Hai phía: dải dọc $\\sigma_1 < \\text{Re}(s) < \\sigma_2$; Hữu hạn: $\\forall s \\in \\mathbb{C}$.",
+          "",
+          "## 2. Bảng 15 cặp Laplace một phía chuẩn (đã sửa lỗi Slide 13)",
+          "- $u(t) \\leftrightarrow \\dfrac{1}{s}$; $\\delta(t) \\leftrightarrow 1$; $\\delta(t-a) \\leftrightarrow e^{-as}$; $u(t)-u(t-a) \\leftrightarrow \\dfrac{1-e^{-as}}{s}$.",
+          "- $t^n u(t) \\leftrightarrow \\dfrac{n!}{s^{n+1}}$; $e^{-at}u(t) \\leftrightarrow \\dfrac{1}{s+a}$; $t^n e^{-at}u(t) \\leftrightarrow \\dfrac{n!}{(s+a)^{n+1}}$.",
+          "- $\\cos\\omega_0 t\\,u(t) \\leftrightarrow \\dfrac{s}{s^2+\\omega_0^2}$; $\\sin\\omega_0 t\\,u(t) \\leftrightarrow \\dfrac{\\omega_0}{s^2+\\omega_0^2}$; $\\sin^2\\omega_0 t\\,u(t) \\leftrightarrow \\dfrac{2\\omega_0^2}{s(s^2+4\\omega_0^2)}$.",
+          "- $t\\cos\\omega_0 t\\,u(t) \\leftrightarrow \\dfrac{s^2-\\omega_0^2}{(s^2+\\omega_0^2)^2}$; $t\\sin\\omega_0 t\\,u(t) \\leftrightarrow \\dfrac{2\\omega_0 s}{(s^2+\\omega_0^2)^2}$.",
+          "",
+          "## 3. 11 tính chất cốt lõi (đã sửa Slide 18, 27, 29, 31)",
+          "- Tuyến tính, dịch thời gian $e^{-st_0}X(s)$, dịch $s$ $X(s-s_0)$, co giãn $a>0$: $\\frac{1}{a}X(s/a)$, đạo hàm $t$, tích phân $t$, đạo hàm $s$, điều chế sin $\\frac{1}{2j}[X(s-j\\omega_0)-X(s+j\\omega_0)]$, tích chập $X(s)H(s)$.",
+          "- IVT: $x(0^+) = \\lim_{s\\to\\infty} sX(s)$ (không chứa $\\delta$ tại $0$); FVT: $x(\\infty) = \\lim_{s\\to 0} sX(s)$ (mọi cực của $sX(s)$ nằm trong LHP).",
+          "",
+          "## 4. Biến đổi ngược & Ổn định BIBO",
+          "- Chia đa thức nếu $\\deg B \\ge \\deg A$; khai triển phân thức tối giản (cực đơn Heaviside, cực bội $N$, cặp cực phức liên hợp).",
+          "- Hàm truyền $H(s) = K\\dfrac{\\prod (s-z_i)}{\\prod (s-p_k)}$; ghép song song, nối tiếp, hồi tiếp âm & Dạng chuẩn thứ nhất.",
+          "- Hệ LTI nhân quả **ổn định BIBO $\\iff \\text{Re}(p_k) < 0\\;\\forall k$** (mọi cực đơn & bội đều nằm nghiêm ngặt bên trái trục ảo)."
+        ].join("\n")
+      }
     ]
   };
 })(window);

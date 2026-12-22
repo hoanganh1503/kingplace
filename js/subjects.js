@@ -418,6 +418,7 @@
     var btnCompiledPdf = qs("btn-docv-open-compiled-pdf");
     if (btnCompiledPdf) {
       btnCompiledPdf.style.display = doc.compiledPdfUrl ? "" : "none";
+      btnCompiledPdf.textContent = doc.compiledPdfLabel || "Xem PDF đã sửa";
     }
     var btnSrcPdf = qs("btn-docv-open-src-pdf");
     if (btnSrcPdf) {
@@ -648,7 +649,7 @@
             '<div class="doc-card-actions">' +
               (doc.externalUrl ? '<a class="btn btn-primary btn-sm" href="' + escapeHtml(doc.externalUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">' + escapeHtml(doc.externalLabel || "Mở trang tương tác ↗") + '</a>' : '') +
               '<button class="btn ' + (doc.externalUrl ? 'btn-secondary' : 'btn-primary') + ' btn-sm" data-read-doc="' + doc.id + '">Đọc &amp; Chỉnh sửa</button>' +
-              (doc.compiledPdfUrl ? '<button class="btn btn-secondary btn-sm" data-compiled-pdf="' + doc.id + '">Xem PDF đã sửa</button>' : '') +
+              (doc.compiledPdfUrl ? '<button class="btn btn-secondary btn-sm" data-compiled-pdf="' + doc.id + '">' + escapeHtml(doc.compiledPdfLabel || "Xem PDF đã sửa") + '</button>' : '') +
               (doc.sourcePdfUrl ? '<button class="btn btn-secondary btn-sm" data-src-pdf="' + doc.id + '">Xem PDF gốc</button>' : '') +
               (doc.hasOriginalFile ? '<button class="btn btn-secondary btn-sm" data-orig-doc="' + doc.id + '">Mở file gốc ↗</button>' : '') +
               '<button class="btn btn-secondary btn-sm" data-studio-doc="' + doc.id + '">Tách Flashcards / Đề</button>' +

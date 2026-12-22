@@ -13,7 +13,7 @@
   var FSRS_SETTINGS_KEY = "studyhub_fsrs_settings_v1";
   var FSRS_LOGS_KEY = "studyhub_fsrs_logs_v1";
   var SEED_VER_KEY = "studyhub_seed_ver";
-  var CURRENT_SEED_VER = 14;
+  var CURRENT_SEED_VER = 15;
 
   var memFallback = {};
 
@@ -629,6 +629,9 @@
       if (Array.isArray(global.EE2000_SEED.quizzes)) {
         SEED_QUIZZES["tin-hieu-he-thong"] = global.EE2000_SEED.quizzes;
       }
+      if (Array.isArray(global.EE2000_SEED.docs)) {
+        SEED_DOCS["tin-hieu-he-thong"] = global.EE2000_SEED.docs;
+      }
     }
     if (global.MLN_DATA) {
       if (Array.isArray(global.MLN_DATA.flashcards)) {
@@ -856,7 +859,7 @@
         seenDocIds[d.id] = true;
         var sd = seedById[d.id];
         if (sd) {
-          ["sourcePdfUrl", "sourcePdfTitle", "compiledPdfUrl", "compiledPdfTitle", "externalUrl", "externalLabel"].forEach(function (field) {
+          ["sourcePdfUrl", "sourcePdfTitle", "compiledPdfUrl", "compiledPdfTitle", "compiledPdfLabel", "externalUrl", "externalLabel"].forEach(function (field) {
             if (sd[field] && !d[field]) {
               d[field] = sd[field];
               docsDirty = true;
@@ -878,6 +881,7 @@
     prependSeedDocs("triet-hoc-mac-lenin");
     prependSeedDocs("vat-ly-dai-cuong-3");
     prependSeedDocs("vat-ly-dai-cuong-2");
+    prependSeedDocs("tin-hieu-he-thong");
 
     // v14: Refresh seed doc "doc-vl2-lythuyet-25cau" with unabridged 25-question revision + compiled PDF link
     if (ver < 14 && global.VL2_THEORY_DATA && global.VL2_THEORY_DATA.doc) {

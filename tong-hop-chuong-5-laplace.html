@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <title>Tổng hợp Chương 5: Phép biến đổi Laplace (EE2000) · Kingplace</title>
+  <link rel="icon" href="icons/kingplace-icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-app);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Toolbar (hidden on print) */
+    .lp-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--reader-toolbar);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+    .lp-header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lp-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .lp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .lp-btn:hover { background: var(--bg-surface-hover); }
+    .lp-btn.primary {
+      background: #1e3a5f;
+      border-color: #1e3a5f;
+      color: #fff;
+    }
+    .lp-btn.primary:hover { background: #162d4a; }
+    .lp-header-title {
+      min-width: 0;
+    }
+    .lp-header-title strong {
+      display: block;
+      font-size: 13.8px;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+    .lp-header-title span {
+      display: block;
+      font-size: 11.4px;
+      color: var(--ink-muted);
+    }
+    .lp-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .theme-pills {
+      display: inline-flex;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .theme-pill {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .theme-pill.active {
+      background: #1e3a5f;
+      color: #fff;
+    }
+
+    /* Main Document Sheet */
+    .lp-sheet {
+      max-width: 1020px;
+      margin: 18px auto 52px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Masthead Banner */
+    .lp-masthead {
+      background: linear-gradient(135deg, #16304f 0%, #274c77 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 20px 22px 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #16304f;
+    }
+    .lp-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #dbeafe;
+      background: rgba(255, 255, 255, 0.13);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .lp-masthead h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #fff;
+    }
+    .lp-masthead p {
+      margin: 0 0 12px;
+      font-size: 12.6px;
+      color: #e2e8f0;
+      line-height: 1.48;
+    }
+    .lp-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .lp-meta-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: #f1f5f9;
+      background: rgba(15, 23, 42, 0.28);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Section Card */
+    .lp-sec {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow-xs);
+    }
+    .lp-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #1e3a5f;
+      padding-bottom: 6px;
+      margin-bottom: 11px;
+    }
+    .lp-sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+    .lp-sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #1e3a5f;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .lp-slide-ref {
+      font-size: 10.8px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .lp-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .lp-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .lp-box {
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .lp-box.accent {
+      background: #f0f5fb;
+      border-color: #bfdbfe;
+    }
+    .lp-box.warn {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .lp-box.good {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .lp-box.bad {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    [data-theme="dark"] .lp-box.accent { background: rgba(39, 76, 119, 0.25); border-color: rgba(96, 165, 250, 0.35); }
+    [data-theme="dark"] .lp-box.warn { background: rgba(180, 83, 9, 0.2); border-color: rgba(245, 158, 11, 0.35); }
+    [data-theme="dark"] .lp-box.good { background: rgba(6, 95, 70, 0.22); border-color: rgba(52, 211, 153, 0.35); }
+    [data-theme="dark"] .lp-box.bad { background: rgba(153, 27, 27, 0.22); border-color: rgba(248, 113, 113, 0.35); }
+
+    .lp-box h4 {
+      margin: 0 0 5px;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #1e3a5f;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    [data-theme="dark"] .lp-box h4 { color: #93c5fd; }
+    .lp-box.warn h4 { color: #92400e; }
+    [data-theme="dark"] .lp-box.warn h4 { color: #fcd34d; }
+    .lp-box.good h4 { color: #065f46; }
+    .lp-box.bad h4 { color: #991b1b; }
+
+    .lp-formula-band {
+      margin: 5px 0;
+      padding: 6px 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .lp-ul {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 12.2px;
+    }
+    .lp-ul li { margin-bottom: 3px; }
+    .lp-note {
+      font-size: 11.4px;
+      color: var(--ink-secondary);
+      margin: 5px 0 0;
+    }
+
+    /* Tables */
+    .lp-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 6px;
+    }
+    table.lp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+      line-height: 1.4;
+    }
+    table.lp-table th {
+      background: #1e3a5f;
+      color: #fff;
+      font-weight: 700;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid #16304f;
+      font-size: 11.3px;
+    }
+    table.lp-table td {
+      padding: 5.5px 8px;
+      border: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+    table.lp-table tbody tr:nth-child(even) td {
+      background: var(--bg-surface-subtle);
+    }
+    table.lp-table td.col-idx {
+      width: 34px;
+      text-align: center;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+    [data-theme="dark"] table.lp-table td.col-idx { color: #93c5fd; }
+    table.lp-table td.col-center, table.lp-table th.col-center { text-align: center; }
+
+    .fix-star {
+      display: inline-block;
+      margin-left: 3px;
+      padding: 0 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      border-radius: 4px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      vertical-align: middle;
+    }
+    .badge-ok {
+      display: inline-block;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 10.6px;
+      font-weight: 700;
+      background: #d1fae5;
+      color: #065f46;
+      white-space: nowrap;
+    }
+    .badge-no {
+      display: inline-block;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      font-size: 10.6px;
+      font-weight: 700;
+      background: #fee2e2;
+      color: #991b1b;
+      white-space: nowrap;
+    }
+
+    /* Inline SVG Figures */
+    .lp-figure {
+      margin: 8px 0 0;
+      padding: 9px 10px;
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      text-align: center;
+    }
+    .lp-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .lp-figcap {
+      margin-top: 5px;
+      font-size: 10.9px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .lp-subhead {
+      margin: 10px 0 5px;
+      font-size: 12.9px;
+      font-weight: 700;
+      color: #1e3a5f;
+      border-left: 3px solid #1e3a5f;
+      padding-left: 7px;
+    }
+    [data-theme="dark"] .lp-subhead { color: #93c5fd; border-left-color: #60a5fa; }
+
+    .lp-steps {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .lp-step {
+      flex: 1 1 160px;
+      background: var(--bg-surface);
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #274c77;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 11.7px;
+    }
+    .lp-step strong { color: #1e3a5f; display: block; margin-bottom: 2px; font-size: 11.4px; }
+
+    .lp-ex-box {
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-left: 3.5px solid #274c77;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 11.8px;
+      line-height: 1.62;
+      margin-top: 7px;
+    }
+    .lp-ex-box strong.ex-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      background: #274c77;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .lp-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 4px 0 8px;
+    }
+
+    .katex { font-size: 1.02em; }
+    .katex-display { margin: 0 !important; }
+    .lp-formula-band .katex-display { overflow: visible; }
+    .mt-6 { margin-top: 6px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-10 { margin-top: 10px; }
+
+    @media screen and (max-width: 760px) {
+      .lp-grid-2, .lp-grid-3 { grid-template-columns: 1fr; }
+      .lp-masthead { padding: 15px 15px 13px; }
+      .lp-masthead h1 { font-size: 19px; }
+      .lp-sec { padding: 12px 12px; }
+    }
+
+    /* Clean Print / A4 Export Mode */
+    html.is-print-export .lp-header { display: none !important; }
+    html.is-print-export .lp-sheet { max-width: 100%; margin: 0; padding: 0; gap: 9px; }
+    html.is-print-export .lp-masthead { box-shadow: none; padding: 13px 16px 11px; border-radius: 8px; }
+    html.is-print-export .lp-masthead h1 { font-size: 19px; }
+    html.is-print-export .lp-masthead p { font-size: 11px; margin-bottom: 8px; }
+    html.is-print-export .lp-sec { box-shadow: none; padding: 10px 12px; border-radius: 8px; }
+    html.is-print-export table.lp-table { font-size: 10.6px; }
+    html.is-print-export table.lp-table th { font-size: 10.2px; padding: 4.5px 6px; }
+    html.is-print-export table.lp-table td { padding: 4px 6px; }
+    html.is-print-export .lp-formula-band { overflow: visible !important; padding: 4px 6px; }
+    html.is-print-export .lp-table-wrap { overflow: visible !important; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 9mm 10.5mm 9.5mm 10.5mm; }
+      body {
+        background: #fff !important;
+        color: #0f172a !important;
+        font-size: 10.6px !important;
+        line-height: 1.38 !important;
+      }
+      .lp-header { display: none !important; }
+      .lp-sheet { max-width: 100% !important; margin: 0 !important; padding: 0 !important; gap: 7px !important; }
+      .lp-masthead {
+        box-shadow: none !important;
+        padding: 11px 15px 9px !important;
+        border-radius: 8px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        break-inside: avoid;
+      }
+      .lp-masthead h1 { font-size: 18px !important; margin-bottom: 4px !important; }
+      .lp-masthead p { font-size: 10.4px !important; margin-bottom: 6px !important; line-height: 1.38 !important; }
+      .lp-meta-strip { padding-top: 7px !important; }
+      .lp-meta-chip { font-size: 9.6px !important; padding: 2px 7px !important; }
+      .lp-sec {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 8px 10.5px !important;
+        border-radius: 7px !important;
+        break-inside: auto;
+      }
+      .lp-sec-head { padding-bottom: 4.5px !important; margin-bottom: 8px !important; }
+      .lp-sec-head, .lp-subhead { break-after: avoid; page-break-after: avoid; }
+      .lp-subhead { margin: 7px 0 4px !important; font-size: 12px !important; }
+      .lp-figure { padding: 6px 8px !important; }
+      .lp-figcap { margin-top: 3px !important; font-size: 9.8px !important; line-height: 1.32 !important; }
+      .lp-box, .lp-figure, .lp-ex-box, .lp-steps, .lp-table tr, .lp-formula-band {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .lp-grid-3 .lp-formula-band .katex { font-size: 0.86em !important; }
+      .lp-table-wrap { overflow: visible !important; }
+      .lp-grid-2 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .lp-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; }
+      .lp-grid-roc { grid-template-columns: 1.12fr 0.98fr !important; }
+      .lp-grid-bibo { grid-template-columns: 1.34fr 0.86fr !important; }
+      .lp-keep-together { break-inside: avoid; page-break-inside: avoid; }
+      .lp-formula-band { overflow: visible !important; padding: 3.5px 5px !important; margin: 4px 0 !important; }
+      table.lp-table { font-size: 9.85px !important; line-height: 1.32 !important; }
+      table.lp-table th {
+        font-size: 9.6px !important;
+        padding: 3.5px 5px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.lp-table td { padding: 3px 5px !important; }
+      table.lp-table tbody tr:nth-child(even) td,
+      .lp-box, .lp-box.accent, .lp-box.warn, .lp-box.good, .lp-box.bad,
+      .lp-ex-box, .lp-step, .lp-sec-num, .fix-star, .badge-ok, .badge-no, .ex-tag {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .lp-ul { font-size: 10.3px !important; line-height: 1.36 !important; }
+      .lp-ul li { margin-bottom: 2px !important; }
+      .lp-note { font-size: 9.8px !important; line-height: 1.35 !important; }
+      .lp-ex-box { font-size: 10px !important; line-height: 1.48 !important; padding: 5px 7.5px !important; margin-top: 5px !important; }
+      .lp-box { padding: 6px 8px !important; }
+      .lp-box h4 { font-size: 10.6px !important; margin-bottom: 3px !important; }
+      .lp-footer { font-size: 9.6px !important; padding: 2px 0 0 !important; }
+      .katex { font-size: 0.94em !important; }
+      .mt-8 { margin-top: 6px !important; }
+      .page-break-before { break-before: page; page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+  <header class="lp-header">
+    <div class="lp-header-inner">
+      <div class="lp-brand">
+        <a class="lp-btn" href="index.html">← Về Kingplace</a>
+        <div class="lp-header-title">
+          <strong>Chương 5: Phép biến đổi Laplace (EE2000)</strong>
+          <span>Bản tổng hợp gọn gàng, chuẩn hóa · Đính chính 6 lỗi từ 52 slide SEE-HUST</span>
+        </div>
+      </div>
+      <div class="lp-actions">
+        <div class="theme-pills" role="group" aria-label="Giao diện đọc">
+          <button type="button" class="theme-pill active" data-theme-val="light">Sáng</button>
+          <button type="button" class="theme-pill" data-theme-val="sepia">Sepia</button>
+          <button type="button" class="theme-pill" data-theme-val="dark">Tối</button>
+        </div>
+        <a class="lp-btn primary" href="docs/compiled/Tong-hop-Kien-thuc-Cong-thuc-Chuong-5-Bien-doi-Laplace-EE2000.pdf" target="_blank" rel="noopener">PDF tổng hợp ↗</a>
+        <a class="lp-btn" href="docs/pdfs/thht/CH5-Laplace-Transform-Vietnamese.pdf" target="_blank" rel="noopener">Slide PDF gốc ↗</a>
+        <button type="button" class="lp-btn" id="btn-print-lp">In / Lưu PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lp-sheet" id="lp-root">
+    <!-- MASTHEAD -->
+    <section class="lp-masthead">
+      <div class="lp-eyebrow">EE2000 · Tín hiệu và Hệ thống · Đại học Bách Khoa Hà Nội (SEE-HUST)</div>
+      <h1>Chương 5: Phép Biến Đổi Laplace<br/>Tổng Hợp Kiến Thức &amp; Công Thức Chuẩn Hóa</h1>
+      <p>
+        Biên soạn tinh gọn, khoa học và kiểm chứng độc lập từ trọn bộ <strong>52 slide gốc CH5_Laplace_transform_Vietnamese.pdf</strong>.
+        Bao gồm đầy đủ định nghĩa, miền hội tụ (ROC), bảng 15 cặp Laplace chuẩn, 11 tính chất cốt lõi, biến đổi ngược, biểu diễn hệ LTI, ổn định BIBO,
+        các sơ đồ minh họa vector sắc nét, ví dụ mẫu có giải và <strong>đính chính 6 lỗi in ấn/toán học của slide gốc</strong>.
+      </p>
+      <div class="lp-meta-strip">
+        <span class="lp-meta-chip">5 phần trọng tâm</span>
+        <span class="lp-meta-chip">15 cặp biến đổi chuẩn</span>
+        <span class="lp-meta-chip">11 tính chất cốt lõi</span>
+        <span class="lp-meta-chip">4 sơ đồ trực quan SVG</span>
+        <span class="lp-meta-chip">7 ví dụ giải mẫu</span>
+        <span class="lp-meta-chip">Đã sửa 6 lỗi slide gốc (*)</span>
+      </div>
+    </section>
+
+    <!-- PHẦN 1: ĐỊNH NGHĨA & ROC -->
+    <section class="lp-sec">
+      <div class="lp-sec-head">
+        <h2 class="lp-sec-title"><span class="lp-sec-num">1</span>Định nghĩa, Hai phía / Một phía &amp; Miền hội tụ (ROC)</h2>
+        <span class="lp-slide-ref">Slide 3–12</span>
+      </div>
+
+      <div class="lp-box accent">
+        <h4>Vì sao cần phép biến đổi Laplace?</h4>
+        <ul class="lp-ul">
+          <li>Biến đổi Fourier biến tích chập thành phép nhân rất tiện, nhưng <strong>không tồn tại</strong> cho nhiều tín hiệu tăng trưởng như $x(t) = e^{at}u(t)\;(a &gt; 0)$ hay $x(t) = t u(t)$.</li>
+          <li>Biến đổi Laplace tổng quát hóa Fourier bằng tần số phức $s = \sigma + j\omega$: tồn tại cho hầu hết tín hiệu thông thường, giữ nguyên các tính chất đại số và cho phép <strong>đưa trực tiếp điều kiện đầu $0^-$</strong> vào giải phương trình vi phân. <em>(Lưu ý: $s$ là công cụ toán học, không mang ý nghĩa phổ vật lý như $\omega$ trong Fourier; khi trục ảo $j\omega \in \text{ROC}$ thì $X_B(j\omega) = \mathcal{F}\{x(t)\}$.)</em></li>
+        </ul>
+        <div class="lp-steps">
+          <div class="lp-step"><strong>Bước 1 · Biến đổi thuận</strong>Chuyển $x(t) \xrightarrow{\mathcal{L}} X(s)$ và phương trình hệ sang miền $s$.</div>
+          <div class="lp-step"><strong>Bước 2 · Phân tích đại số</strong>Tính $Y(s) = H(s)X(s)$ (cộng phần điều kiện đầu nếu có), khảo sát cực–không.</div>
+          <div class="lp-step"><strong>Bước 3 · Biến đổi ngược</strong>Khai triển phân thức tối giản và tra bảng: $Y(s) \xrightarrow{\mathcal{L}^{-1}} y(t)$.</div>
+        </div>
+      </div>
+
+      <div class="lp-grid-2 mt-8">
+        <div class="lp-box">
+          <h4>Biến đổi Laplace hai phía ($X_B$)</h4>
+          <div class="lp-formula-band">$$X_B(s) = \mathcal{L}_B[x(t)] = \int_{-\infty}^{+\infty} x(t) e^{-st}\,dt$$</div>
+          <ul class="lp-ul">
+            <li>Áp dụng cho tín hiệu bất kỳ (nhân quả, phản nhân quả, hai phía).</li>
+            <li><strong>Bắt buộc ghi kèm miền hội tụ (ROC)</strong> để xác định duy nhất $x(t)$.</li>
+            <li>Quan hệ Fourier: $X(\omega) = X_B(s)\big|_{s=j\omega}$ khi trục ảo nằm trong ROC.</li>
+          </ul>
+        </div>
+        <div class="lp-box">
+          <h4>Biến đổi Laplace một phía ($X$ — dùng chính)</h4>
+          <div class="lp-formula-band">$$X(s) = \mathcal{L}[x(t)] = \int_{0^-}^{+\infty} x(t) e^{-st}\,dt$$</div>
+          <ul class="lp-ul">
+            <li>Chuyên dùng cho <strong>tín hiệu nhân quả</strong> ($x(t)=0,\,t&lt;0$) và <strong>hệ nhân quả</strong> ($h(t)=0,\,t&lt;0$).</li>
+            <li>Cận dưới $0^-$ giúp <strong>giữ nguyên xung $\delta(t)$</strong> tại $t=0$ và điều kiện ban đầu $y^{(k)}(0^-)$.</li>
+            <li>Trong môn EE2000, nếu không nói rõ thì hiểu mặc định là <strong>Laplace một phía</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lp-grid-2 lp-grid-roc mt-8" style="align-items: center;">
+        <div>
+          <h3 class="lp-subhead" style="margin-top:0;">Miền hội tụ (ROC) — Quy tắc nhận dạng nhanh</h3>
+          <p class="lp-note" style="margin-top:2px;">Một biến đổi Laplace hai phía <strong>luôn gồm 2 thành phần</strong>: (1) biểu thức đại số $X_B(s)$ và (2) miền hội tụ ROC (tập các $s = \sigma + j\omega$ để tích phân hội tụ tuyệt đối $\int |x(t)|e^{-\sigma t}dt &lt; \infty$):</p>
+          <ul class="lp-ul">
+            <li><strong>ROC không bao giờ chứa điểm cực</strong> nào của $X_B(s)$; biên ROC là các đường thẳng đứng song song trục ảo $j\omega$.</li>
+            <li><strong>Tín hiệu nhân quả (phía phải)</strong>: $\text{Re}(s) &gt; \sigma_{\max}$ (nửa phải bên phải cực phải nhất).</li>
+            <li><strong>Tín hiệu phản nhân quả (phía trái)</strong>: $\text{Re}(s) &lt; \sigma_{\min}$ (nửa trái bên trái cực trái nhất).</li>
+            <li><strong>Tín hiệu hai phía</strong>: dải dọc $\sigma_1 &lt; \text{Re}(s) &lt; \sigma_2$ (nếu $\sigma_1 &lt; \sigma_2$; ngược lại không tồn tại Laplace).</li>
+            <li><strong>Tín hiệu hữu hạn theo thời gian</strong> (hoặc $\delta(t-a)$): $\forall s \in \mathbb{C}$.</li>
+          </ul>
+            <div class="lp-ex-box">
+            <strong class="ex-tag">VD · Slide 9</strong>
+            $x(t) = 3e^{-2t}u(t) + 4e^{t}u(-t)$:<br/>
+            • $3e^{-2t}u(t) \leftrightarrow \tfrac{3}{s+2}$, ROC: $\text{Re}(s) &gt; -2$.<br/>
+            • $4e^{t}u(-t) \leftrightarrow \tfrac{-4}{s-1}$, ROC: $\text{Re}(s) &lt; 1$.<br/>
+            $\Rightarrow X_B(s) = \tfrac{3}{s+2} - \tfrac{4}{s-1} = \tfrac{-s-11}{(s+2)(s-1)}$, ROC: <strong>$-2 &lt; \text{Re}(s) &lt; 1$</strong>.
+          </div>
+        </div>
+
+        <figure class="lp-figure" style="margin:0;">
+          <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa miền hội tụ ROC">
+            <defs>
+              <pattern id="hatchBlue" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#3b82f6" stroke-width="2" stroke-opacity="0.38"/>
+              </pattern>
+              <pattern id="hatchTeal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#0f766e" stroke-width="2" stroke-opacity="0.38"/>
+              </pattern>
+            </defs>
+            <!-- Left plot: causal -->
+            <rect x="6" y="8" width="176" height="145" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <rect x="68" y="20" width="108" height="122" fill="url(#hatchBlue)"/>
+            <line x1="68" y1="20" x2="68" y2="142" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <line x1="16" y1="82" x2="176" y2="82" stroke="#334155" stroke-width="1.2"/>
+            <line x1="108" y1="18" x2="108" y2="144" stroke="#334155" stroke-width="1.2"/>
+            <!-- pole x at -a -->
+            <line x1="64" y1="78" x2="72" y2="86" stroke="#dc2626" stroke-width="2"/>
+            <line x1="72" y1="78" x2="64" y2="86" stroke="#dc2626" stroke-width="2"/>
+            <text x="53" y="97" font-family="Be Vietnam Pro,sans-serif" font-size="10" fill="#dc2626" font-weight="700">-a</text>
+            <text x="112" y="95" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#475569">0</text>
+            <text x="148" y="76" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155" font-weight="600">Re(s)</text>
+            <text x="113" y="29" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155" font-weight="600">Im(s)</text>
+            <text x="114" y="60" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#1d4ed8" font-weight="700">ROC</text>
+            <text x="94" y="167" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#1e293b" font-weight="600">(a) e⁻ᵃᵗu(t): Re(s) &gt; -a</text>
+
+            <!-- Right plot: anti-causal -->
+            <rect x="198" y="8" width="176" height="145" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <rect x="204" y="20" width="56" height="122" fill="url(#hatchTeal)"/>
+            <line x1="260" y1="20" x2="260" y2="142" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <line x1="206" y1="82" x2="366" y2="82" stroke="#334155" stroke-width="1.2"/>
+            <line x1="300" y1="18" x2="300" y2="144" stroke="#334155" stroke-width="1.2"/>
+            <!-- pole x at -a -->
+            <line x1="256" y1="78" x2="264" y2="86" stroke="#dc2626" stroke-width="2"/>
+            <line x1="264" y1="78" x2="256" y2="86" stroke="#dc2626" stroke-width="2"/>
+            <text x="245" y="97" font-family="Be Vietnam Pro,sans-serif" font-size="10" fill="#dc2626" font-weight="700">-a</text>
+            <text x="304" y="95" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#475569">0</text>
+            <text x="339" y="76" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155" font-weight="600">Re(s)</text>
+            <text x="305" y="29" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155" font-weight="600">Im(s)</text>
+            <text x="219" y="60" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#0f766e" font-weight="700">ROC</text>
+            <text x="286" y="167" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#1e293b" font-weight="600">(b) -e⁻ᵃᵗu(-t): Re(s) &lt; -a</text>
+            <text x="190" y="181" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9" fill="#64748b">Cùng biểu thức 1/(s + a) nhưng khác ROC → khác hẳn tín hiệu gốc!</text>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="lp-ex-box">
+        <strong class="ex-tag">VD · Slide 11–12</strong>
+        Laplace một phía cơ bản:
+        $A \leftrightarrow \dfrac{A}{s}\;(\text{Re}(s)&gt;0)$ ·
+        $\delta(t) \leftrightarrow 1\;(\forall s)$ ·
+        $e^{j2t} \leftrightarrow \dfrac{1}{s-j2}\;(\text{Re}(s)&gt;0)$ ·
+        $\cos(2t) \leftrightarrow \dfrac{s}{s^2+4}\;(\text{Re}(s)&gt;0)$ ·
+        $\sin(2t) \leftrightarrow \dfrac{2}{s^2+4}\;(\text{Re}(s)&gt;0)$.
+      </div>
+    </section>
+
+    <!-- PHẦN 2: BẢNG 15 CẶP BIẾN ĐỔI LAPLACE -->
+    <section class="lp-sec page-break-before">
+      <div class="lp-sec-head">
+        <h2 class="lp-sec-title"><span class="lp-sec-num">2</span>Bảng 15 Cặp Biến Đổi Laplace Một Phía Chuẩn Hóa</h2>
+        <span class="lp-slide-ref">Slide 13 · Đã sửa lỗi</span>
+      </div>
+
+      <div class="lp-grid-2">
+        <div class="lp-table-wrap" style="margin-top:0;">
+          <table class="lp-table">
+            <thead>
+              <tr>
+                <th class="col-center">#</th>
+                <th>Tín hiệu $x(t)$</th>
+                <th>Biến đổi $X(s)$</th>
+                <th>ROC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-idx">1</td><td>$u(t)$</td><td>$\dfrac{1}{s}$</td><td>$\text{Re}(s) &gt; 0$</td></tr>
+              <tr><td class="col-idx">2</td><td>$u(t) - u(t-a)\;(a&gt;0)$</td><td>$\dfrac{1 - e^{-as}}{s}$ <span class="fix-star">*</span></td><td>$\text{Re}(s)&gt;0$<sup>†</sup></td></tr>
+              <tr><td class="col-idx">3</td><td>$\delta(t)$</td><td>$1$</td><td>$\forall s \in \mathbb{C}$ <span class="fix-star">*</span></td></tr>
+              <tr><td class="col-idx">4</td><td>$\delta(t-a)\;(a \ge 0)$</td><td>$e^{-as}$ <span class="fix-star">*</span></td><td>$\forall s \in \mathbb{C}$ <span class="fix-star">*</span></td></tr>
+              <tr><td class="col-idx">5</td><td>$t^n u(t)\;(n=1,2,\dots)$</td><td>$\dfrac{n!}{s^{n+1}}$</td><td>$\text{Re}(s) &gt; 0$</td></tr>
+              <tr><td class="col-idx">6</td><td>$e^{-at} u(t)$</td><td>$\dfrac{1}{s+a}$</td><td>$\text{Re}(s) &gt; -\text{Re}(a)$</td></tr>
+              <tr><td class="col-idx">7</td><td>$t^n e^{-at} u(t)$</td><td>$\dfrac{n!}{(s+a)^{n+1}}$</td><td>$\text{Re}(s) &gt; -\text{Re}(a)$</td></tr>
+              <tr><td class="col-idx">8</td><td>$\cos(\omega_0 t)\,u(t)$</td><td>$\dfrac{s}{s^2 + \omega_0^2}$</td><td>$\text{Re}(s) &gt; 0$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lp-table-wrap" style="margin-top:0;">
+          <table class="lp-table">
+            <thead>
+              <tr>
+                <th class="col-center">#</th>
+                <th>Tín hiệu $x(t)$</th>
+                <th>Biến đổi $X(s)$</th>
+                <th>ROC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-idx">9</td><td>$\sin(\omega_0 t)\,u(t)$</td><td>$\dfrac{\omega_0}{s^2 + \omega_0^2}$ <span class="fix-star">*</span></td><td>$\text{Re}(s) &gt; 0$</td></tr>
+              <tr><td class="col-idx">10</td><td>$\cos^2(\omega_0 t)\,u(t)$</td><td>$\dfrac{s^2 + 2\omega_0^2}{s(s^2 + 4\omega_0^2)}$</td><td>$\text{Re}(s) &gt; 0$</td></tr>
+              <tr><td class="col-idx">11</td><td>$\sin^2(\omega_0 t)\,u(t)$</td><td>$\dfrac{2\omega_0^2}{s(s^2 + 4\omega_0^2)}$ <span class="fix-star">*</span></td><td>$\text{Re}(s) &gt; 0$</td></tr>
+              <tr><td class="col-idx">12</td><td>$e^{-at}\cos(\omega_0 t)\,u(t)$</td><td>$\dfrac{s+a}{(s+a)^2 + \omega_0^2}$</td><td>$\text{Re}(s) &gt; -\text{Re}(a)$</td></tr>
+              <tr><td class="col-idx">13</td><td>$e^{-at}\sin(\omega_0 t)\,u(t)$</td><td>$\dfrac{\omega_0}{(s+a)^2 + \omega_0^2}$</td><td>$\text{Re}(s) &gt; -\text{Re}(a)$</td></tr>
+              <tr><td class="col-idx">14</td><td>$t\cos(\omega_0 t)\,u(t)$</td><td>$\dfrac{s^2 - \omega_0^2}{(s^2 + \omega_0^2)^2}$ <span class="fix-star">*</span></td><td>$\text{Re}(s) &gt; 0$</td></tr>
+              <tr><td class="col-idx">15</td><td>$t\sin(\omega_0 t)\,u(t)$</td><td>$\dfrac{2\omega_0 s}{(s^2 + \omega_0^2)^2}$ <span class="fix-star">*</span></td><td>$\text{Re}(s) &gt; 0$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="lp-note">
+        <strong>Ghi chú:</strong> Dấu <span class="fix-star">*</span> đánh dấu công thức đã đính chính lỗi so với Slide 13 gốc (xem Bảng đính chính ở cuối tài liệu).
+        <sup>†</sup>Với mục #2, xét riêng từng hạng tử cho $\text{Re}(s) &gt; 0$; tuy nhiên $s=0$ là điểm kỳ dị khử được ($\lim_{s\to 0}\frac{1-e^{-as}}{s}=a$) nên thực chất tín hiệu hữu hạn $u(t)-u(t-a)$ hội tụ trên <strong>mọi $s \in \mathbb{C}$</strong>.
+        Cặp bổ sung hay gặp: $e^{-at}u(-t) \leftrightarrow -\dfrac{1}{s+a}$ với $\text{Re}(s) &lt; -\text{Re}(a)$; và $\delta'(t) \leftrightarrow s$ ($\forall s$).
+      </p>
+    </section>
+
+    <!-- PHẦN 3: 11 TÍNH CHẤT CỐT LÕI -->
+    <section class="lp-sec">
+      <div class="lp-sec-head">
+        <h2 class="lp-sec-title"><span class="lp-sec-num">3</span>Bảng 11 Tính Chất Cốt Lõi &amp; Ví Dụ Giải Nhanh</h2>
+        <span class="lp-slide-ref">Slide 15–32</span>
+      </div>
+
+      <div class="lp-table-wrap" style="margin-top:0;">
+        <table class="lp-table">
+          <thead>
+            <tr>
+              <th class="col-center">#</th>
+              <th style="width:142px;">Tính chất</th>
+              <th>Miền thời gian</th>
+              <th>Miền phức $s$</th>
+              <th style="width:168px;">ROC &amp; Điều kiện áp dụng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-idx">1</td>
+              <td><strong>Tuyến tính</strong></td>
+              <td>$\sum_{n=1}^N \alpha_n x_n(t)$</td>
+              <td>$\sum_{n=1}^N \alpha_n X_n(s)$</td>
+              <td>$\text{ROC} \supseteq \bigcap_{n=1}^N R_n$</td>
+            </tr>
+            <tr>
+              <td class="col-idx">2</td>
+              <td><strong>Dịch thời gian</strong></td>
+              <td>$x(t - t_0)\,u(t - t_0)$</td>
+              <td>$e^{-st_0}\,X(s)$</td>
+              <td>$t_0 &gt; 0$; ROC không đổi</td>
+            </tr>
+            <tr>
+              <td class="col-idx">3</td>
+              <td><strong>Dịch miền $s$</strong></td>
+              <td>$e^{s_0 t}\,x(t)$</td>
+              <td>$X(s - s_0)$</td>
+              <td>$\text{Re}(s) &gt; \sigma + \text{Re}(s_0)$</td>
+            </tr>
+            <tr>
+              <td class="col-idx">4</td>
+              <td><strong>Co giãn thời gian</strong></td>
+              <td>$x(at)$</td>
+              <td>$\dfrac{1}{a}\,X\!\left(\dfrac{s}{a}\right)$</td>
+              <td><strong>$a &gt; 0$</strong> <span class="fix-star">*</span>; $\text{Re}(s) &gt; a\sigma_1$</td>
+            </tr>
+            <tr>
+              <td class="col-idx">5</td>
+              <td><strong>Đạo hàm miền $t$</strong><br/><span style="font-size:9.5px;color:var(--ink-muted);">(bậc 1, 2 và bậc $n$)</span></td>
+              <td>$\dfrac{dg}{dt}$<br/>$\dfrac{d^2 g}{dt^2}$<br/>$\dfrac{d^n g}{dt^n}$</td>
+              <td>$sG(s) - g(0^-)$<br/>$s^2 G(s) - sg(0^-) - g'(0^-)$<br/>$s^n G(s) - \sum_{k=0}^{n-1} s^{n-1-k} g^{(k)}(0^-)$</td>
+              <td>Áp dụng cho Laplace 1 phía; $\text{ROC} \supseteq R_g$</td>
+            </tr>
+            <tr>
+              <td class="col-idx">6</td>
+              <td><strong>Tích phân miền $t$</strong></td>
+              <td>$\displaystyle\int_{0^-}^{t} x(\tau)\,d\tau$</td>
+              <td>$\dfrac{1}{s}\,X(s)$</td>
+              <td>$\text{ROC} \supseteq R_x \cap \{\text{Re}(s) &gt; 0\}$</td>
+            </tr>
+            <tr>
+              <td class="col-idx">7</td>
+              <td><strong>Đạo hàm miền $s$</strong><br/><span style="font-size:9.5px;color:var(--ink-muted);">(nhân với $t, t^n$)</span></td>
+              <td>$t\,x(t)$<br/>$(-t)^n\,x(t)$</td>
+              <td>$-\dfrac{dX(s)}{ds}$<br/>$\dfrac{d^n X(s)}{ds^n}$</td>
+              <td>ROC không đổi (chính $R_x$)</td>
+            </tr>
+            <tr>
+              <td class="col-idx">8</td>
+              <td><strong>Điều chế</strong><br/><span style="font-size:9.5px;color:var(--ink-muted);">(Modulation)</span></td>
+              <td>$x(t)\cos(\omega_0 t)$<br/>$x(t)\sin(\omega_0 t)$</td>
+              <td>$\dfrac{1}{2}\big[X(s - j\omega_0) + X(s + j\omega_0)\big]$<br/>$\dfrac{1}{2j}\big[X(s - j\omega_0) - X(s + j\omega_0)\big]$ <span class="fix-star">*</span></td>
+              <td>Tương đương $\dfrac{j}{2}[X(s+j\omega_0)-X(s-j\omega_0)]$</td>
+            </tr>
+            <tr>
+              <td class="col-idx">9</td>
+              <td><strong>Tích chập</strong></td>
+              <td>$x(t) \otimes h(t)$</td>
+              <td>$X(s)\,H(s)$</td>
+              <td>$\text{ROC} \supseteq R_x \cap R_h$</td>
+            </tr>
+            <tr>
+              <td class="col-idx">10</td>
+              <td><strong>Giá trị đầu (IVT)</strong></td>
+              <td>$x(0^+)$</td>
+              <td>$\displaystyle\lim_{s \to \infty} s\,X(s)$</td>
+              <td>$x(t)$ không chứa $\delta(t)$ tại $0$ ($\deg N &lt; \deg D$, $s=\infty \in \text{ROC}$)</td>
+            </tr>
+            <tr>
+              <td class="col-idx">11</td>
+              <td><strong>Giá trị cuối (FVT)</strong></td>
+              <td>$\displaystyle\lim_{t \to \infty} x(t)$</td>
+              <td>$\displaystyle\lim_{s \to 0} s\,X(s)$</td>
+              <td><strong>Mọi cực của $sX(s)$</strong> có $\text{Re}(p_k) &lt; 0$ (không dùng cho $\cos\omega_0 t$!)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lp-grid-3 mt-8">
+        <div class="lp-ex-box" style="margin-top:0;">
+          <strong class="ex-tag">VD · Slide 20 (PTVP)</strong><br/>
+          Giải $y'' + 3y' + 2y = 0$, $y(0^-)=3,\; y'(0^-)=1$.<br/>
+          Biến đổi Laplace:<br/>
+          $(s^2 Y - 3s - 1) + 3(sY - 3) + 2Y = 0$<br/>
+          $\Rightarrow Y(s) = \dfrac{3s+10}{(s+1)(s+2)} = \dfrac{7}{s+1} - \dfrac{4}{s+2}$<br/>
+          $\Rightarrow \mathbf{y(t) = (7e^{-t} - 4e^{-2t})\,u(t)}$.
+        </div>
+        <div class="lp-ex-box" style="margin-top:0;">
+          <strong class="ex-tag">VD · Slide 25 (Tìm $h(t)$)</strong><br/>
+          Cho $x(t)=e^{-2t}u(t)$, $y(t)=(e^{-t}+e^{-2t}-e^{-3t})u(t)$.<br/>
+          $X(s)=\tfrac{1}{s+2}$, $Y(s)=\tfrac{1}{s+1}+\tfrac{1}{s+2}-\tfrac{1}{s+3}$.<br/>
+          $H(s) = \tfrac{Y(s)}{X(s)} = \tfrac{s+2}{s+1} + 1 - \tfrac{s+2}{s+3} = 1 + \tfrac{1}{s+1} + \tfrac{1}{s+3}$<br/>
+          $\Rightarrow \mathbf{h(t) = \delta(t) + (e^{-t} + e^{-3t})\,u(t)}$.
+        </div>
+        <div class="lp-ex-box" style="margin-top:0;">
+          <strong class="ex-tag">VD · Slide 30–31 (IVT / FVT)</strong><br/>
+          • <strong>IVT</strong>: $X(s)=\dfrac{cs+d}{(s-a)(s-b)} \Rightarrow x(0^+)=\lim_{s\to\infty}\dfrac{cs^2+ds}{(s-a)(s-b)} = \mathbf{c}$.<br/>
+          • <strong>FVT</strong>: $x(t)=Au(t),\; H(s)=\dfrac{c}{s(s+b)+c}$.<br/>
+          $Y(s)=\dfrac{Ac}{s(s^2+bs+c)}$. Với $b,c&gt;0$ (cực ở LHP):<br/>
+          $\lim_{t\to\infty}y(t)=\lim_{s\to 0}sY(s)=\mathbf{A}$.
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 4: BIẾN ĐỔI LAPLACE NGƯỢC -->
+    <section class="lp-sec page-break-before">
+      <div class="lp-sec-head">
+        <h2 class="lp-sec-title"><span class="lp-sec-num">4</span>Phép Biến Đổi Laplace Ngược &amp; Phân Thức Tối Giản</h2>
+        <span class="lp-slide-ref">Slide 34–38</span>
+      </div>
+
+      <div class="lp-grid-2" style="align-items: stretch;">
+        <div class="lp-box accent">
+          <h4>Công thức tích phân ngược tổng quát (Bromwich)</h4>
+          <div class="lp-formula-band">$$x(t) = \mathcal{L}^{-1}[X(s)] = \dfrac{1}{2\pi j}\int_{\sigma - j\infty}^{\sigma + j\infty} X(s)\,e^{st}\,ds$$</div>
+          <p class="lp-note">Đường tích phân thẳng đứng $\text{Re}(s) = \sigma$ phải nằm <strong>bên trong ROC</strong>. Trong thực tế với hàm phân thức hữu tỉ $X(s) = \dfrac{B(s)}{A(s)}$, ta dùng phương pháp <strong>khai triển phân thức tối giản + tra bảng</strong>:</p>
+          <ol class="lp-ul" style="margin-top:4px;">
+            <li>Kiểm tra bậc: nếu $\deg B \ge \deg A$, <strong>chia đa thức</strong> tách phần nguyên.</li>
+            <li>Phân tích mẫu $A(s)$ thành tích các nhân tử bậc nhất / bậc hai.</li>
+            <li>Tính hệ số khai triển theo 3 trường hợp dưới đây.</li>
+            <li>Tra bảng 15 cặp Laplace (có xét dấu/dịch ROC nếu là Laplace 2 phía).</li>
+          </ol>
+        </div>
+
+        <div class="lp-box">
+          <h4>Bước 0 — Phân thức không thực sự ($\deg B \ge \deg A$)</h4>
+          <p class="lp-note" style="margin-top:0;">Chia $B(s)$ cho $A(s)$ được $X(s) = Q(s) + \dfrac{R(s)}{A(s)}$ với $\deg R &lt; \deg A$. Các số hạng hằng số $c \xrightarrow{\mathcal{L}^{-1}} c\,\delta(t)$, bậc $s \xrightarrow{\mathcal{L}^{-1}} \delta'(t)$.</p>
+          <div class="lp-ex-box" style="margin-top:6px;">
+            <strong class="ex-tag">VD · Slide 36</strong>
+            $X(s) = \dfrac{2s^2}{s^2+3s+2} = 2 - \dfrac{6s+4}{(s+1)(s+2)}$<br/>
+            $= 2 + \dfrac{2}{s+1} - \dfrac{8}{s+2}$<br/>
+            $\Rightarrow \mathbf{x(t) = 2\delta(t) + (2e^{-t} - 8e^{-2t})\,u(t)}$.
+          </div>
+        </div>
+      </div>
+
+      <div class="lp-grid-3 mt-8">
+        <div class="lp-box">
+          <h4>TH1 · Các cực đơn phân biệt (Heaviside)</h4>
+          <div class="lp-formula-band">$$X(s) = \sum_{i=1}^N \dfrac{A_i}{s - a_i}$$</div>
+          <div class="lp-formula-band">$$A_i = (s - a_i)X(s)\Big|_{s = a_i}$$</div>
+          <p class="lp-note"><em>Nhân quả:</em> $\dfrac{A_i}{s - a_i} \leftrightarrow A_i e^{a_i t} u(t)$.</p>
+          <div class="lp-ex-box" style="margin-top:5px;">
+            <strong class="ex-tag">VD · Slide 35</strong><br/>
+            $X(s)=\dfrac{2s+1}{s^3+3s^2-4s}=\dfrac{2s+1}{s(s-1)(s+4)}$<br/>
+            $A = -\dfrac{1}{4},\; B = \dfrac{3}{5},\; C = -\dfrac{7}{20}$<br/>
+            $\Rightarrow x(t) = \left(-\dfrac{1}{4} + \dfrac{3}{5}e^t - \dfrac{7}{20}e^{-4t}\right)u(t)$.
+          </div>
+        </div>
+
+        <div class="lp-box">
+          <h4>TH2 · Cực bội bậc $N$ tại $s = a$</h4>
+          <div class="lp-formula-band">$$X(s) = \sum_{k=1}^{N} \dfrac{A_k}{(s-a)^k} + \dfrac{B}{s-b}$$</div>
+          <div class="lp-formula-band">$$A_k = \tfrac{1}{(N-k)!}\tfrac{d^{N-k}}{ds^{N-k}}\!\big[(s-a)^N X(s)\big]\big|_{s=a}$$</div>
+          <p class="lp-note"><strong>Trường hợp cực kép ($N = 2$):</strong><br/>
+            • $A_2 = (s-a)^2 X(s)\big|_{s=a}$<br/>
+            • $A_1 = \dfrac{d}{ds}\big[(s-a)^2 X(s)\big]\big|_{s=a}$<br/>
+            • Ngược: $\dfrac{A_k}{(s-a)^k} \leftrightarrow \dfrac{A_k}{(k-1)!}\,t^{k-1}e^{at}u(t)$.
+          </p>
+        </div>
+
+        <div class="lp-box">
+          <h4>TH3 · Cặp cực phức liên hợp</h4>
+          <p class="lp-note" style="margin-top:0;">Với mẫu bậc 2 vô nghiệm thực $s^2 + ps + q$ ($p^2 - 4q &lt; 0$), <strong>hoàn thành bình phương</strong>:</p>
+          <div class="lp-formula-band">$$(s+\alpha)^2+\omega_0^2\;\;(\alpha=\tfrac{p}{2},\;\omega_0=\sqrt{q-\alpha^2})$$</div>
+          <p class="lp-note">Tách tử số về dạng chuẩn $C(s+\alpha) + D\omega_0$ rồi tra bảng #12–#13:</p>
+          <div class="lp-formula-band">$$e^{-\alpha t}\big(C\cos\omega_0 t + D\sin\omega_0 t\big)\,u(t)$$</div>
+          <p class="lp-note"><em>(Mẹo kiểm tra nhanh)</em>: Tổng dư ở vô cùng khớp hệ số $s^{-1}$ (nếu $\deg B = \deg A - 1$).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC ĐÍNH CHÍNH SLIDE GỐC (gọn gàng ngay cuối Trang 3 để cân đối đúng 4 trang A4) -->
+    <section class="lp-sec" style="margin-top:0;">
+      <div class="lp-sec-head">
+        <h2 class="lp-sec-title"><span class="lp-sec-num" style="background:#b45309;">!</span>Bảng Tóm Tắt 6 Đính Chính So Với Slide Gốc EE2000 Chương 5</h2>
+        <span class="lp-slide-ref">Kiểm chứng độc lập</span>
+      </div>
+      <div class="lp-table-wrap lp-keep-together" style="margin-top:0;">
+        <table class="lp-table">
+          <thead>
+            <tr>
+              <th style="width:68px;">Vị trí</th>
+              <th>Nội dung trên slide gốc bị lỗi / thiếu</th>
+              <th>Bản chuẩn hóa đã sửa đúng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Slide 13</strong></td>
+              <td>#2, #4 viết <code>exp[-at]</code>; #3, #4 ghi <code>For all x</code>; #9 thiếu chỉ số $\omega_0$; #11 copy nhầm $\frac{n!}{(s+a)^{n+1}}$; #14–#15 dùng nhầm biến $x$ thay cho $s$.</td>
+              <td>Sửa thành $e^{-as}$; $\forall s \in \mathbb{C}$; $\frac{\omega_0}{s^2+\omega_0^2}$; $\sin^2(\omega_0 t)u(t) \leftrightarrow \frac{2\omega_0^2}{s(s^2+4\omega_0^2)}$; thay biến $x \to s$ ở #14–#15.</td>
+            </tr>
+            <tr>
+              <td><strong>Slide 18</strong></td>
+              <td>Tính chất co giãn thời gian $x(at) \leftrightarrow \frac{1}{a}X(s/a)$ không ghi điều kiện dấu của $a$.</td>
+              <td>Ghi rõ điều kiện <strong>$a &gt; 0$</strong> (giống bảng tổng hợp Slide 32; với $a &lt; 0$ tín hiệu nhân quả đổi thành phản nhân quả).</td>
+            </tr>
+            <tr>
+              <td><strong>Slide 27</strong></td>
+              <td>Điều chế sin viết nhầm $\frac{j}{2}[X(s+j\omega_0) \mathbf{+} X(s-j\omega_0)]$ (sai dấu cộng!).</td>
+              <td>Sửa chuẩn: $\dfrac{1}{2j}[X(s-j\omega_0) - X(s+j\omega_0)] = \dfrac{j}{2}[X(s+j\omega_0) - X(s-j\omega_0)]$ (khớp Slide 32).</td>
+            </tr>
+            <tr>
+              <td><strong>Slide 29, 31</strong></td>
+              <td>Điều kiện IVT/FVT nêu chưa đủ chặt ($s=\infty$ hay $s=0$ thuộc ROC chưa nhấn mạnh bẫy cực/xung).</td>
+              <td>Bổ sung: IVT cần $\deg N &lt; \deg D$ (không chứa $\delta(t)$ tại $0$); FVT cần <strong>mọi cực của $sX(s)$</strong> có $\text{Re}(p_k) &lt; 0$.</td>
+            </tr>
+            <tr>
+              <td><strong>Slide 46</strong></td>
+              <td>Biểu diễn cực–không của $H(s)$ bỏ sót hệ số khuếch đại $K$ đứng trước phân thức.</td>
+              <td>Bổ sung $K = b_M$: $H(s) = K\,\dfrac{\prod_{i=1}^M (s - z_i)}{\prod_{k=1}^N (s - p_k)}$.</td>
+            </tr>
+            <tr>
+              <td><strong>Slide 49</strong></td>
+              <td>Trường hợp 2 (cực đơn ở nửa mặt phẳng phải RHP) ghi nhầm điều kiện $\sigma_k &lt; 0$ do copy từ Slide 48.</td>
+              <td>Sửa chuẩn thành <strong>$\sigma_k &gt; 0$</strong> (vì nửa phải mặt phẳng phức $s$ là $\text{Re}(s) &gt; 0$).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PHẦN 5: ỨNG DỤNG HỆ THỐNG LTI -->
+    <section class="lp-sec page-break-before">
+      <div class="lp-sec-head">
+        <h2 class="lp-sec-title"><span class="lp-sec-num">5</span>Ứng Dụng Biến Đổi Laplace Trong Phân Tích Hệ Thống LTI</h2>
+        <span class="lp-slide-ref">Slide 40–52</span>
+      </div>
+
+      <h3 class="lp-subhead" style="margin-top:0;">5.1. Phương trình vi phân, Hàm truyền $H(s)$ &amp; Điểm cực – Điểm không</h3>
+      <div class="lp-grid-2">
+        <div class="lp-box">
+          <h4>Từ phương trình vi phân sang hàm truyền (điều kiện đầu bằng $0$)</h4>
+          <div class="lp-formula-band">$$y^{(N)}(t) + \sum_{n=0}^{N-1} a_n y^{(n)}(t) = \sum_{m=0}^{M} b_m x^{(m)}(t)$$</div>
+          <div class="lp-formula-band">$$H(s) = \dfrac{Y(s)}{X(s)} = \dfrac{\sum_{m=0}^{M} b_m s^m}{s^N + \sum_{n=0}^{N-1} a_n s^n} = K\,\dfrac{\prod_{i=1}^{M}(s - z_i)}{\prod_{k=1}^{N}(s - p_k)}$$</div>
+          <p class="lp-note"><span class="fix-star">*</span> Đã bổ sung hệ số khuếch đại $K = b_M$ (Slide 46 thiếu). <strong>Điểm không (Zeros)</strong>: $z_1, \dots, z_M$ ($H(z_i)=0$). <strong>Điểm cực (Poles)</strong>: $p_1, \dots, p_N$ ($H(p_k)=\infty$).</p>
+        </div>
+        <div class="lp-box">
+          <h4>Ví dụ tìm hàm truyền &amp; đáp ứng từ PTVP</h4>
+          <div class="lp-ex-box" style="margin-top:2px;">
+            <strong class="ex-tag">VD · Slide 26</strong><br/>
+            Cho $2y''(t) - 3y'(t) + y(t) = 3x'(t) + x(t)$, hệ nghỉ ban đầu ($y^{(n)}(0)=x^{(n)}(0)=0$).<br/>
+            Biến đổi Laplace: $(2s^2 - 3s + 1)Y(s) = (3s + 1)X(s)$<br/>
+            $\Rightarrow \mathbf{H(s) = \dfrac{3s+1}{2s^2 - 3s + 1} = \dfrac{3s+1}{(2s-1)(s-1)}}$.<br/>
+            <span style="color:var(--ink-muted);">Cực: $p_1 = 1/2,\; p_2 = 1$ (đều &gt; 0 → hệ không ổn định BIBO).</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="lp-subhead">5.2. Ghép nối hệ thống &amp; Sơ đồ mô phỏng Dạng chuẩn thứ nhất (Direct Form I)</h3>
+      <figure class="lp-figure" style="margin-top:4px;">
+        <svg viewBox="0 0 740 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ghép nối song song, nối tiếp và hồi tiếp âm">
+          <!-- Parallel -->
+          <rect x="6" y="6" width="234" height="108" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="123" y="21" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10.5" font-weight="700" fill="#1e3a5f">Song song: H(s) = H₁(s) + H₂(s)</text>
+          <text x="16" y="67" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155">X(s)</text>
+          <line x1="38" y1="63" x2="62" y2="63" stroke="#1e293b" stroke-width="1.3"/>
+          <line x1="62" y1="42" x2="62" y2="85" stroke="#1e293b" stroke-width="1.3"/>
+          <line x1="62" y1="42" x2="86" y2="42" stroke="#1e293b" stroke-width="1.3"/>
+          <line x1="62" y1="85" x2="86" y2="85" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="86" y="30" width="54" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="113" y="45" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#1e3a8a">H₁(s)</text>
+          <rect x="86" y="73" width="54" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="113" y="88" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#1e3a8a">H₂(s)</text>
+          <line x1="140" y1="42" x2="178" y2="42" stroke="#1e293b" stroke-width="1.3"/>
+          <line x1="178" y1="42" x2="178" y2="52" stroke="#1e293b" stroke-width="1.3"/>
+          <line x1="140" y1="85" x2="178" y2="85" stroke="#1e293b" stroke-width="1.3"/>
+          <line x1="178" y1="85" x2="178" y2="74" stroke="#1e293b" stroke-width="1.3"/>
+          <circle cx="178" cy="63" r="11" fill="#fff" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="178" y="67" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="13" font-weight="700">+</text>
+          <line x1="189" y1="63" x2="213" y2="63" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="213,63 207,60 207,66" fill="#1e293b"/>
+          <text x="216" y="67" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155">Y(s)</text>
+
+          <!-- Series -->
+          <rect x="252" y="6" width="236" height="108" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="370" y="21" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10.5" font-weight="700" fill="#1e3a5f">Nối tiếp: H(s) = H₁(s) · H₂(s)</text>
+          <text x="262" y="67" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155">X(s)</text>
+          <line x1="284" y1="63" x2="306" y2="63" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="306,63 300,60 300,66" fill="#1e293b"/>
+          <rect x="306" y="49" width="52" height="28" rx="4" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+          <text x="332" y="66" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#312e81">H₁(s)</text>
+          <line x1="358" y1="63" x2="386" y2="63" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="386,63 380,60 380,66" fill="#1e293b"/>
+          <text x="372" y="55" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="8.5" fill="#475569">Y₁(s)</text>
+          <rect x="386" y="49" width="52" height="28" rx="4" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2"/>
+          <text x="412" y="66" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#312e81">H₂(s)</text>
+          <line x1="438" y1="63" x2="460" y2="63" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="460,63 454,60 454,66" fill="#1e293b"/>
+          <text x="462" y="67" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155">Y(s)</text>
+
+          <!-- Feedback -->
+          <rect x="500" y="6" width="234" height="108" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="617" y="21" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10.5" font-weight="700" fill="#1e3a5f">Hồi tiếp âm: H₁ / (1 + H₁H₂)</text>
+          <text x="509" y="52" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155">X</text>
+          <line x1="519" y1="48" x2="544" y2="48" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="544,48 538,45 538,51" fill="#1e293b"/>
+          <circle cx="555" cy="48" r="10.5" fill="#fff" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="555" y="52" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="12" font-weight="700">+</text>
+          <text x="546" y="70" font-family="Be Vietnam Pro,sans-serif" font-size="11" font-weight="700" fill="#dc2626">−</text>
+          <line x1="565.5" y1="48" x2="594" y2="48" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="594,48 588,45 588,51" fill="#1e293b"/>
+          <rect x="594" y="36" width="52" height="24" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.2"/>
+          <text x="620" y="51" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#115e59">H₁(s)</text>
+          <line x1="646" y1="48" x2="704" y2="48" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="704,48 698,45 698,51" fill="#1e293b"/>
+          <text x="709" y="52" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" fill="#334155">Y</text>
+          <line x1="678" y1="48" x2="678" y2="87" stroke="#1e293b" stroke-width="1.3"/>
+          <line x1="678" y1="87" x2="646" y2="87" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="646,87 652,84 652,90" fill="#1e293b"/>
+          <rect x="594" y="75" width="52" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+          <text x="620" y="90" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#92400e">H₂(s)</text>
+          <line x1="594" y1="87" x2="555" y2="87" stroke="#1e293b" stroke-width="1.3"/>
+          <line x1="555" y1="87" x2="555" y2="59" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="555,59 552,65 558,65" fill="#1e293b"/>
+        </svg>
+        <div class="lp-figcap">Hình 2 — Quy tắc ghép nối hệ thống LTI trên miền s (Slide 43; bổ sung mạch hồi tiếp âm). VD Slide 44: $H(s) = \dfrac{s^2-3s+2}{s^3+6s^2+11s+6} = \dfrac{1}{s+1}\cdot\dfrac{s-1}{s+2}\cdot\dfrac{s-2}{s+3}$ (nối tiếp 3 khâu bậc 1).</div>
+      </figure>
+
+      <figure class="lp-figure mt-8">
+        <svg viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ mô phỏng dạng chuẩn thứ nhất">
+          <!-- Input rail -->
+          <text x="12" y="21" font-family="Be Vietnam Pro,sans-serif" font-size="10.5" font-weight="700" fill="#1e3a5f">x(t)</text>
+          <line x1="34" y1="17" x2="640" y2="17" stroke="#1e293b" stroke-width="1.4"/>
+          <!-- Feedforward taps b0, b1, ..., b_{N-1}, b_N -->
+          <circle cx="96" cy="17" r="2.6" fill="#1e293b"/>
+          <line x1="96" y1="17" x2="96" y2="36" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="77" y="36" width="38" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="96" y="51" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10" font-weight="700" fill="#1e3a8a">b₀</text>
+          <line x1="96" y1="60" x2="96" y2="73" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="96,73 93,67 99,67" fill="#1e293b"/>
+
+          <circle cx="244" cy="17" r="2.6" fill="#1e293b"/>
+          <line x1="244" y1="17" x2="244" y2="36" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="225" y="36" width="38" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="244" y="51" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10" font-weight="700" fill="#1e3a8a">b₁</text>
+          <line x1="244" y1="60" x2="244" y2="73" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="244,73 241,67 247,67" fill="#1e293b"/>
+
+          <circle cx="492" cy="17" r="2.6" fill="#1e293b"/>
+          <line x1="492" y1="17" x2="492" y2="36" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="466" y="36" width="52" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="492" y="51" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#1e3a8a">bₙ₋₁</text>
+          <line x1="492" y1="60" x2="492" y2="73" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="492,73 489,67 495,67" fill="#1e293b"/>
+
+          <line x1="640" y1="17" x2="640" y2="36" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="621" y="36" width="38" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="640" y="51" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10" font-weight="700" fill="#1e3a8a">bₙ</text>
+          <line x1="640" y1="60" x2="640" y2="73" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="640,73 637,67 643,67" fill="#1e293b"/>
+
+          <!-- Middle integrator chain -->
+          <circle cx="96" cy="85" r="12" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="96" y="89" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="13" font-weight="700">+</text>
+          <line x1="108" y1="85" x2="148" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+          <polygon points="148,85 142,82 142,88" fill="#1e293b"/>
+          <rect x="148" y="70" width="44" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+          <text x="170" y="89" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="11" font-weight="700" fill="#92400e">1/s</text>
+          <line x1="192" y1="85" x2="232" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+          <polygon points="232,85 226,82 226,88" fill="#1e293b"/>
+
+          <circle cx="244" cy="85" r="12" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="244" y="89" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="13" font-weight="700">+</text>
+          <line x1="256" y1="85" x2="296" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+          <polygon points="296,85 290,82 290,88" fill="#1e293b"/>
+          <rect x="296" y="70" width="44" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+          <text x="318" y="89" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="11" font-weight="700" fill="#92400e">1/s</text>
+          <line x1="340" y1="85" x2="368" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="394" y="89" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="15" font-weight="700" fill="#475569">• • •</text>
+          <line x1="418" y1="85" x2="438" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+          <polygon points="438,85 432,82 432,88" fill="#1e293b"/>
+          <line x1="438" y1="85" x2="480" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+          <polygon points="480,85 474,82 474,88" fill="#1e293b"/>
+
+          <circle cx="492" cy="85" r="12" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="492" y="89" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="13" font-weight="700">+</text>
+          <line x1="504" y1="85" x2="544" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+          <polygon points="544,85 538,82 538,88" fill="#1e293b"/>
+          <rect x="544" y="70" width="44" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+          <text x="566" y="89" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="11" font-weight="700" fill="#92400e">1/s</text>
+          <line x1="588" y1="85" x2="628" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+          <polygon points="628,85 622,82 622,88" fill="#1e293b"/>
+
+          <circle cx="640" cy="85" r="12" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="640" y="89" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="13" font-weight="700">+</text>
+          <line x1="652" y1="85" x2="704" y2="85" stroke="#1e293b" stroke-width="1.4"/>
+          <polygon points="704,85 698,82 698,88" fill="#1e293b"/>
+          <text x="710" y="89" font-family="Be Vietnam Pro,sans-serif" font-size="10.5" font-weight="700" fill="#1e3a5f">y(t)</text>
+
+          <!-- Feedback rail -->
+          <circle cx="678" cy="85" r="2.6" fill="#1e293b"/>
+          <line x1="678" y1="85" x2="678" y2="152" stroke="#1e293b" stroke-width="1.4"/>
+          <line x1="678" y1="152" x2="96" y2="152" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="394" y="143" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="14" font-weight="700" fill="#475569">• • •</text>
+
+          <!-- Feedback taps -a0, -a1, -a_{N-1} -->
+          <line x1="96" y1="152" x2="96" y2="134" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="74" y="110" width="44" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+          <text x="96" y="125" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10" font-weight="700" fill="#991b1b">−a₀</text>
+          <line x1="96" y1="110" x2="96" y2="97" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="96,97 93,103 99,103" fill="#1e293b"/>
+
+          <circle cx="244" cy="152" r="2.6" fill="#1e293b"/>
+          <line x1="244" y1="152" x2="244" y2="134" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="222" y="110" width="44" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+          <text x="244" y="125" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10" font-weight="700" fill="#991b1b">−a₁</text>
+          <line x1="244" y1="110" x2="244" y2="97" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="244,97 241,103 247,103" fill="#1e293b"/>
+
+          <circle cx="492" cy="152" r="2.6" fill="#1e293b"/>
+          <line x1="492" y1="152" x2="492" y2="134" stroke="#1e293b" stroke-width="1.3"/>
+          <rect x="464" y="110" width="56" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+          <text x="492" y="125" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#991b1b">−aₙ₋₁</text>
+          <line x1="492" y1="110" x2="492" y2="97" stroke="#1e293b" stroke-width="1.3"/>
+          <polygon points="492,97 489,103 495,103" fill="#1e293b"/>
+        </svg>
+        <div class="lp-figcap">Hình 3 — Sơ đồ mô phỏng Dạng chuẩn thứ nhất dùng $N$ khâu tích phân $1/s$ (Slide 41). VD Slide 42: $H(s) = \dfrac{s^2-3s+2}{s^3+6s^2+11s+6}$ ($N=3$) $\Rightarrow$ $b_3=0,\; b_2=1,\; b_1=-3,\; b_0=2$ và $-a_2=-6,\; -a_1=-11,\; -a_0=-6$.</div>
+      </figure>
+
+      <h3 class="lp-subhead">5.3. Tiêu chuẩn Ổn định BIBO theo vị trí điểm cực trên mặt phẳng $s$ (Slide 47–52)</h3>
+      <div class="lp-box good" style="margin-bottom:8px;">
+        <h4>Điều kiện cần &amp; đủ cho hệ LTI nhân quả ổn định BIBO</h4>
+        <div class="lp-formula-band">$$\int_{-\infty}^{+\infty} |h(t)|\,dt &lt; \infty \;\Longleftrightarrow\; \text{Re}(p_k) &lt; 0 \quad \forall k = 1, \dots, N$$</div>
+        <p class="lp-note">Tức là <strong>tất cả các điểm cực</strong> của hàm truyền $H(s)$ (kể cả cực đơn lẫn cực bội) đều phải nằm <strong>nghiêm ngặt ở nửa mặt phẳng bên trái (LHP)</strong>. Chỉ cần 1 cực trên trục ảo hoặc bên phải là hệ <strong>không ổn định BIBO</strong>.</p>
+      </div>
+
+      <div class="lp-grid-2 lp-grid-bibo" style="align-items: center;">
+        <div class="lp-table-wrap lp-keep-together" style="margin-top:0;">
+          <table class="lp-table">
+            <thead>
+              <tr>
+                <th>Vị trí cực $p_k = \sigma_k \pm j\omega_k$</th>
+                <th>Loại</th>
+                <th>Dạng thành phần $h_k(t)\;(t \ge 0)$</th>
+                <th class="col-center">BIBO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LHP ($\sigma_k &lt; 0$)</td>
+                <td>Đơn</td>
+                <td>$\frac{1}{\omega_k}e^{\sigma_k t}\sin(\omega_k t)$ (tắt dần)</td>
+                <td class="col-center"><span class="badge-ok">Ổn định</span></td>
+              </tr>
+              <tr>
+                <td>RHP ($\sigma_k &gt; 0$) <span class="fix-star">*</span></td>
+                <td>Đơn</td>
+                <td>$\frac{1}{\omega_k}e^{\sigma_k t}\sin(\omega_k t)$ (phân kỳ)</td>
+                <td class="col-center"><span class="badge-no">K. ổn định</span></td>
+              </tr>
+              <tr>
+                <td>Trục ảo ($\sigma_k = 0$)</td>
+                <td>Đơn</td>
+                <td>$\frac{1}{\omega_k}\sin(\omega_k t)$ (dao động đều)</td>
+                <td class="col-center"><span class="badge-no">K. ổn định</span></td>
+              </tr>
+              <tr>
+                <td>LHP ($\sigma_k &lt; 0$)</td>
+                <td>Bội $m$</td>
+                <td>$t^{m-1}e^{\sigma_k t}\sin(\omega_k t)$ (tắt dần)</td>
+                <td class="col-center"><span class="badge-ok">Ổn định</span></td>
+              </tr>
+              <tr>
+                <td>RHP ($\sigma_k &gt; 0$)</td>
+                <td>Bội $m$</td>
+                <td>$t^{m-1}e^{\sigma_k t}\sin(\omega_k t)$ (phân kỳ)</td>
+                <td class="col-center"><span class="badge-no">K. ổn định</span></td>
+              </tr>
+              <tr>
+                <td>Trục ảo ($\sigma_k = 0$)</td>
+                <td>Bội $m$</td>
+                <td>$t^{m-1}\sin(\omega_k t)$ (tăng vô hạn)</td>
+                <td class="col-center"><span class="badge-no">K. ổn định</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="lp-ex-box" style="margin-top:6px;">
+            <strong class="ex-tag">VD · Slide 52</strong>
+            $H(s)=\dfrac{3s+2}{s^2+6s+13} \Rightarrow$ mẫu $(s+3)^2 + 4 = 0 \Rightarrow p_{1,2} = -3 \pm j2$.<br/>
+            Vì $\text{Re}(p_{1,2}) = -3 &lt; 0$ (nằm hẳn trong LHP) $\Rightarrow$ <strong>Hệ ổn định BIBO</strong>.
+          </div>
+        </div>
+
+        <figure class="lp-figure" style="margin:0;">
+          <svg viewBox="0 0 326 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt phẳng phức s và ổn định BIBO">
+            <!-- LHP stable -->
+            <rect x="14" y="24" width="144" height="146" fill="#d1fae5" fill-opacity="0.68"/>
+            <!-- RHP unstable -->
+            <rect x="158" y="24" width="148" height="146" fill="#fee2e2" fill-opacity="0.68"/>
+            <!-- Imaginary axis warning -->
+            <line x1="158" y1="24" x2="158" y2="170" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <!-- Real axis -->
+            <line x1="10" y1="98" x2="314" y2="98" stroke="#1e293b" stroke-width="1.3"/>
+            <polygon points="314,98 308,95 308,101" fill="#1e293b"/>
+            <polygon points="158,19 155,25 161,25" fill="#1e293b"/>
+            <text x="312" y="114" text-anchor="end" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Re(s) = σ</text>
+            <text x="158" y="13" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Im(s) = jω</text>
+            <!-- Labels -->
+            <text x="86" y="42" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10.2" font-weight="800" fill="#065f46">ỔN ĐỊNH BIBO</text>
+            <text x="86" y="54" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="8.7" fill="#047857">(LHP: σ &lt; 0)</text>
+            <text x="233" y="42" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10.2" font-weight="800" fill="#991b1b">KHÔNG ỔN ĐỊNH</text>
+            <text x="233" y="54" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="8.7" fill="#b91c1c">(σ &gt; 0 hoặc σ = 0)</text>
+            <!-- Example poles p = -3 ± j2 -->
+            <line x1="80" y1="68" x2="88" y2="76" stroke="#065f46" stroke-width="2.3"/>
+            <line x1="88" y1="68" x2="80" y2="76" stroke="#065f46" stroke-width="2.3"/>
+            <line x1="80" y1="120" x2="88" y2="128" stroke="#065f46" stroke-width="2.3"/>
+            <line x1="88" y1="120" x2="80" y2="128" stroke="#065f46" stroke-width="2.3"/>
+            <line x1="84" y1="72" x2="84" y2="124" stroke="#065f46" stroke-width="1" stroke-dasharray="2 2"/>
+            <text x="45" y="75" font-family="Be Vietnam Pro,sans-serif" font-size="8.8" font-weight="700" fill="#065f46">-3+j2</text>
+            <text x="45" y="128" font-family="Be Vietnam Pro,sans-serif" font-size="8.8" font-weight="700" fill="#065f46">-3-j2</text>
+            <text x="89" y="110" font-family="Be Vietnam Pro,sans-serif" font-size="8.5" font-weight="700" fill="#065f46">-3</text>
+            <!-- Sample unstable pole -->
+            <line x1="220" y1="94" x2="228" y2="102" stroke="#991b1b" stroke-width="2.2"/>
+            <line x1="228" y1="94" x2="220" y2="102" stroke="#991b1b" stroke-width="2.2"/>
+            <text x="224" y="88" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="8.5" font-weight="700" fill="#991b1b">p &gt; 0</text>
+            <text x="163" y="191" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9" fill="#475569">Hình 4 — Mặt phẳng s &amp; ví dụ Slide 52 (cực -3±j2 ∈ LHP)</text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <div class="lp-footer">
+      Kingplace · Tổng hợp chuẩn hóa từ <em>CH5_Laplace_transform_Vietnamese.pdf</em> (EE2000 — SEE-HUST, 52 slide). Bản slide gốc được giữ nguyên vẹn riêng trong Kingplace.
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      "use strict";
+      var THEME_KEY = "kingplace_lp_ch5_theme";
+      var isPrint = false;
+      try {
+        isPrint = new URLSearchParams(window.location.search).get("print") === "1";
+      } catch (e) {}
+
+      function applyTheme(theme) {
+        var valid = (theme === "sepia" || theme === "dark") ? theme : "light";
+        document.documentElement.setAttribute("data-theme", valid);
+        try { localStorage.setItem(THEME_KEY, valid); } catch (e) {}
+        document.querySelectorAll(".theme-pill").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.themeVal === valid);
+        });
+      }
+
+      if (isPrint) {
+        document.documentElement.classList.add("is-print-export");
+        applyTheme("light");
+      } else {
+        var saved = "light";
+        try { saved = localStorage.getItem(THEME_KEY) || localStorage.getItem("studyhub_theme") || "light"; } catch (e) {}
+        applyTheme(saved);
+        document.querySelectorAll(".theme-pill").forEach(function (b) {
+          b.addEventListener("click", function () { applyTheme(b.dataset.themeVal); });
+        });
+      }
+
+      var printBtn = document.getElementById("btn-print-lp");
+      if (printBtn) {
+        printBtn.addEventListener("click", function () { window.print(); });
+      }
+
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.getElementById("lp-root"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"]
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
